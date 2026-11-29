@@ -31,19 +31,6 @@
     - { time: "05", track: "SpottieOttieFlex (Mashup)", artist: "Outkast vs. Party Ben" }
     - { time: "06", track: "How Low (Auzey Remix)", artist: "Ludacris" }
 
-- id: ytm-crate-01
-  kind: playlist
-  title: DJ Set Archive Playlist #01
-  alias: AustnG
-  date: Ongoing
-  venue: YouTube Music
-  vibe: Set crate and track archive
-  duration: Playlist
-  genres: [House, Electronic, Dance]
-  blurb: Curated YouTube Music playlist archiving tracks, transitions, and set building blocks. More crates on the way.
-  url: https://music.youtube.com/playlist?list=PLkibZOlu344TQsYp4HX4zNzzLQ8XLhi40
-  youtubePlaylistId: PLkibZOlu344TQsYp4HX4zNzzLQ8XLhi40
-
 - id: enter-the-taytrix-2
   kind: set
   title: Enter the Taytrix II
@@ -55,6 +42,71 @@
   duration: Live set
   genres: [House, Electronic, Dance]
   blurb: Sequel set to the 2019 Enter the Taytrix night — built for a packed floor with nonstop blends and heavy low end.
+
+- id: ytm-drunken-hines-2026
+  kind: playlist
+  title: Drunken Hines Fest w/ Duncan M.
+  alias: AustnG
+  date: 2026-06-06
+  venue: YouTube Music Crate
+  vibe: Summer festival and party set archive
+  duration: Playlist
+  genres: [House, Dance, Electronic]
+  blurb: Archived YouTube Music setlist from Drunken Hines Fest b2b with Duncan M.
+  url: https://music.youtube.com/playlist?list=PLkibZOlu344R3MFaE_J9hlD6zuAeT3lNT
+  youtubePlaylistId: PLkibZOlu344R3MFaE_J9hlD6zuAeT3lNT
+
+- id: ytm-90s-night-donnas-2026
+  kind: playlist
+  title: 90's Night @ Donna's w/ Niko & Harbo
+  alias: AustnG
+  date: 2026-02-07
+  venue: Donna's · YT Music Crate
+  vibe: 90s throwbacks, dance, and hip-hop
+  duration: Playlist
+  genres: [90s, Dance, Throwback]
+  blurb: Archived YouTube Music crate from 90's Night at Donna's alongside Niko and Harbo.
+  url: https://music.youtube.com/playlist?list=PLkibZOlu344TyI5C8BP9J7Pw1-n0eg88G
+  youtubePlaylistId: PLkibZOlu344TyI5C8BP9J7Pw1-n0eg88G
+
+- id: ytm-nikos-30th-2025
+  kind: playlist
+  title: Niko's 30th w/ Harbo
+  alias: AustnG
+  date: 2025-11-15
+  venue: YouTube Music Crate
+  vibe: Birthday party b2b crate
+  duration: Playlist
+  genres: [House, Dance, Electronic]
+  blurb: Archived YouTube Music setlist from Niko's 30th birthday b2b with Harbo.
+  url: https://music.youtube.com/playlist?list=PLkibZOlu344TI5x5xEP_eh3caJ3U8TcCK
+  youtubePlaylistId: PLkibZOlu344TI5x5xEP_eh3caJ3U8TcCK
+
+- id: ytm-donnas-5yr-2025
+  kind: playlist
+  title: Donna's 5 Year Anniversary w/ Niko J.
+  alias: AustnG
+  date: 2025-09-20
+  venue: Donna's · YT Music Crate
+  vibe: Anniversary club night crate
+  duration: Playlist
+  genres: [House, Disco, Dance]
+  blurb: Archived YouTube Music setlist from Donna's 5 Year Anniversary night with Niko J.
+  url: https://music.youtube.com/playlist?list=PLkibZOlu344TQsYp4HX4zNzzLQ8XLhi40
+  youtubePlaylistId: PLkibZOlu344TQsYp4HX4zNzzLQ8XLhi40
+
+- id: ytm-nye-2024
+  kind: playlist
+  title: New Years Eve 2024
+  alias: AustnG
+  date: 2024-12-31
+  venue: YouTube Music Crate
+  vibe: Countdown and late-night NYE set
+  duration: Playlist
+  genres: [House, Dance, Electronic]
+  blurb: Archived YouTube Music crate from New Years Eve 2024.
+  url: https://music.youtube.com/playlist?list=PLkibZOlu344QHSoVZ21p5qnjdw-GRsG_1
+  youtubePlaylistId: PLkibZOlu344QHSoVZ21p5qnjdw-GRsG_1
 
 - id: lost-packets-pride-2023
   kind: set
