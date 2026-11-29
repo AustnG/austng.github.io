@@ -1,33 +1,29 @@
 # Music & Bands Showcase
 
 - **ID:** `music-showcase`
-- **Status:** `next`
-- **Visibility:** `internal` *(tracks the build; the public page already lives at `/music`)*
+- **Status:** `in-progress`
+- **Visibility:** `internal` *(tracks the build; public showcase lives at `/music` and `/bands`)*
 - **Platform:** Astro
-- **Primary files:** `src/pages/music.astro`, `content/bands.yaml`
+- **Primary files:** `src/pages/music.astro`, `src/pages/bands.astro`, `content/bands.yaml`, `content/music-rig.yaml`, `public/audio/`
 
 ## Goal
 
-Turn `/music` into a real showcase for Austin's bands and music: who is in each band, what Austin plays, years active, embedded audio/video players, streaming links, and live show history or upcoming gigs.
+Showcase Austin's music across two clean sides: `/music` as the dual-side record hub (Side A / Side B switcher, Vid01 poster doors, live AudioDeck, parallel timeline) and `/bands` as the rock, punk, and metal archive (Muddy Buddy, Labor Day, Shit Show, Rat Jaw, playable demos, and rig rundown).
 
 ## Current state
 
-- The `/music` page layout and schema already exist in `src/pages/music.astro` and `src/content.config.ts`.
-- `content/bands.yaml` is currently empty with a commented template, so `/music` displays the "Soundcheck" placeholder.
-- Existing music assets or notes may already live in Google Drive under `/music`.
+- Dual-side `/music` hub and dedicated `/bands` page are built on the `music-showcase` branch.
+- `content/bands.yaml` is populated from Google Drive `[04] Hobbies & Projects / [03] Music & Bands / [02] Bands` (`Muddy Buddy`, `Labor Day`, `Shit Show`, `Rat Jaw`, plus `Solo Rock & Metal Demos`).
+- 4 playable rock/metal MP3 demos (`head-banger.mp3`, `the-ranger.mp3`, `driving.mp3`, `doomer.mp3`) are wired into the Web Audio spectrum-stripe `AudioDeck`.
+- `content/music-rig.yaml` captures the guitar, bass, amp, and drum rig rundown (without serial numbers).
 
 ## Next steps
 
-- [ ] Gather band names, roles/instruments, years, active vs. past status, short blurbs, and streaming/social links into `content/bands.yaml`.
-- [ ] Pick embed players (Spotify, Bandcamp, YouTube, or SoundCloud) for bands with recordings.
-- [ ] Decide whether DJ sets ([`dj-sets`](dj-sets.md)) should live as a section on `/music` or on their own page.
+- [ ] Review band blurbs, roles, and track notes in `content/bands.yaml`.
+- [ ] Add Bandcamp, Spotify, or YouTube links to any band releases that are hosted online.
+- [ ] Decide if any additional demo cuts (e.g., *Austin's Song* or *Mud Beach*) should be compressed and added to `public/audio/`.
 
 ## Knowledge capture & decisions
 
-- Schema already supports `name`, `role`, `years`, `status` (`active | past`), `blurb`, `links`, and an optional `embed` iframe URL.
-- Can easily extend `content/bands.yaml` later with logos, photos, or upcoming show dates if needed.
-
-## Open questions
-
-- Which bands (active and past) should be included in the first pass?
-- Should `/music` stay bands-only while DJ sets live at `/dj`, or should `/music` combine Bands + DJ Sets?
+- **Option A chosen (2026-11-29):** `/music` hub + dedicated `/dj` (Side A) and `/bands` (Side B) routes so DJ flyers/stickers can point directly to `/dj` without mixing in metal bands.
+- **Audio hosting:** Short demos live in `public/audio/` for zero-CORS Web Audio visualization; full-length releases and videos stay on Bandcamp/Spotify/YouTube via click-to-load `EmbedFacade`.

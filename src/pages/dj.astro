@@ -1,0 +1,343 @@
+---
+import Base from '../layouts/Base.astro';
+import StripeArt from '../components/StripeArt.astro';
+import EmbedFacade from '../components/EmbedFacade.astro';
+import AudioDeck, { type DeckTrack } from '../components/AudioDeck.astro';
+import { getCollection } from 'astro:content';
+
+const items = (await getCollection('dj')).map((d) => ({ id: d.id, ...d.data }));
+const rig = (await getCollection('musicRig'))
+  .map((r) => r.data)
+  .filter((r) => r.side === 'digital')
+  .sort((a, b) => a.order - b.order);
+
+const genres = [...new Set(items.flatMap((i) => i.genres))].sort((a, b) => a.localeCompare(b));
+
+const kindLabel = {
+  set: 'Live set',
+  playlist: 'YT Music crate',
+  soundcloud: 'SoundCloud',
+  track: 'Original cut',
+} as const;
+
+const deckTracks: DeckTrack[] = items
+  .filter((d) => Boolean(d.audio))
+  .map((d) => ({
+    title: d.title,
+    subtitle: `${d.alias} · ${d.vibe ?? d.venue ?? 'Digital cut'}`,
+    src: d.audio!,
+    duration: d.duration,
+    tag: 'Digital',
+  }));
+---
+<Base
+  title="Digital & DJ, Austin Greer"
+  current="music"
+  description="Side A of Austin Greer's music: DJ sets, SoundCloud mixes under AustnG and DJ Auzey, YouTube Music crate playlists, and booth gear."
+>
+  <section class="wrap crumb-bar">
+    <a class="label link" href="/music">← Music hub</a>
+    <a class="label label--ink link" href="/bands">Flip to Side B: Bands &amp; Rock →</a>
+  </section>
+
+  <section class="wrap feature">
+    <div class="feature__text">
+      <p class="label" data-decode>03A / Side A · Digital &amp; DJ</p>
+      <h1>Sets, crates, and SoundCloud</h1>
+      <p class="intro">
+        Live DJ sets, SoundCloud mixes and mashups from the DJ Auzey and AustnG archives, and YouTube Music playlists used to catalog sets by energy and genre.
+      </p>
+      <div class="hero-links">
+        <a class="btn btn--solid" href="https://soundcloud.com/austng" target="_blank" rel="noopener">
+          SoundCloud <span class="arrow">↗</span>
+        </a>
+        <a class="btn" href="https://music.youtube.com/playlist?list=PLkibZOlu344TQsYp4HX4zNzzLQ8XLhi40" target="_blank" rel="noopener">
+          YT Music Crate #01 <span class="arrow">↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="feature__art"><StripeArt shape="wave" cols={40} /></div>
+  </section>
+
+  <!-- Record-Crate Filter Bar + Catalog -->
+  <section class="wrap section">
+    <div class="section-head">
+      <h2 data-reveal>The crate</h2>
+      <span class="label" data-crate-count>Showing {String(items.length).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span>
+    </div>
+
+    <div class="crate-filters" data-crate-filters>
+      <div class="filter-row" role="group" aria-label="Filter by format">
+        <span class="label filter-label">Format</span>
+        <button type="button" class="pill label is-active" data-filter-kind="all" aria-pressed="true">All</button>
+        <button type="button" class="pill label" data-filter-kind="set" aria-pressed="false">Live sets</button>
+        <button type="button" class="pill label" data-filter-kind="playlist" aria-pressed="false">YT Music crates</button>
+        <button type="button" class="pill label" data-filter-kind="soundcloud" aria-pressed="false">SoundCloud</button>
+        <button type="button" class="pill label" data-filter-kind="track" aria-pressed="false">Original cuts</button>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filter by genre">
+        <span class="label filter-label">Genre</span>
+        <button type="button" class="pill label is-active" data-filter-genre="all" aria-pressed="true">Any</button>
+        {genres.map((g) => (
+          <button type="button" class="pill label" data-filter-genre={g} aria-pressed="false">{g}</button>
+        ))}
+      </div>
+    </div>
+
+    <ul class="crate-list">
+      {items.map((item) => (
+        <li
+          class="set-card"
+          data-crate-item
+          data-set-card
+          data-kind={item.kind}
+          data-genres={item.genres.join('|')}
+          data-reveal
+        >
+          <div class="set-card__head">
+            <div class="set-card__meta">
+              <span class="chip-tag label">{kindLabel[item.kind]}</span>
+              <span class="label">{item.date}</span>
+              {item.venue && <span class="label">{item.venue}</span>}
+              {item.bpm && <span class="label">{item.bpm}</span>}
+              {item.duration && <span class="label">{item.duration}</span>}
+            </div>
+            <h3>{item.title}</h3>
+            <p class="set-card__blurb">{item.blurb}</p>
+            {item.genres.length > 0 && (
+              <p class="label set-card__genres">{item.alias} · {item.genres.join(' · ')}</p>
+            )}
+          </div>
+
+          {item.youtubeId && (
+            <EmbedFacade
+              kind="youtube"
+              title={item.title}
+              subtitle="Filmed set · click any timestamp below to jump"
+              cta="Play set video"
+              youtubeId={item.youtubeId}
+              externalUrl={item.url}
+              externalLabel="Watch on YouTube"
+            />
+          )}
+
+          {item.youtubePlaylistId && (
+            <EmbedFacade
+              kind="youtube-playlist"
+              title={item.title}
+              subtitle="Archived YouTube Music crate · loads on click"
+              cta="Load playlist player"
+              playlistId={item.youtubePlaylistId}
+              externalUrl={item.url}
+              externalLabel="Open in YouTube Music"
+            />
+          )}
+
+          {item.soundcloudUrl && (
+            <EmbedFacade
+              kind="soundcloud"
+              title={item.title}
+              subtitle="SoundCloud stream · loads on click"
+              cta="Load SoundCloud player"
+              soundcloudUrl={item.soundcloudUrl}
+              externalUrl={item.url}
+              externalLabel="Open SoundCloud"
+            />
+          )}
+
+          {item.audio && (
+            <div class="set-card__actions">
+              <button type="button" class="btn btn--solid btn--sm" data-play-src={item.audio}>
+                Play in visualizer ↓
+              </button>
+            </div>
+          )}
+
+          {!item.youtubeId && !item.youtubePlaylistId && !item.soundcloudUrl && item.url && (
+            <div class="set-card__actions">
+              <a class="label label--ink link" href={item.url} target="_blank" rel="noopener">
+                Open link <span class="arrow">↗</span>
+              </a>
+            </div>
+          )}
+
+          {item.cues.length > 0 && (
+            <details class="cues" open={item.id === 'the-alcove-2022'}>
+              <summary class="label label--ink cues__summary">
+                Cue sheet / highlights ({item.cues.length} tracks)
+              </summary>
+              <ol class="cues__list">
+                {item.cues.map((c) => (
+                  <li>
+                    <button
+                      type="button"
+                      class="cue-row"
+                      data-cue-btn
+                      data-cue-time={c.time}
+                    >
+                      <span class="label cue-row__time">{c.time}</span>
+                      <span class="cue-row__track">{c.track}</span>
+                      {c.artist && <span class="cue-row__artist">{c.artist}</span>}
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {deckTracks.length > 0 && (
+    <section class="wrap section" id="dj-deck">
+      <div class="section-head">
+        <h2 data-reveal>Digital audio cut</h2>
+        <span class="label" data-decode>Hosted in repo</span>
+      </div>
+      <AudioDeck
+        eyebrow="Side A · Spectrum stripes"
+        heading="Original digital cuts"
+        tracks={deckTracks}
+      />
+    </section>
+  )}
+
+  <!-- Booth & Production Rig -->
+  <section class="wrap section">
+    <div class="section-head">
+      <h2 data-reveal>Booth &amp; production rig</h2>
+      <span class="label" data-decode>Hardware &amp; interfaces</span>
+    </div>
+    <div class="rig-grid">
+      {rig.map((group) => (
+        <div class="rig-card" data-reveal>
+          <p class="label label--ink">{group.group}</p>
+          <ul class="rig-list">
+            {group.items.map((gear) => <li>{gear}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { mountMusicUi } from '../scripts/music-ui';
+  mountMusicUi();
+</script>
+
+<style>
+  .crumb-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-top: 1.5rem;
+  }
+  .feature {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 2rem;
+    min-height: min(68svh, 640px);
+    padding-top: 1.5rem;
+  }
+  .feature__art { height: min(52svh, 460px); }
+  h1 { font-size: var(--step-4); letter-spacing: -0.045em; margin-top: 1rem; max-width: 14ch; }
+  .intro { margin-top: 1.25rem; font-size: var(--step-1); color: var(--ink-soft); max-width: 46ch; }
+  .hero-links { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 1.75rem; }
+
+  .crate-filters {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    padding: 1rem 1.2rem;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .filter-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+  .filter-label { min-width: 4.5rem; }
+  .pill {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .pill:hover { border-color: var(--line-strong); color: var(--ink); }
+  .pill.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .crate-list { display: grid; gap: 1.5rem; }
+  .set-card {
+    display: grid;
+    gap: 1.15rem;
+    padding: clamp(1.25rem, 1rem + 1.5vw, 1.85rem);
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .set-card__head { display: grid; gap: 0.55rem; }
+  .set-card__meta { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
+  .chip-tag {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 0.12em 0.5em;
+  }
+  .set-card h3 { font-size: var(--step-2); letter-spacing: -0.02em; }
+  .set-card__blurb { color: var(--ink-soft); max-width: var(--measure); font-size: var(--step-0); }
+  .set-card__genres { color: var(--ink-faint); }
+  .set-card__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .btn--sm { padding: 0.55em 1.05em; font-size: var(--step--2); }
+
+  .cues { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+  .cues__summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.5rem; }
+  .cues__summary::before { content: '+'; color: var(--spec-3); }
+  .cues[open] .cues__summary::before { content: '−'; }
+  .cues__list { list-style: none; margin: 0.85rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .cue-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 4.5rem minmax(10rem, 1fr) minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: baseline;
+    text-align: left;
+    padding: 0.6rem 0.5rem;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--step--1);
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+  .cue-row:hover, .cue-row.is-active { background: var(--bg-poster); }
+  .cue-row.is-active .cue-row__time { color: var(--spec-3); }
+  .cue-row__artist { color: var(--ink-muted); text-align: right; }
+
+  .rig-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem; }
+  .rig-card {
+    padding: 1.4rem;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    display: grid;
+    gap: 0.85rem;
+    align-content: start;
+  }
+  .rig-list { display: grid; gap: 0.5rem; color: var(--ink-soft); font-size: var(--step--1); }
+  .rig-list li { padding-bottom: 0.45rem; border-bottom: 1px solid var(--line); }
+  .rig-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  @media (max-width: 780px) {
+    .feature { grid-template-columns: 1fr; min-height: auto; }
+    .feature__art { height: 260px; order: -1; }
+    .cue-row { grid-template-columns: 3.5rem 1fr; }
+    .cue-row__artist { grid-column: 2; text-align: left; }
+  }
+</style>

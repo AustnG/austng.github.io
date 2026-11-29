@@ -29,7 +29,9 @@ owner's work PC blocks the `astro` command shim. Keep it that way.
 | Raw play ideas and scratchpad notes | `hub/IDEAS.md` | |
 | Deep-dive project notes and decisions | `hub/projects/<id>.md` (template: `hub/projects/_template.md`) | |
 | Private/financing app boundary and roadmap | `hub/PRIVATE-APPS.md` | |
-| Bands (Music page) | `content/bands.yaml` (template inside) | |
+| Bands (Side B `/bands` & `/music`) | `content/bands.yaml` | |
+| Digital music, DJ sets, SoundCloud, and YouTube Music crates (Side A `/dj` & `/music`) | `content/dj.yaml` | |
+| DJ booth and band equipment rundowns (`/dj`, `/bands`) | `content/music-rig.yaml` | |
 | Teams, leagues, timeline (Sport page) | `content/sport.yaml` | |
 | URLs that must never break | `content/routes.json` (add only, never remove) | |
 | Colors, fonts, spacing, motion timing | `src/styles/tokens.css` | Hard-coded values in components |
@@ -88,6 +90,8 @@ credentials, or private URLs to this public repo (see `hub/PRIVATE-APPS.md`).
 |---|---|---|---|
 | Halftone squircle mark that morphs between glyphs | Vid00 | `<HalftoneMark glyphs={['AG','note']} />` | `src/scripts/halftone.ts` |
 | Shape drawn from vertical stripes with spectrum edges | Vid01 | `<StripeArt shape="sphere" />` (sphere, crescent, wave, pulse) | `src/scripts/stripes.ts` |
+| Audio-reactive vertical stripe visualizer and deck | Vid01 | `<AudioDeck tracks={...} />` | `src/scripts/audio-deck.ts` |
+| Click-to-load YouTube / SoundCloud embeds, cue seek, crate filters, Side A/B toggle | Vid00/01 | `<EmbedFacade ... />`, `[data-crate-filters]`, `[data-side-switcher]` | `src/scripts/music-ui.ts` |
 | Wordmark that decodes and collapses into bars | Vid02 | `<Wordmark lines={['AUSTIN','GREER']} />` | `src/scripts/wordmark.ts` |
 | Label text that scrambles, then resolves | Vid01/02 | `data-decode` on any element | `src/scripts/ui.ts` |
 | Fade-up on scroll, poster parallax | — | `data-reveal`, `data-parallax="0.1"` | `src/scripts/ui.ts` |

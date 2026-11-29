@@ -102,26 +102,26 @@
   name: Music & Bands Showcase
   mark: note
   category: personal
-  status: next
+  status: in-progress
   visibility: internal
   year: 2026
   platform: [Astro]
   tags: [music, bands, website]
-  desc: Showcase page on /music for bands, recordings, instruments, and live shows.
-  nextStep: Gather band names, roles, years, links (Spotify, Bandcamp, YouTube, Instagram), and upcoming shows into content/bands.yaml.
+  desc: Dual-side music showcase (/music hub + /bands Side B) for rock, punk, and metal bands, playable demos, and rig rundown.
+  nextStep: Review band blurbs and tracks in content/bands.yaml, and add any streaming links or additional demo cuts.
   note: hub/projects/music-showcase.md
 
 - id: dj-sets
   name: DJ Sets & Live Recordings
   mark: DJ
   category: personal
-  status: idea
+  status: in-progress
   visibility: internal
   year: 2026
-  platform: [Astro, YouTube]
+  platform: [Astro, YouTube, SoundCloud]
   tags: [music, dj, video, audio]
-  desc: A dedicated showcase for DJ mixes, recorded sets, and filmed live sessions with tracklists and links.
-  nextStep: Decide whether DJ sets live inside /music or as a standalone /dj page, and choose the main embed hosts (YouTube, SoundCloud, Mixcloud).
+  desc: Side A (/dj) showcase for DJ sets, SoundCloud mixes, YouTube Music crate playlists, clickable cue sheets, and booth rig.
+  nextStep: Add remaining YouTube Music set playlists and any filmed YouTube set video IDs into content/dj.yaml.
   note: hub/projects/dj-sets.md
 
 - id: fitness-tracker

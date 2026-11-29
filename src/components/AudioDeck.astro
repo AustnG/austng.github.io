@@ -1,0 +1,179 @@
+---
+// Interactive studio audio deck with a Vid01 spectrum-stripe visualizer.
+// Real HTML controls + Web Audio AnalyserNode; degrades cleanly under prefers-reduced-motion.
+
+export interface DeckTrack {
+  title: string;
+  subtitle: string;
+  src: string;
+  duration?: string;
+  tag?: string;
+}
+
+interface Props {
+  heading?: string;
+  eyebrow?: string;
+  tracks: DeckTrack[];
+  cols?: number;
+}
+
+const { heading = 'Studio audio deck', eyebrow = 'Audio-reactive stripe visualizer', tracks, cols = 48 } = Astro.props;
+const first = tracks[0];
+---
+{tracks.length > 0 && (
+  <div class="deck" data-audio-deck data-reveal>
+    <div class="deck__top">
+      <div>
+        <p class="label">{eyebrow}</p>
+        <h3 class="deck__heading">{heading}</h3>
+      </div>
+      <div class="deck__now">
+        <span class="label label--ink" data-deck-title>{first.title}</span>
+        <span class="label" data-deck-time>0:00 / {first.duration ?? '0:00'}</span>
+      </div>
+    </div>
+
+    <div class="deck__viz-wrap">
+      <canvas class="deck__viz" data-deck-viz data-cols={cols} aria-hidden="true"></canvas>
+      <p class="deck__sub label" data-deck-sub>{first.subtitle}</p>
+    </div>
+
+    <div class="deck__controls">
+      <div class="deck__btns">
+        <button type="button" class="btn deck__btn" data-deck-prev aria-label="Previous track">Prev</button>
+        <button type="button" class="btn btn--solid deck__btn" data-deck-play aria-pressed="false">Play</button>
+        <button type="button" class="btn deck__btn" data-deck-next aria-label="Next track">Next</button>
+      </div>
+      <div class="deck__scrub" data-deck-bar role="presentation" title="Click to seek">
+        <div class="deck__fill" data-deck-fill></div>
+      </div>
+    </div>
+
+    <audio data-deck-audio preload="none" src={first.src}></audio>
+
+    <ol class="deck__queue">
+      {tracks.map((t, i) => (
+        <li>
+          <button
+            type="button"
+            class:list={['deck__row', { 'is-active': i === 0 }]}
+            data-deck-row
+            data-title={t.title}
+            data-subtitle={t.subtitle}
+            data-src={t.src}
+            data-duration={t.duration ?? '0:00'}
+            data-tag={t.tag ?? ''}
+            aria-current={i === 0 ? 'true' : 'false'}
+          >
+            <span class="label deck__num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="deck__row-title">{t.title}</span>
+            <span class="deck__row-sub">{t.subtitle}</span>
+            {t.tag && <span class="label deck__tag">{t.tag}</span>}
+            <span class="label deck__dur">{t.duration ?? '—'}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  </div>
+)}
+
+<script>
+  import { mountAllAudioDecks } from '../scripts/audio-deck';
+  mountAllAudioDecks();
+</script>
+
+<style>
+  .deck {
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .deck__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1.25rem 1.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .deck__heading { font-size: var(--step-2); margin-top: 0.35rem; }
+  .deck__now { display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; }
+
+  .deck__viz-wrap {
+    position: relative;
+    height: clamp(130px, 16vw, 200px);
+    padding: 0.75rem 1.4rem;
+    background: var(--bg-poster);
+    border-bottom: 1px solid var(--line);
+  }
+  .deck__viz { width: 100%; height: 100%; display: block; }
+  .deck__sub {
+    position: absolute;
+    left: 1.4rem;
+    bottom: 0.7rem;
+    pointer-events: none;
+  }
+
+  .deck__controls {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    padding: 1rem 1.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .deck__btns { display: flex; gap: 0.5rem; }
+  .deck__btn { padding: 0.55em 1.05em; font-size: var(--step--2); }
+  .deck__scrub {
+    flex: 1 1 12rem;
+    height: 10px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .deck__fill {
+    width: 0%;
+    height: 100%;
+    background: var(--spectrum);
+    transition: width 120ms linear;
+  }
+
+  .deck__queue { list-style: none; margin: 0; padding: 0; }
+  .deck__row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 2.4rem minmax(8rem, 1fr) minmax(0, 1.5fr) auto auto;
+    align-items: baseline;
+    gap: 0.9rem;
+    text-align: left;
+    padding: 0.9rem 1.4rem;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+  .deck__queue li:last-child .deck__row { border-bottom: 0; }
+  .deck__row:hover { background: var(--bg-poster); }
+  .deck__row.is-active { background: var(--bg-poster); }
+  .deck__row.is-active .deck__num { color: var(--spec-3); }
+  .deck__row-title { font-size: var(--step-0); font-weight: 500; }
+  .deck__row-sub { color: var(--ink-muted); font-size: var(--step--1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .deck__tag {
+    border: 1px solid var(--line-strong);
+    padding: 0.1em 0.45em;
+    border-radius: 999px;
+  }
+  .deck__dur { text-align: right; color: var(--ink-muted); }
+
+  @media (max-width: 720px) {
+    .deck__now { align-items: flex-start; }
+    .deck__row { grid-template-columns: 2rem 1fr auto; }
+    .deck__row-sub, .deck__tag { display: none; }
+  }
+</style>
