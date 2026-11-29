@@ -74,7 +74,9 @@ That keeps every legacy URL working with no redirects.
 | `/` | Home | — | Kinetic hero, who you are now, doors to everything else |
 | `/resume` | Resume | Yes | Experience, skills, certs, education, Print / Save as PDF |
 | `/portfolio` | Portfolio | Yes | Work projects and personal builds |
-| `/music` | Music | Yes | Bands (content to come) |
+| `/music` | Music hub | Yes | Dual-side hub: Side A/B switcher, poster doors, live AudioDeck, parallel timeline |
+| `/dj` | Music · Side A | Via `/music` | Digital music: DJ sets, SoundCloud, YouTube Music crates, clickable cue sheets, booth rig |
+| `/bands` | Music · Side B | Via `/music` | Instrumental: rock, punk, and metal bands, playable demos, rig rundown |
 | `/sport` | Sport | Yes | Toasty FC, BG Futsal, soccer timeline |
 | `/card` | **QR: business card** | No | One-screen contact: Save contact (.vcf), email, LinkedIn, résumé. `noindex` |
 | `/lost` | **QR: lost-item tag** | **Never** | Already printed on stickers. Standalone, `noindex`, no site navigation |
@@ -270,6 +272,7 @@ Recorded 2026-11-17. Austin didn't object to the recommendations; any of these c
 | D7 | Accent system | **One global accent** (the iridescent spectrum), because Vid03 and Vid04 are out |
 | D8 | Project hub & showcase | **Unified catalog (`content/projects.yaml`) + `hub/` Markdown notes** (2026-11-27). Entries default to `visibility: internal`; only `visibility: public` renders on `/portfolio` (grouped into Shipped, In progress, and Play & ideas). `npm run hub` generates `hub/OVERVIEW.md`. |
 | D9 | Private apps & financing | **Strict public-repo boundary** (2026-11-27). Keep this repo public for the website and non-sensitive project tracking; keep personal finances and private login-gated tools in external authenticated services or a separate private repo (see `hub/PRIVATE-APPS.md`). |
+| D10 | Dual-side Music showcase | **Hub + dedicated Side A / Side B routes** (2026-11-29). `/music` acts as the dual-side hub (Side A/B switcher, Vid01 poster doors, Web Audio spectrum-stripe `AudioDeck`, parallel timeline); `/dj` showcases Side A (DJ sets, SoundCloud, YouTube Music crates, clickable cue sheets, booth rig) and `/bands` showcases Side B (rock/punk/metal bands, playable demos, instrument rig). Third-party embeds load only on click via `EmbedFacade` (`youtube-nocookie.com`). |
 
 ## 12. Inputs needed from Austin
 

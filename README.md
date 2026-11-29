@@ -13,6 +13,7 @@ Static [Astro](https://astro.build) build, deployed to GitHub Pages on every pus
 | `/` | Home |
 | `/resume` | Resume (Print / Save PDF) |
 | `/portfolio` | Public shipped work, active builds, and shareable play ideas |
-| `/music`, `/sport` | Hobbies |
+| `/music`, `/dj`, `/bands` | Dual-side music hub, Side A (DJ & digital), and Side B (bands & rock/metal) |
+| `/sport` | Futsal and soccer |
 | `/card` | Business-card QR landing, with Save Contact |
 | `/lost` | Lost-item sticker page (hidden from navigation) |

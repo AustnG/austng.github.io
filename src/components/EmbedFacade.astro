@@ -1,0 +1,102 @@
+---
+// Click-to-load embed facade: keeps /music, /dj, and /bands fast and zero-cookie until clicked.
+
+interface Props {
+  kind: 'youtube' | 'youtube-playlist' | 'soundcloud' | 'iframe';
+  title: string;
+  subtitle?: string;
+  cta?: string;
+  youtubeId?: string;
+  playlistId?: string;
+  soundcloudUrl?: string;
+  embedUrl?: string;
+  externalUrl?: string;
+  externalLabel?: string;
+}
+
+const {
+  kind,
+  title,
+  subtitle = 'Click to load embedded player',
+  cta = 'Load player',
+  youtubeId,
+  playlistId,
+  soundcloudUrl,
+  embedUrl,
+  externalUrl,
+  externalLabel,
+} = Astro.props;
+
+const badge =
+  kind === 'youtube'
+    ? 'YouTube Video'
+    : kind === 'youtube-playlist'
+      ? 'YouTube Music Crate'
+      : kind === 'soundcloud'
+        ? 'SoundCloud'
+        : 'Player';
+---
+<div
+  class="facade"
+  data-embed-facade
+  data-embed-kind={kind}
+  data-embed-title={title}
+  data-youtube-id={youtubeId}
+  data-playlist-id={playlistId}
+  data-soundcloud-url={soundcloudUrl}
+  data-embed-url={embedUrl}
+>
+  <div class="facade__cover" data-embed-trigger>
+    <div class="facade__meta">
+      <span class="label label--ink">{badge}</span>
+      <span class="label">{subtitle}</span>
+    </div>
+    <div class="facade__actions">
+      <button type="button" class="btn btn--solid facade__btn" data-embed-btn>
+        {cta}
+      </button>
+      {externalUrl && (
+        <a class="btn facade__btn" href={externalUrl} target="_blank" rel="noopener">
+          {externalLabel ?? 'Open externally'} <span class="arrow">↗</span>
+        </a>
+      )}
+    </div>
+  </div>
+  <div class="facade__slot" data-embed-slot hidden></div>
+</div>
+
+<script>
+  import { mountMusicUi } from '../scripts/music-ui';
+  mountMusicUi();
+</script>
+
+<style>
+  .facade {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-poster);
+    overflow: hidden;
+  }
+  .facade__cover {
+    padding: 1.25rem 1.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .facade__meta { display: grid; gap: 0.25rem; }
+  .facade__actions { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+  .facade__btn { padding: 0.55em 1.05em; font-size: var(--step--2); }
+  .facade__slot :global(.embed-frame) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    display: block;
+    background: var(--bg);
+  }
+  .facade__slot :global(.embed-frame--sc) {
+    aspect-ratio: auto;
+    height: 360px;
+  }
+</style>
