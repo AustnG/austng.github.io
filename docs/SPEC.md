@@ -74,7 +74,7 @@ That keeps every legacy URL working with no redirects.
 | `/` | Home | — | Kinetic hero, who you are now, doors to everything else |
 | `/resume` | Resume | Yes | Experience, skills, certs, education, Print / Save as PDF |
 | `/portfolio` | Portfolio | Yes | Work projects and personal builds |
-| `/music` | Music hub | Yes | Simple two-door selector: Side A (Digital & DJ) → `/dj` or Side B (Bands & Rock) → `/bands` |
+| `/music` | Music | Yes | Pure two-option split (no header copy): techy/artistic Side A (`/dj`) vs. aggressive/harsh Side B (`/bands`) |
 | `/dj` | Music · Side A | Via `/music` | Digital music: YouTube Music playlists (artwork, date, title, description), SoundCloud, live sets, DJ timeline, booth rig |
 | `/bands` | Music · Side B | Via `/music` | Instrumental: rock, punk, and metal bands, playable demos, band timeline, instrument rig |
 | `/sport` | Sport | Yes | Toasty FC, BG Futsal, soccer timeline |
@@ -272,7 +272,7 @@ Recorded 2026-11-17. Austin didn't object to the recommendations; any of these c
 | D7 | Accent system | **One global accent** (the iridescent spectrum), because Vid03 and Vid04 are out |
 | D8 | Project hub & showcase | **Unified catalog (`content/projects.yaml`) + `hub/` Markdown notes** (2026-11-27). Entries default to `visibility: internal`; only `visibility: public` renders on `/portfolio` (grouped into Shipped, In progress, and Play & ideas). `npm run hub` generates `hub/OVERVIEW.md`. |
 | D9 | Private apps & financing | **Strict public-repo boundary** (2026-11-27). Keep this repo public for the website and non-sensitive project tracking; keep personal finances and private login-gated tools in external authenticated services or a separate private repo (see `hub/PRIVATE-APPS.md`). |
-| D10 | Dual-side Music showcase | **Minimal hub + dedicated Side A / Side B routes** (2026-11-29, simplified 2026-11-30). `/music` is a clean two-door landing page (`Side A / Digital & DJ` → `/dj`, `Side B / Bands & Rock` → `/bands`); `/dj` displays YouTube Music playlists (local cover artwork from `public/images/dj/`, date, set name, and optional description — no filter pills), SoundCloud, live sets, original digital cuts, DJ timeline, and booth rig; `/bands` displays rock, punk, and metal bands, playable demos (`AudioDeck`), band timeline, and instrument rig. Third-party embeds load only on click via `EmbedFacade` (`youtube-nocookie.com`). |
+| D10 | Dual-side Music showcase | **Zero-header two-door split + dedicated Side A / Side B routes** (2026-11-29, refined 2026-11-30). `/music` opens directly onto two contrasting full-height doors with no intro copy: a techy/artistic Side A (`/dj`, cool cyan–violet wave & hairline grid) and an aggressive/harsh Side B (`/bands`, hot coral–amber clipped shred bars, 0px corners, diagonal hazard framing). `/dj` displays YouTube Music playlists (local cover artwork from `public/images/dj/`, date, set name, optional description — no filter pills), SoundCloud, live sets, original digital cuts, DJ timeline, and booth rig; `/bands` displays rock, punk, and metal bands, playable demos (`AudioDeck`), band timeline, and instrument rig. Third-party embeds load only on click via `EmbedFacade` (`youtube-nocookie.com`). |
 
 ## 12. Inputs needed from Austin
 

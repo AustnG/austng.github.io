@@ -1,51 +1,250 @@
 ---
 import Base from '../layouts/Base.astro';
-import Poster from '../components/Poster.astro';
+import StripeArt from '../components/StripeArt.astro';
+import { qrSvg } from '../lib/qr';
+
+const djQr = await qrSvg(new URL('/dj', Astro.site).toString());
+const bandsQr = await qrSvg(new URL('/bands', Astro.site).toString());
 ---
 <Base
   title="Music, Austin Greer"
   current="music"
-  description="Two sides of Austin Greer's music: Digital & DJ sets on Side A, and rock, punk, and metal bands on Side B."
+  description="Choose Side A for Digital & DJ sets and playlists, or Side B for rock, punk, and metal bands."
 >
-  <section class="wrap page-head">
-    <p class="label" data-decode>03 / Music</p>
-    <h1>Two sides of the record</h1>
-    <p class="intro">Pick a side to explore DJ sets and playlists, or bands and guitar recordings.</p>
-  </section>
+  <h1 class="visually-hidden">Music</h1>
 
-  <section class="wrap doors-section">
-    <div class="doors">
-      <Poster
-        href="/dj"
-        title="Side A / Digital & DJ"
-        caption="DJ sets, SoundCloud, and YouTube Music playlists"
-        shape="wave"
-      />
-      <Poster
-        href="/bands"
-        title="Side B / Bands & Rock"
-        caption="Rock, punk, and metal bands and recordings"
-        shape="pulse"
-      />
-    </div>
+  <section class="wrap split-stage" aria-label="Choose a music side">
+    <!-- SIDE A: Techy & Artistic (Digital & DJ) -->
+    <a class="door door--dj" href="/dj">
+      <span class="door__grid" aria-hidden="true"></span>
+      <span class="door__edge" aria-hidden="true"></span>
+
+      <div class="door__top">
+        <span class="label label--ink" data-decode>03A // Side A</span>
+        <span class="label door__cue">Open <span class="arrow">↗</span></span>
+      </div>
+
+      <div class="door__art">
+        <StripeArt shape="wave" tone="cool" cols={46} />
+      </div>
+
+      <div class="door__bottom">
+        <div class="door__meta">
+          <h2 class="door__title door__title--dj" data-decode>Digital &amp; DJ</h2>
+          <p class="label">Sets · SoundCloud · YouTube Music</p>
+        </div>
+        <span class="door__qr" set:html={djQr} aria-hidden="true" />
+      </div>
+    </a>
+
+    <!-- SIDE B: Aggressive & Harsh (Bands & Rock/Metal) -->
+    <a class="door door--bands" href="/bands">
+      <span class="door__hazard" aria-hidden="true"></span>
+      <span class="door__slash" aria-hidden="true"></span>
+
+      <div class="door__top">
+        <span class="label door__badge" data-decode>03B // Side B</span>
+        <span class="label label--ink door__cue">Open <span class="arrow">↗</span></span>
+      </div>
+
+      <div class="door__art">
+        <StripeArt shape="shred" tone="hot" cols={30} />
+      </div>
+
+      <div class="door__bottom">
+        <div class="door__meta">
+          <h2 class="door__title door__title--bands" data-decode>Bands &amp; Rock</h2>
+          <p class="label">Rock · Punk · Metal · Demos</p>
+        </div>
+        <span class="door__qr door__qr--raw" set:html={bandsQr} aria-hidden="true" />
+      </div>
+    </a>
   </section>
 </Base>
 
 <style>
-  .page-head {
-    padding-top: clamp(2rem, 1rem + 5vw, 5.5rem);
-    padding-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
-  }
-  h1 { font-size: var(--step-4); letter-spacing: -0.045em; margin-top: 1rem; max-width: 14ch; }
-  .intro { margin-top: 1.15rem; font-size: var(--step-1); color: var(--ink-soft); max-width: 48ch; }
-  .doors-section { padding-bottom: clamp(4rem, 3rem + 5vw, 7rem); }
-  .doors {
+  .split-stage {
+    min-height: calc(100svh - 8.5rem);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1rem, 0.5rem + 2vw, 2rem);
-    max-width: 58rem;
+    align-items: stretch;
+    gap: clamp(1rem, 0.7rem + 1.6vw, 2rem);
+    padding-block: clamp(1.5rem, 1rem + 2vw, 3rem);
   }
-  @media (max-width: 719px) {
-    .doors { grid-template-columns: 1fr; }
+
+  .door {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: clamp(24rem, 62svh, 40rem);
+    padding: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      border-color var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out),
+      background var(--dur) var(--ease-out);
+  }
+
+  .door__top,
+  .door__bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+  }
+  .door__top { align-items: center; }
+
+  .door__art {
+    position: relative;
+    z-index: 1;
+    min-height: 12rem;
+    margin: 1rem calc(-1 * clamp(1.25rem, 1rem + 1.2vw, 2rem));
+  }
+
+  .door__meta { display: grid; gap: 0.5rem; }
+
+  .door__cue {
+    opacity: 0.65;
+    transition: opacity var(--dur) var(--ease-out);
+  }
+  .door:hover .door__cue,
+  .door:focus-visible .door__cue { opacity: 1; }
+
+  .door__qr {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    opacity: 0.75;
+    transition: opacity var(--dur) var(--ease-out);
+  }
+  .door:hover .door__qr,
+  .door:focus-visible .door__qr { opacity: 1; }
+  .door__qr :global(svg) { width: 100%; height: 100%; }
+
+  /* ---------- SIDE A: Techy & Artistic (DJ) ---------- */
+  .door--dj {
+    background: radial-gradient(115% 85% at 50% 0%, var(--bg-poster) 0%, var(--bg-raised) 60%, var(--bg) 100%);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .door--dj:hover,
+  .door--dj:focus-visible {
+    border-color: var(--spec-3);
+    transform: translateY(-2px);
+  }
+  .door__grid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 36px 36px;
+    opacity: 0.45;
+    mask-image: radial-gradient(circle at 50% 45%, black 30%, transparent 90%);
+    pointer-events: none;
+  }
+  .door__edge {
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    z-index: 2;
+    background: linear-gradient(90deg, transparent, var(--spec-3), var(--spec-4), var(--spec-5), transparent);
+    opacity: 0.55;
+    transition: opacity var(--dur) var(--ease-out), left var(--dur) var(--ease-out), right var(--dur) var(--ease-out);
+  }
+  .door--dj:hover .door__edge,
+  .door--dj:focus-visible .door__edge {
+    opacity: 1;
+    left: 0;
+    right: 0;
+  }
+  .door__title--dj {
+    font-size: var(--step-3);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  /* ---------- SIDE B: Aggressive & Harsh (Bands) ---------- */
+  .door--bands {
+    background: var(--bg);
+    border: 2px solid var(--line-strong);
+    border-radius: 0;
+  }
+  .door--bands:hover,
+  .door--bands:focus-visible {
+    border-color: var(--ink);
+    background: var(--bg-raised);
+  }
+  .door__hazard {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    z-index: 2;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--line-strong) 0 10px,
+      transparent 10px 20px
+    );
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+  .door--bands:hover .door__hazard,
+  .door--bands:focus-visible .door__hazard {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--spec-1) 0 10px,
+      transparent 10px 20px
+    );
+  }
+  .door__slash {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: repeating-linear-gradient(
+      -32deg,
+      transparent 0 46px,
+      var(--line) 46px 47px
+    );
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .door__badge {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 0.18em 0.55em;
+    font-weight: 600;
+  }
+  .door__title--bands {
+    font-size: var(--step-3);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.045em;
+    line-height: 0.96;
+    color: var(--ink);
+  }
+  .door__qr--raw {
+    border: 1px solid var(--line-strong);
+    padding: 3px;
+  }
+
+  @media (max-width: 780px) {
+    .split-stage {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+    .door {
+      min-height: 20rem;
+    }
+    .door__art {
+      min-height: 9.5rem;
+    }
   }
 </style>
