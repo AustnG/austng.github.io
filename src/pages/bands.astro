@@ -30,8 +30,8 @@ const deckTracks: DeckTrack[] = bands.flatMap((b) =>
   description="Side B of Austin Greer's music: rock, punk, and metal bands, home-tracked demos, and guitar, bass, amp, and drum rig."
 >
   <section class="wrap crumb-bar">
-    <a class="label link" href="/music">← Music hub</a>
-    <a class="label label--ink link" href="/dj">Flip to Side A: Digital &amp; DJ →</a>
+    <a class="label link" href="/music">← Music</a>
+    <a class="label label--ink link" href="/dj">Side A: Digital &amp; DJ →</a>
   </section>
 
   <section class="wrap feature">
@@ -139,6 +139,32 @@ const deckTracks: DeckTrack[] = bands.flatMap((b) =>
         </li>
       ))}
     </ul>
+  </section>
+
+  <!-- Band Timeline -->
+  <section class="wrap section">
+    <div class="section-head">
+      <h2 data-reveal>Band timeline</h2>
+      <span class="label" data-decode>2014 – present</span>
+    </div>
+    <ol class="timeline">
+      <li data-reveal>
+        <span class="label label--ink">2018 – present</span>
+        <p>Solo rock, stoner, doom, and heavy guitar demos tracked at home between band projects.</p>
+      </li>
+      <li data-reveal>
+        <span class="label label--ink">2017</span>
+        <p>Rat Jaw — fuzz-forward heavy rock and stoner originals (Rat Trap, Bite Down, Grave Robber, Fuzz Monster).</p>
+      </li>
+      <li data-reveal>
+        <span class="label label--ink">2015 – 2016</span>
+        <p>Shit Show (loud rehearsal-room punk) and Labor Day (guitar-driven rock sessions).</p>
+      </li>
+      <li data-reveal>
+        <span class="label label--ink">2014 – 2015</span>
+        <p>Muddy Buddy — garage and alternative rock demos and live room recordings.</p>
+      </li>
+    </ol>
   </section>
 
   <!-- Guitar, Amp & Drum Rig Rundown -->
@@ -255,6 +281,17 @@ const deckTracks: DeckTrack[] = bands.flatMap((b) =>
   .band__links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
   .btn--sm { padding: 0.55em 1.05em; font-size: var(--step--2); }
 
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 1.5rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .timeline p { color: var(--ink-soft); font-size: var(--step--1); line-height: 1.55; max-width: var(--measure); }
+
   .rig-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; }
   .rig-card {
     padding: 1.4rem;
@@ -275,5 +312,6 @@ const deckTracks: DeckTrack[] = bands.flatMap((b) =>
     .band { grid-template-columns: 1fr; }
     .tracks__row { grid-template-columns: 2rem 1fr auto; }
     .tracks__note { display: none; }
+    .timeline li { grid-template-columns: 1fr; gap: 0.4rem; }
   }
 </style>

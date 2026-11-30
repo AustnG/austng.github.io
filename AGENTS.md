@@ -91,7 +91,7 @@ credentials, or private URLs to this public repo (see `hub/PRIVATE-APPS.md`).
 | Halftone squircle mark that morphs between glyphs | Vid00 | `<HalftoneMark glyphs={['AG','note']} />` | `src/scripts/halftone.ts` |
 | Shape drawn from vertical stripes with spectrum edges | Vid01 | `<StripeArt shape="sphere" />` (sphere, crescent, wave, pulse) | `src/scripts/stripes.ts` |
 | Audio-reactive vertical stripe visualizer and deck | Vid01 | `<AudioDeck tracks={...} />` | `src/scripts/audio-deck.ts` |
-| Click-to-load YouTube / SoundCloud embeds, cue seek, crate filters, Side A/B toggle | Vid00/01 | `<EmbedFacade ... />`, `[data-crate-filters]`, `[data-side-switcher]` | `src/scripts/music-ui.ts` |
+| Click-to-load YouTube / SoundCloud embeds, cue seek, deck triggers | Vid00/01 | `<EmbedFacade ... />`, `[data-cue-btn]`, `[data-play-src]` | `src/scripts/music-ui.ts` |
 | Wordmark that decodes and collapses into bars | Vid02 | `<Wordmark lines={['AUSTIN','GREER']} />` | `src/scripts/wordmark.ts` |
 | Label text that scrambles, then resolves | Vid01/02 | `data-decode` on any element | `src/scripts/ui.ts` |
 | Fade-up on scroll, poster parallax | — | `data-reveal`, `data-parallax="0.1"` | `src/scripts/ui.ts` |

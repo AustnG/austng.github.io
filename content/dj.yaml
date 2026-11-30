@@ -1,26 +1,56 @@
-# Side A: Digital music, DJ sets, SoundCloud, and YouTube Music crate playlists (rendered on /dj and summarized on /music).
+# Side A: Digital music, DJ sets, SoundCloud, and YouTube Music playlists (rendered on /dj).
 #
-# Fields:
-#   kind:              set | playlist | soundcloud | track
-#   alias:             DJ name (e.g., AustnG, DJ Auzey)
-#   date:              YYYY-MM or label (e.g., Ongoing)
-#   venue / vibe / bpm / duration / genres: metadata shown in cards and crate filters
-#   youtubeId:         11-char YouTube video ID for filmed sets (enables click-to-load video + clickable cue timestamps)
-#   youtubePlaylistId: YouTube / YouTube Music playlist ID (enables click-to-load playlist embed)
-#   soundcloudUrl:     SoundCloud profile or track URL (enables click-to-load SoundCloud widget)
-#   audio:             optional local /audio/*.mp3 path for the spectrum-stripe visualizer
-#   cues:              optional array of { time: "00:00", track: "Track Name", artist: "Artist" }
+# Keep entries clean and simple: title, date, optional blurb (description), optional artwork, and link/embed.
+# Playlist artwork pulled from YouTube Music lives in public/images/dj/.
+
+- id: ytm-drunken-hines-2026
+  kind: playlist
+  title: Drunken Hines Fest w/ Duncan M.
+  date: "2026-06-06"
+  artwork: /images/dj/drunken-hines.jpg
+  url: https://music.youtube.com/playlist?list=PLkibZOlu344R3MFaE_J9hlD6zuAeT3lNT
+  youtubePlaylistId: PLkibZOlu344R3MFaE_J9hlD6zuAeT3lNT
+
+- id: ytm-90s-night-donnas-2026
+  kind: playlist
+  title: 90's Night @ Donna's w/ Niko & Harbo
+  date: "2026-02-07"
+  blurb: Extended 90s set at Donna's alongside Harbo and Nikola.
+  artwork: /images/dj/90s-night.jpg
+  url: https://music.youtube.com/playlist?list=PLkibZOlu344TyI5C8BP9J7Pw1-n0eg88G
+  youtubePlaylistId: PLkibZOlu344TyI5C8BP9J7Pw1-n0eg88G
+
+- id: ytm-nikos-30th-2025
+  kind: playlist
+  title: Niko's 30th w/ Harbo
+  date: "2025-11-15"
+  blurb: Birthday b2b set at Donna's with Harbo.
+  artwork: /images/dj/nikos-30th.jpg
+  url: https://music.youtube.com/playlist?list=PLkibZOlu344TI5x5xEP_eh3caJ3U8TcCK
+  youtubePlaylistId: PLkibZOlu344TI5x5xEP_eh3caJ3U8TcCK
+
+- id: ytm-donnas-5yr-2025
+  kind: playlist
+  title: Donna's 5 Year Anniversary w/ Niko J.
+  date: "2025-09-20"
+  artwork: /images/dj/donnas-5yr.jpg
+  url: https://music.youtube.com/playlist?list=PLkibZOlu344TQsYp4HX4zNzzLQ8XLhi40
+  youtubePlaylistId: PLkibZOlu344TQsYp4HX4zNzzLQ8XLhi40
+
+- id: ytm-nye-2024
+  kind: playlist
+  title: New Years Eve 2024
+  date: "2024-12-31"
+  artwork: /images/dj/nye-2024.jpg
+  url: https://music.youtube.com/playlist?list=PLkibZOlu344QHSoVZ21p5qnjdw-GRsG_1
+  youtubePlaylistId: PLkibZOlu344QHSoVZ21p5qnjdw-GRsG_1
 
 - id: soundcloud-austng
   kind: soundcloud
   title: SoundCloud Archive
   alias: AustnG / DJ Auzey
   date: Ongoing
-  venue: SoundCloud
-  vibe: Mixes, remixes, and mashups
-  duration: Profile
-  genres: [Electronic, House, Bass, Mashup]
-  blurb: Home base for recorded DJ mixes, remixes, mashups, and electronic sketches dating back to the early DJ Auzey releases.
+  blurb: Recorded DJ mixes, remixes, mashups, and electronic cuts dating back to the early DJ Auzey releases.
   url: https://soundcloud.com/austng
   soundcloudUrl: https://soundcloud.com/austng
   cues:
@@ -34,103 +64,20 @@
 - id: enter-the-taytrix-2
   kind: set
   title: Enter the Taytrix II
-  alias: AustnG
-  date: 2026-11
-  venue: Live Event Set
-  vibe: High-energy late-night dance
-  bpm: 120–128 BPM
-  duration: Live set
-  genres: [House, Electronic, Dance]
-  blurb: Sequel set to the 2019 Enter the Taytrix night — built for a packed floor with nonstop blends and heavy low end.
-
-- id: ytm-drunken-hines-2026
-  kind: playlist
-  title: Drunken Hines Fest w/ Duncan M.
-  alias: AustnG
-  date: 2026-06-06
-  venue: YouTube Music Crate
-  vibe: Summer festival and party set archive
-  duration: Playlist
-  genres: [House, Dance, Electronic]
-  blurb: Archived YouTube Music setlist from Drunken Hines Fest b2b with Duncan M.
-  url: https://music.youtube.com/playlist?list=PLkibZOlu344R3MFaE_J9hlD6zuAeT3lNT
-  youtubePlaylistId: PLkibZOlu344R3MFaE_J9hlD6zuAeT3lNT
-
-- id: ytm-90s-night-donnas-2026
-  kind: playlist
-  title: 90's Night @ Donna's w/ Niko & Harbo
-  alias: AustnG
-  date: 2026-02-07
-  venue: Donna's · YT Music Crate
-  vibe: 90s throwbacks, dance, and hip-hop
-  duration: Playlist
-  genres: [90s, Dance, Throwback]
-  blurb: Archived YouTube Music crate from 90's Night at Donna's alongside Niko and Harbo.
-  url: https://music.youtube.com/playlist?list=PLkibZOlu344TyI5C8BP9J7Pw1-n0eg88G
-  youtubePlaylistId: PLkibZOlu344TyI5C8BP9J7Pw1-n0eg88G
-
-- id: ytm-nikos-30th-2025
-  kind: playlist
-  title: Niko's 30th w/ Harbo
-  alias: AustnG
-  date: 2025-11-15
-  venue: YouTube Music Crate
-  vibe: Birthday party b2b crate
-  duration: Playlist
-  genres: [House, Dance, Electronic]
-  blurb: Archived YouTube Music setlist from Niko's 30th birthday b2b with Harbo.
-  url: https://music.youtube.com/playlist?list=PLkibZOlu344TI5x5xEP_eh3caJ3U8TcCK
-  youtubePlaylistId: PLkibZOlu344TI5x5xEP_eh3caJ3U8TcCK
-
-- id: ytm-donnas-5yr-2025
-  kind: playlist
-  title: Donna's 5 Year Anniversary w/ Niko J.
-  alias: AustnG
-  date: 2025-09-20
-  venue: Donna's · YT Music Crate
-  vibe: Anniversary club night crate
-  duration: Playlist
-  genres: [House, Disco, Dance]
-  blurb: Archived YouTube Music setlist from Donna's 5 Year Anniversary night with Niko J.
-  url: https://music.youtube.com/playlist?list=PLkibZOlu344TQsYp4HX4zNzzLQ8XLhi40
-  youtubePlaylistId: PLkibZOlu344TQsYp4HX4zNzzLQ8XLhi40
-
-- id: ytm-nye-2024
-  kind: playlist
-  title: New Years Eve 2024
-  alias: AustnG
-  date: 2024-12-31
-  venue: YouTube Music Crate
-  vibe: Countdown and late-night NYE set
-  duration: Playlist
-  genres: [House, Dance, Electronic]
-  blurb: Archived YouTube Music crate from New Years Eve 2024.
-  url: https://music.youtube.com/playlist?list=PLkibZOlu344QHSoVZ21p5qnjdw-GRsG_1
-  youtubePlaylistId: PLkibZOlu344QHSoVZ21p5qnjdw-GRsG_1
+  date: "2026-11-21"
+  blurb: Sequel set to the 2019 Enter the Taytrix night.
 
 - id: lost-packets-pride-2023
   kind: set
   title: Lost Packets & Pride Sets
-  alias: AustnG
-  date: 2023-10
-  venue: Bowling Green, KY
-  vibe: Club, b2b, and house
-  bpm: 118–126 BPM
-  duration: Live sets
-  genres: [House, Disco, Club]
-  blurb: Back-to-back sets in Bowling Green including Lost Packets (b2b with Andy) and Pride (with Ashley).
+  date: "2023-10"
+  blurb: Back-to-back sets in Bowling Green including Lost Packets (with Andy) and Pride (with Ashley).
 
 - id: the-alcove-2022
   kind: set
   title: The Alcove — Funk & Disco Set
-  alias: AustnG
-  date: 2022-09
-  venue: The Alcove
-  vibe: French funk, nu-disco, and groove
-  bpm: 108–120 BPM
-  duration: Crate archive
-  genres: [Disco, Funk, Nu-Disco]
-  blurb: Warm groove-heavy crate built for The Alcove, blending French touch, modern funk, boogie, and live-band disco edits.
+  date: "2022-09-16"
+  blurb: French touch, modern funk, boogie, and live-band disco edits at The Alcove.
   cues:
     - { time: "00:00", track: "Summer Mix 2019", artist: "Funky French League (Young Pulse & Uncle T)" }
     - { time: "04:15", track: "Da Fonk", artist: "Dabeull" }
@@ -147,52 +94,23 @@
   kind: set
   title: Enter the Taytrix & Art Show Sets
   alias: DJ Auzey
-  date: 2019-06
-  venue: Bowling Green, KY
-  vibe: Late-night party and art show
-  genres: [Electronic, Dance, Mashup]
-  blurb: Live 2019 run covering Enter the Taytrix, the Bowling Green Art Show, and b2b sessions with Duncan.
+  date: "2019-06"
+  blurb: Enter the Taytrix, Bowling Green Art Show, and b2b sessions with Duncan.
 
 - id: site-theme-cut
   kind: track
   title: Site Theme (Original Loop)
-  alias: AustnG
-  date: 2026-01
-  venue: Studio Cut
-  vibe: Short electronic sting
+  date: "2026-01"
   duration: "0:08"
-  genres: [Electronic, Loop]
-  blurb: Short original electronic sting made for austng.github.io. Playable directly in the spectrum-stripe deck.
+  blurb: Short original electronic sting made for austng.github.io.
   audio: /audio/site-theme.mp3
 
-# --- Template for adding a YouTube Music playlist or filmed YouTube DJ set ---
-#
-# - id: ytm-crate-02
+# --- Template for adding a YouTube Music playlist ---
+# - id: ytm-set-slug
 #   kind: playlist
-#   title: Late Night House Crate
-#   alias: AustnG
-#   date: Ongoing
-#   venue: YouTube Music
-#   vibe: Deep house and nocturnal grooves
-#   duration: Playlist
-#   genres: [House, Electronic]
-#   blurb: One sentence on the mood and where this crate fits.
+#   title: Event or Set Name
+#   date: "2026-12-01"
+#   blurb: Optional short description.
+#   artwork: /images/dj/set-cover.jpg
 #   url: https://music.youtube.com/playlist?list=YOUR_PLAYLIST_ID
 #   youtubePlaylistId: YOUR_PLAYLIST_ID
-#
-# - id: filmed-set-slug
-#   kind: set
-#   title: Live Filmed Set Title
-#   alias: AustnG
-#   date: 2026-12
-#   venue: Studio / Venue
-#   vibe: Peak-hour house
-#   bpm: 124 BPM
-#   duration: 58 min
-#   genres: [House, Tech House]
-#   blurb: Recorded live on Traktor Kontrol S5.
-#   url: https://www.youtube.com/watch?v=YOUR_VIDEO_ID
-#   youtubeId: YOUR_VIDEO_ID
-#   cues:
-#     - { time: "00:00", track: "Opening Track", artist: "Artist" }
-#     - { time: "04:30", track: "Second Track", artist: "Artist" }

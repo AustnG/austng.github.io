@@ -1,290 +1,51 @@
 ---
 import Base from '../layouts/Base.astro';
-import GalleryPanel from '../components/GalleryPanel.astro';
-import HalftoneMark from '../components/HalftoneMark.astro';
 import Poster from '../components/Poster.astro';
-import AudioDeck, { type DeckTrack } from '../components/AudioDeck.astro';
-import { getCollection } from 'astro:content';
-
-const bands = (await getCollection('bands')).map((b) => ({ id: b.id, ...b.data }));
-const djItems = (await getCollection('dj')).map((d) => ({ id: d.id, ...d.data }));
-
-const playableTracks: DeckTrack[] = [
-  ...bands.flatMap((b) =>
-    b.tracks
-      .filter((t) => Boolean(t.audio))
-      .map((t) => ({
-        title: t.title,
-        subtitle: `${b.name} · ${t.note ?? b.genre ?? 'Instrumental demo'}`,
-        src: t.audio!,
-        duration: t.duration,
-        tag: 'Side B',
-      })),
-  ),
-  ...djItems
-    .filter((d) => Boolean(d.audio))
-    .map((d) => ({
-      title: d.title,
-      subtitle: `${d.alias} · ${d.vibe ?? 'Digital cut'}`,
-      src: d.audio!,
-      duration: d.duration,
-      tag: 'Side A',
-    })),
-];
-
-const timeline = [
-  {
-    era: '2024 – 2026',
-    sideA: "Enter the Taytrix II, Drunken Hines Fest, 90's Night & 5 Year Anniversary at Donna's, Niko's 30th, and NYE 2024 sets archived on YouTube Music.",
-    sideB: 'Ongoing solo rock, stoner, and heavy guitar demos.',
-  },
-  {
-    era: '2022 – 2023',
-    sideA: 'Live DJ run in Bowling Green: The Alcove (funk and disco), Lost Packets b2b, Pride, and Graduation sets.',
-    sideB: 'Home-tracked riffs and instrumental recordings.',
-  },
-  {
-    era: '2018 – 2019',
-    sideA: 'Enter the Taytrix, Bowling Green Art Show, and b2b sessions under DJ Auzey.',
-    sideB: 'Solo rock and metal riff archive sessions.',
-  },
-  {
-    era: '2017',
-    sideA: 'New Years mixes and SoundCloud uploads.',
-    sideB: 'Rat Jaw — fuzz-heavy rock and stoner originals (Rat Trap, Bite Down, Fuzz Monster).',
-  },
-  {
-    era: '2014 – 2016',
-    sideA: 'Twenty Aprils, Spring Break sets, and early SoundCloud mixes.',
-    sideB: 'Muddy Buddy (2014–2015), Labor Day (2015–2016), and Shit Show (2015–2016).',
-  },
-  {
-    era: '2010 – 2013',
-    sideA: 'DJ Auzey beginnings: Fruity Loops EP, mashups, remixes, and early Traktor sets.',
-    sideB: 'Guitar, bass, and drum shed sessions.',
-  },
-];
 ---
 <Base
   title="Music, Austin Greer"
   current="music"
-  description="Two sides of Austin Greer's music: Side A for DJ sets, SoundCloud, and YouTube Music crates; Side B for rock, punk, and metal bands and demos."
+  description="Two sides of Austin Greer's music: Digital & DJ sets on Side A, and rock, punk, and metal bands on Side B."
 >
   <section class="wrap page-head">
     <p class="label" data-decode>03 / Music</p>
     <h1>Two sides of the record</h1>
-    <p class="intro">
-      Everything I make falls onto one of two sides: live DJ sets, SoundCloud mixes, and YouTube Music crates on Side A; rock, punk, and metal bands and guitar demos on Side B.
-    </p>
+    <p class="intro">Pick a side to explore DJ sets and playlists, or bands and guitar recordings.</p>
   </section>
 
-  <!-- Interactive Side A / Side B Switcher inside a Vid00 Gallery Panel -->
-  <section class="wrap switcher-section" data-reveal>
-    <div class="switcher" data-side-switcher>
-      <div class="switcher__bar" role="group" aria-label="Choose a side of music">
-        <button type="button" class="pill label is-active" data-side-btn="a" aria-pressed="true">
-          Side A · Digital &amp; DJ
-        </button>
-        <button type="button" class="pill label" data-side-btn="b" aria-pressed="false">
-          Side B · Bands &amp; Rock
-        </button>
-      </div>
-
-      <div data-side-panel="a">
-        <GalleryPanel tl="SIDE A / DIGITAL" tr="AustnG · DJ Auzey" bl="SoundCloud · YT Music" br="Live sets & [crates]">
-          <div class="panel-grid">
-            <div class="panel-mark">
-              <HalftoneMark glyphs={['DJ', 'AG', 'note']} label="Side A DJ mark" grid={48} />
-            </div>
-            <div class="panel-copy">
-              <p class="panel-label">Digital &amp; DJ</p>
-              <h2>Sets, mixes, and crates</h2>
-              <p>
-                Live event sets, SoundCloud mixes and mashups, and YouTube Music playlists used to organize and archive crates by mood and energy.
-              </p>
-              <div class="panel-actions">
-                <a class="panel-btn panel-btn--solid" href="/dj">Open Side A (/dj) →</a>
-                <a class="panel-btn" href="https://soundcloud.com/austng" target="_blank" rel="noopener">SoundCloud ↗</a>
-              </div>
-            </div>
-          </div>
-        </GalleryPanel>
-      </div>
-
-      <div data-side-panel="b" hidden>
-        <GalleryPanel tl="SIDE B / INSTRUMENTAL" tr="Rock · Punk · Metal" bl="2014 – present" br="Bands & [demos]">
-          <div class="panel-grid">
-            <div class="panel-mark">
-              <HalftoneMark glyphs={['note', 'RJ', 'MB']} label="Side B bands mark" grid={48} />
-            </div>
-            <div class="panel-copy">
-              <p class="panel-label">Instrumental &amp; Bands</p>
-              <h2>Rock, punk, and metal</h2>
-              <p>
-                Band archives from Muddy Buddy, Labor Day, Shit Show, and Rat Jaw, plus home-tracked guitar, bass, and drum demos you can play right here.
-              </p>
-              <div class="panel-actions">
-                <a class="panel-btn panel-btn--solid" href="/bands">Open Side B (/bands) →</a>
-                <a class="panel-btn" href="#studio-deck">Listen to demos ↓</a>
-              </div>
-            </div>
-          </div>
-        </GalleryPanel>
-      </div>
-    </div>
-  </section>
-
-  <!-- Dual-Side Poster Doors (Vid01) -->
-  <section class="wrap section">
-    <div class="section-head">
-      <h2 data-reveal>Pick a side</h2>
-      <span class="label" data-decode>Direct shareable pages</span>
-    </div>
+  <section class="wrap doors-section">
     <div class="doors">
       <Poster
         href="/dj"
         title="Side A / Digital & DJ"
-        caption="Live sets, SoundCloud, and YT Music crates"
+        caption="DJ sets, SoundCloud, and YouTube Music playlists"
         shape="wave"
       />
       <Poster
         href="/bands"
         title="Side B / Bands & Rock"
-        caption="Muddy Buddy · Labor Day · Shit Show · Rat Jaw"
+        caption="Rock, punk, and metal bands and recordings"
         shape="pulse"
       />
     </div>
   </section>
-
-  <!-- Audio-Reactive Spectrum Stripe Deck -->
-  <section class="wrap section" id="studio-deck">
-    <div class="section-head">
-      <h2 data-reveal>Listen now</h2>
-      <span class="label" data-decode>{playableTracks.length} playable cuts in repo</span>
-    </div>
-    <AudioDeck
-      eyebrow="Web Audio · Spectrum stripes"
-      heading="Original demos & cuts"
-      tracks={playableTracks}
-    />
-  </section>
-
-  <!-- Dual-Lane Music Timeline -->
-  <section class="wrap section">
-    <div class="section-head">
-      <h2 data-reveal>Parallel timeline</h2>
-      <span class="label" data-decode>2010 – 2026</span>
-    </div>
-    <div class="lanes-head">
-      <span class="label">Era</span>
-      <span class="label label--ink">Side A · Digital &amp; DJ</span>
-      <span class="label label--ink">Side B · Bands &amp; Rock</span>
-    </div>
-    <ol class="lanes">
-      {timeline.map((row) => (
-        <li class="lanes__row" data-reveal>
-          <span class="label label--ink lanes__era">{row.era}</span>
-          <p class="lanes__cell"><span class="lanes__mobile label">Side A · </span>{row.sideA}</p>
-          <p class="lanes__cell"><span class="lanes__mobile label">Side B · </span>{row.sideB}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
 </Base>
 
-<script>
-  import { mountMusicUi } from '../scripts/music-ui';
-  mountMusicUi();
-</script>
-
 <style>
-  .page-head { padding-top: clamp(2rem, 1rem + 5vw, 6rem); padding-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+  .page-head {
+    padding-top: clamp(2rem, 1rem + 5vw, 5.5rem);
+    padding-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
   h1 { font-size: var(--step-4); letter-spacing: -0.045em; margin-top: 1rem; max-width: 14ch; }
-  .intro { margin-top: 1.25rem; font-size: var(--step-1); color: var(--ink-soft); max-width: 54ch; }
-
-  .switcher-section { padding-bottom: 1rem; }
-  .switcher__bar { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
-  .pill {
-    padding: 0.55rem 1rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--ink-muted);
-    cursor: pointer;
-    transition: background var(--dur) var(--ease-out), color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
-  }
-  .pill:hover { border-color: var(--ink); color: var(--ink); }
-  .pill.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-
-  .panel-grid {
-    width: 100%;
-    max-width: 56rem;
-    display: grid;
-    grid-template-columns: minmax(140px, 240px) 1fr;
-    align-items: center;
-    gap: clamp(1.5rem, 1rem + 3vw, 3.5rem);
-    color: var(--gallery-ink);
-  }
-  .panel-mark { width: 100%; max-width: 220px; justify-self: center; }
-  .panel-copy { display: grid; gap: 0.75rem; }
-  .panel-label {
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--gallery-muted);
-  }
-  .panel-copy h2 { font-size: var(--step-3); letter-spacing: -0.03em; color: var(--gallery-ink); }
-  .panel-copy p { color: var(--gallery-muted); max-width: 44ch; line-height: 1.55; }
-  .panel-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 0.35rem; }
-  .panel-btn {
-    display: inline-flex;
-    align-items: center;
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 0.7em 1.15em;
-    border-radius: 999px;
-    border: 1px solid var(--gallery-ink);
-    color: var(--gallery-ink);
-    transition: opacity var(--dur-fast) var(--ease-out);
-  }
-  .panel-btn:hover { opacity: 0.78; }
-  .panel-btn--solid { background: var(--gallery-ink); color: var(--gallery); }
-
+  .intro { margin-top: 1.15rem; font-size: var(--step-1); color: var(--ink-soft); max-width: 48ch; }
+  .doors-section { padding-bottom: clamp(4rem, 3rem + 5vw, 7rem); }
   .doors {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(1rem, 0.5rem + 2vw, 2rem);
     max-width: 58rem;
   }
-
-  .lanes-head {
-    display: grid;
-    grid-template-columns: 9rem 1fr 1fr;
-    gap: 1.5rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--line-strong);
-  }
-  .lanes { list-style: none; margin: 0; padding: 0; }
-  .lanes__row {
-    display: grid;
-    grid-template-columns: 9rem 1fr 1fr;
-    gap: 1.5rem;
-    padding: 1.25rem 0;
-    border-bottom: 1px solid var(--line);
-    align-items: baseline;
-  }
-  .lanes__cell { color: var(--ink-soft); font-size: var(--step--1); line-height: 1.55; }
-  .lanes__mobile { display: none; }
-
-  @media (max-width: 780px) {
-    .panel-grid { grid-template-columns: 1fr; text-align: left; }
-    .panel-mark { max-width: 170px; justify-self: start; }
+  @media (max-width: 719px) {
     .doors { grid-template-columns: 1fr; }
-    .lanes-head { display: none; }
-    .lanes__row { grid-template-columns: 1fr; gap: 0.5rem; }
-    .lanes__mobile { display: inline; }
   }
 </style>

@@ -6,202 +6,245 @@ import AudioDeck, { type DeckTrack } from '../components/AudioDeck.astro';
 import { getCollection } from 'astro:content';
 
 const items = (await getCollection('dj')).map((d) => ({ id: d.id, ...d.data }));
+const playlists = items.filter((i) => i.kind === 'playlist');
+const soundcloud = items.filter((i) => i.kind === 'soundcloud');
+const liveSets = items.filter((i) => i.kind === 'set');
+const deckTracks: DeckTrack[] = items
+  .filter((d) => Boolean(d.audio))
+  .map((d) => ({
+    title: d.title,
+    subtitle: d.blurb ?? d.alias,
+    src: d.audio!,
+    duration: d.duration,
+    tag: 'Digital',
+  }));
+
 const rig = (await getCollection('musicRig'))
   .map((r) => r.data)
   .filter((r) => r.side === 'digital')
   .sort((a, b) => a.order - b.order);
 
-const genres = [...new Set(items.flatMap((i) => i.genres))].sort((a, b) => a.localeCompare(b));
-
-const kindLabel = {
-  set: 'Live set',
-  playlist: 'YT Music crate',
-  soundcloud: 'SoundCloud',
-  track: 'Original cut',
-} as const;
-
-const deckTracks: DeckTrack[] = items
-  .filter((d) => Boolean(d.audio))
-  .map((d) => ({
-    title: d.title,
-    subtitle: `${d.alias} · ${d.vibe ?? d.venue ?? 'Digital cut'}`,
-    src: d.audio!,
-    duration: d.duration,
-    tag: 'Digital',
-  }));
+const timeline = [
+  {
+    era: '2024 – 2026',
+    note: "Enter the Taytrix II, Drunken Hines Fest, 90's Night and 5 Year Anniversary at Donna's, Niko's 30th, and New Years Eve 2024 sets archived on YouTube Music.",
+  },
+  {
+    era: '2022 – 2023',
+    note: 'Live sets around Bowling Green including The Alcove, Lost Packets b2b with Andy, Pride with Ashley, Back 2 School, and Graduation sets.',
+  },
+  {
+    era: '2018 – 2019',
+    note: 'Enter the Taytrix, Bowling Green Art Show, and b2b sessions under DJ Auzey.',
+  },
+  {
+    era: '2014 – 2017',
+    note: 'Twenty Aprils, Spring Break sets, New Years mixes, and SoundCloud uploads.',
+  },
+  {
+    era: '2010 – 2013',
+    note: 'DJ Auzey beginnings: Fruity Loops EP, mashups, remixes, and early Traktor sets.',
+  },
+];
 ---
 <Base
   title="Digital & DJ, Austin Greer"
   current="music"
-  description="Side A of Austin Greer's music: DJ sets, SoundCloud mixes under AustnG and DJ Auzey, YouTube Music crate playlists, and booth gear."
+  description="Side A of Austin Greer's music: DJ set playlists on YouTube Music, SoundCloud archive, live sets, timeline, and booth rig."
 >
   <section class="wrap crumb-bar">
-    <a class="label link" href="/music">← Music hub</a>
-    <a class="label label--ink link" href="/bands">Flip to Side B: Bands &amp; Rock →</a>
+    <a class="label link" href="/music">← Music</a>
+    <a class="label label--ink link" href="/bands">Side B: Bands &amp; Rock →</a>
   </section>
 
   <section class="wrap feature">
     <div class="feature__text">
       <p class="label" data-decode>03A / Side A · Digital &amp; DJ</p>
-      <h1>Sets, crates, and SoundCloud</h1>
+      <h1>DJ sets &amp; playlists</h1>
       <p class="intro">
-        Live DJ sets, SoundCloud mixes and mashups from the DJ Auzey and AustnG archives, and YouTube Music playlists used to catalog sets by energy and genre.
+        Archived YouTube Music set playlists, SoundCloud mixes from AustnG and DJ Auzey, and live sets from the past decade.
       </p>
       <div class="hero-links">
         <a class="btn btn--solid" href="https://soundcloud.com/austng" target="_blank" rel="noopener">
           SoundCloud <span class="arrow">↗</span>
         </a>
-        <a class="btn" href="#the-crate">
-          Browse YT Music crates ↓
-        </a>
+        <a class="btn" href="#playlists">YouTube Music sets ↓</a>
       </div>
     </div>
     <div class="feature__art"><StripeArt shape="wave" cols={40} /></div>
   </section>
 
-  <!-- Record-Crate Filter Bar + Catalog -->
-  <section class="wrap section" id="the-crate">
+  <!-- YouTube Music Set Playlists (Clean: artwork, date, name, optional description) -->
+  <section class="wrap section" id="playlists">
     <div class="section-head">
-      <h2 data-reveal>The crate</h2>
-      <span class="label" data-crate-count>Showing {String(items.length).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span>
+      <h2 data-reveal>YouTube Music playlists</h2>
+      <span class="label" data-decode>{playlists.length} archived sets</span>
     </div>
 
-    <div class="crate-filters" data-crate-filters>
-      <div class="filter-row" role="group" aria-label="Filter by format">
-        <span class="label filter-label">Format</span>
-        <button type="button" class="pill label is-active" data-filter-kind="all" aria-pressed="true">All</button>
-        <button type="button" class="pill label" data-filter-kind="set" aria-pressed="false">Live sets</button>
-        <button type="button" class="pill label" data-filter-kind="playlist" aria-pressed="false">YT Music crates</button>
-        <button type="button" class="pill label" data-filter-kind="soundcloud" aria-pressed="false">SoundCloud</button>
-        <button type="button" class="pill label" data-filter-kind="track" aria-pressed="false">Original cuts</button>
-      </div>
-      <div class="filter-row" role="group" aria-label="Filter by genre">
-        <span class="label filter-label">Genre</span>
-        <button type="button" class="pill label is-active" data-filter-genre="all" aria-pressed="true">Any</button>
-        {genres.map((g) => (
-          <button type="button" class="pill label" data-filter-genre={g} aria-pressed="false">{g}</button>
-        ))}
-      </div>
-    </div>
-
-    <ul class="crate-list">
-      {items.map((item) => (
-        <li
-          class="set-card"
-          data-crate-item
-          data-set-card
-          data-kind={item.kind}
-          data-genres={item.genres.join('|')}
-          data-reveal
-        >
-          <div class="set-card__head">
-            <div class="set-card__meta">
-              <span class="chip-tag label">{kindLabel[item.kind]}</span>
-              <span class="label">{item.date}</span>
-              {item.venue && <span class="label">{item.venue}</span>}
-              {item.bpm && <span class="label">{item.bpm}</span>}
-              {item.duration && <span class="label">{item.duration}</span>}
-            </div>
-            <h3>{item.title}</h3>
-            <p class="set-card__blurb">{item.blurb}</p>
-            {item.genres.length > 0 && (
-              <p class="label set-card__genres">{item.alias} · {item.genres.join(' · ')}</p>
+    <ul class="playlist-grid">
+      {playlists.map((item) => (
+        <li class="pl-card" data-reveal>
+          <a class="pl-card__art" href={item.url} target="_blank" rel="noopener" aria-label={`Open ${item.title} on YouTube Music`}>
+            {item.artwork ? (
+              <img src={item.artwork} alt={`${item.title} playlist cover`} loading="lazy" width="480" height="480" />
+            ) : (
+              <span class="label pl-card__fallback">{item.date}</span>
             )}
+          </a>
+          <div class="pl-card__body">
+            <span class="label">{item.date}</span>
+            <h3>{item.title}</h3>
+            {item.blurb && <p class="pl-card__desc">{item.blurb}</p>}
+            <div class="pl-card__actions">
+              {item.url && (
+                <a class="label label--ink link" href={item.url} target="_blank" rel="noopener">
+                  YouTube Music <span class="arrow">↗</span>
+                </a>
+              )}
+            </div>
           </div>
-
-          {item.youtubeId && (
-            <EmbedFacade
-              kind="youtube"
-              title={item.title}
-              subtitle="Filmed set · click any timestamp below to jump"
-              cta="Play set video"
-              youtubeId={item.youtubeId}
-              externalUrl={item.url}
-              externalLabel="Watch on YouTube"
-            />
-          )}
-
           {item.youtubePlaylistId && (
-            <EmbedFacade
-              kind="youtube-playlist"
-              title={item.title}
-              subtitle="Archived YouTube Music crate · loads on click"
-              cta="Load playlist player"
-              playlistId={item.youtubePlaylistId}
-              externalUrl={item.url}
-              externalLabel="Open in YouTube Music"
-            />
-          )}
-
-          {item.soundcloudUrl && (
-            <EmbedFacade
-              kind="soundcloud"
-              title={item.title}
-              subtitle="SoundCloud stream · loads on click"
-              cta="Load SoundCloud player"
-              soundcloudUrl={item.soundcloudUrl}
-              externalUrl={item.url}
-              externalLabel="Open SoundCloud"
-            />
-          )}
-
-          {item.audio && (
-            <div class="set-card__actions">
-              <button type="button" class="btn btn--solid btn--sm" data-play-src={item.audio}>
-                Play in visualizer ↓
-              </button>
+            <div class="pl-card__embed">
+              <EmbedFacade
+                kind="youtube-playlist"
+                title={item.title}
+                subtitle="Embedded playlist player"
+                cta="Play here"
+                playlistId={item.youtubePlaylistId}
+              />
             </div>
-          )}
-
-          {!item.youtubeId && !item.youtubePlaylistId && !item.soundcloudUrl && item.url && (
-            <div class="set-card__actions">
-              <a class="label label--ink link" href={item.url} target="_blank" rel="noopener">
-                Open link <span class="arrow">↗</span>
-              </a>
-            </div>
-          )}
-
-          {item.cues.length > 0 && (
-            <details class="cues" open={item.id === 'the-alcove-2022'}>
-              <summary class="label label--ink cues__summary">
-                Cue sheet / highlights ({item.cues.length} tracks)
-              </summary>
-              <ol class="cues__list">
-                {item.cues.map((c) => (
-                  <li>
-                    <button
-                      type="button"
-                      class="cue-row"
-                      data-cue-btn
-                      data-cue-time={c.time}
-                    >
-                      <span class="label cue-row__time">{c.time}</span>
-                      <span class="cue-row__track">{c.track}</span>
-                      {c.artist && <span class="cue-row__artist">{c.artist}</span>}
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            </details>
           )}
         </li>
       ))}
     </ul>
   </section>
 
+  <!-- SoundCloud -->
+  {soundcloud.length > 0 && (
+    <section class="wrap section">
+      <div class="section-head">
+        <h2 data-reveal>SoundCloud</h2>
+        <span class="label" data-decode>AustnG · DJ Auzey</span>
+      </div>
+      <div class="stack">
+        {soundcloud.map((item) => (
+          <article class="set-card" data-set-card data-reveal>
+            <div class="set-card__head">
+              <span class="label">{item.date}</span>
+              <h3>{item.title}</h3>
+              {item.blurb && <p class="set-card__blurb">{item.blurb}</p>}
+            </div>
+            {item.soundcloudUrl && (
+              <EmbedFacade
+                kind="soundcloud"
+                title={item.title}
+                subtitle="SoundCloud stream · loads on click"
+                cta="Load SoundCloud player"
+                soundcloudUrl={item.soundcloudUrl}
+                externalUrl={item.url}
+                externalLabel="Open SoundCloud"
+              />
+            )}
+            {item.cues.length > 0 && (
+              <details class="cues">
+                <summary class="label label--ink cues__summary">Archive highlights ({item.cues.length})</summary>
+                <ol class="cues__list">
+                  {item.cues.map((c) => (
+                    <li>
+                      <button type="button" class="cue-row" data-cue-btn data-cue-time={c.time}>
+                        <span class="label cue-row__time">{c.time}</span>
+                        <span>{c.track}</span>
+                        {c.artist && <span class="cue-row__artist">{c.artist}</span>}
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Live Sets & Cue Sheets -->
+  {liveSets.length > 0 && (
+    <section class="wrap section">
+      <div class="section-head">
+        <h2 data-reveal>Live sets &amp; shows</h2>
+        <span class="label" data-decode>{liveSets.length} logged</span>
+      </div>
+      <div class="stack">
+        {liveSets.map((item) => (
+          <article class="set-card" data-set-card data-reveal>
+            <div class="set-card__head">
+              <span class="label">{item.date}</span>
+              <h3>{item.title}</h3>
+              {item.blurb && <p class="set-card__blurb">{item.blurb}</p>}
+            </div>
+            {item.youtubeId && (
+              <EmbedFacade
+                kind="youtube"
+                title={item.title}
+                subtitle="Filmed set · click a timestamp below to jump"
+                cta="Play set video"
+                youtubeId={item.youtubeId}
+                externalUrl={item.url}
+                externalLabel="Watch on YouTube"
+              />
+            )}
+            {item.cues.length > 0 && (
+              <details class="cues" open={item.id === 'the-alcove-2022'}>
+                <summary class="label label--ink cues__summary">Tracklist ({item.cues.length})</summary>
+                <ol class="cues__list">
+                  {item.cues.map((c) => (
+                    <li>
+                      <button type="button" class="cue-row" data-cue-btn data-cue-time={c.time}>
+                        <span class="label cue-row__time">{c.time}</span>
+                        <span>{c.track}</span>
+                        {c.artist && <span class="cue-row__artist">{c.artist}</span>}
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Original Digital Cuts -->
   {deckTracks.length > 0 && (
     <section class="wrap section" id="dj-deck">
       <div class="section-head">
-        <h2 data-reveal>Digital audio cut</h2>
+        <h2 data-reveal>Original digital cuts</h2>
         <span class="label" data-decode>Hosted in repo</span>
       </div>
       <AudioDeck
         eyebrow="Side A · Spectrum stripes"
-        heading="Original digital cuts"
+        heading="Digital cuts"
         tracks={deckTracks}
       />
     </section>
   )}
+
+  <!-- DJ Timeline -->
+  <section class="wrap section">
+    <div class="section-head">
+      <h2 data-reveal>DJ timeline</h2>
+      <span class="label" data-decode>2010 – 2026</span>
+    </div>
+    <ol class="timeline">
+      {timeline.map((row) => (
+        <li data-reveal>
+          <span class="label label--ink">{row.era}</span>
+          <p>{row.note}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
 
   <!-- Booth & Production Rig -->
   <section class="wrap section">
@@ -241,64 +284,77 @@ const deckTracks: DeckTrack[] = items
     grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
     gap: 2rem;
-    min-height: min(68svh, 640px);
+    min-height: min(62svh, 580px);
     padding-top: 1.5rem;
   }
-  .feature__art { height: min(52svh, 460px); }
+  .feature__art { height: min(48svh, 420px); }
   h1 { font-size: var(--step-4); letter-spacing: -0.045em; margin-top: 1rem; max-width: 14ch; }
   .intro { margin-top: 1.25rem; font-size: var(--step-1); color: var(--ink-soft); max-width: 46ch; }
   .hero-links { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 1.75rem; }
 
-  .crate-filters {
+  /* Clean playlist artwork grid */
+  .playlist-grid {
     display: grid;
-    gap: 0.75rem;
-    margin-bottom: 2rem;
-    padding: 1rem 1.2rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: clamp(1.1rem, 0.7rem + 1.5vw, 1.75rem);
+  }
+  .pl-card {
+    display: flex;
+    flex-direction: column;
     background: var(--bg-raised);
     border: 1px solid var(--line);
     border-radius: var(--radius);
+    overflow: hidden;
   }
-  .filter-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-  .filter-label { min-width: 4.5rem; }
-  .pill {
-    padding: 0.35rem 0.75rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--ink-muted);
-    cursor: pointer;
-    transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  .pl-card__art {
+    display: block;
+    aspect-ratio: 1 / 1;
+    background: var(--bg-poster);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
   }
-  .pill:hover { border-color: var(--line-strong); color: var(--ink); }
-  .pill.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .pl-card__art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+  .pl-card__art:hover img { transform: scale(1.03); }
+  .pl-card__fallback {
+    height: 100%;
+    display: grid;
+    place-items: center;
+  }
+  .pl-card__body {
+    padding: 1.15rem 1.25rem;
+    display: grid;
+    gap: 0.45rem;
+    flex: 1;
+    align-content: start;
+  }
+  .pl-card__body h3 { font-size: var(--step-1); letter-spacing: -0.015em; line-height: 1.2; }
+  .pl-card__desc { color: var(--ink-muted); font-size: var(--step--1); line-height: 1.5; }
+  .pl-card__actions { margin-top: 0.35rem; }
+  .pl-card__embed { padding: 0 1.25rem 1.25rem; }
 
-  .crate-list { display: grid; gap: 1.5rem; }
+  .stack { display: grid; gap: 1.4rem; }
   .set-card {
     display: grid;
-    gap: 1.15rem;
-    padding: clamp(1.25rem, 1rem + 1.5vw, 1.85rem);
+    gap: 1.1rem;
+    padding: clamp(1.25rem, 1rem + 1.5vw, 1.75rem);
     background: var(--bg-raised);
     border: 1px solid var(--line);
     border-radius: var(--radius);
   }
-  .set-card__head { display: grid; gap: 0.55rem; }
-  .set-card__meta { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
-  .chip-tag {
-    background: var(--ink);
-    color: var(--bg);
-    padding: 0.12em 0.5em;
-  }
+  .set-card__head { display: grid; gap: 0.45rem; }
   .set-card h3 { font-size: var(--step-2); letter-spacing: -0.02em; }
-  .set-card__blurb { color: var(--ink-soft); max-width: var(--measure); font-size: var(--step-0); }
-  .set-card__genres { color: var(--ink-faint); }
-  .set-card__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-  .btn--sm { padding: 0.55em 1.05em; font-size: var(--step--2); }
+  .set-card__blurb { color: var(--ink-soft); max-width: var(--measure); }
 
-  .cues { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+  .cues { border-top: 1px solid var(--line); padding-top: 0.85rem; }
   .cues__summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.5rem; }
   .cues__summary::before { content: '+'; color: var(--spec-3); }
   .cues[open] .cues__summary::before { content: '−'; }
-  .cues__list { list-style: none; margin: 0.85rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .cues__list { list-style: none; margin: 0.8rem 0 0; padding: 0; border-top: 1px solid var(--line); }
   .cue-row {
     width: 100%;
     display: grid;
@@ -320,6 +376,17 @@ const deckTracks: DeckTrack[] = items
   .cue-row.is-active .cue-row__time { color: var(--spec-3); }
   .cue-row__artist { color: var(--ink-muted); text-align: right; }
 
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 1.5rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .timeline p { color: var(--ink-soft); font-size: var(--step--1); line-height: 1.55; max-width: var(--measure); }
+
   .rig-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem; }
   .rig-card {
     padding: 1.4rem;
@@ -336,8 +403,9 @@ const deckTracks: DeckTrack[] = items
 
   @media (max-width: 780px) {
     .feature { grid-template-columns: 1fr; min-height: auto; }
-    .feature__art { height: 260px; order: -1; }
+    .feature__art { height: 250px; order: -1; }
     .cue-row { grid-template-columns: 3.5rem 1fr; }
     .cue-row__artist { grid-column: 2; text-align: left; }
+    .timeline li { grid-template-columns: 1fr; gap: 0.4rem; }
   }
 </style>
