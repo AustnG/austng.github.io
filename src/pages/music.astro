@@ -171,10 +171,10 @@ const bandsQr = await qrSvg(new URL('/bands', Astro.site).toString());
     color: var(--ink);
   }
 
-  /* ---------- SIDE B: Aggressive & Harsh (Bands) ---------- */
+  /* ---------- SIDE B: Raw & Edgy (Bands) ---------- */
   .door--bands {
     background: var(--bg);
-    border: 2px solid var(--line-strong);
+    border: 1px solid var(--line-strong);
     border-radius: 0;
   }
   .door--bands:hover,
@@ -187,22 +187,15 @@ const bandsQr = await qrSvg(new URL('/bands', Astro.site).toString());
     top: 0;
     left: 0;
     right: 0;
-    height: 8px;
+    height: 2px;
     z-index: 2;
-    background: repeating-linear-gradient(
-      -45deg,
-      var(--line-strong) 0 10px,
-      transparent 10px 20px
-    );
-    transition: background var(--dur-fast) var(--ease-out);
+    background: linear-gradient(90deg, var(--spec-1), var(--spec-2) 45%, transparent 90%);
+    opacity: 0.45;
+    transition: opacity var(--dur-fast) var(--ease-out);
   }
   .door--bands:hover .door__hazard,
   .door--bands:focus-visible .door__hazard {
-    background: repeating-linear-gradient(
-      -45deg,
-      var(--spec-1) 0 10px,
-      transparent 10px 20px
-    );
+    opacity: 1;
   }
   .door__slash {
     position: absolute;
@@ -210,28 +203,27 @@ const bandsQr = await qrSvg(new URL('/bands', Astro.site).toString());
     z-index: 0;
     background: repeating-linear-gradient(
       -32deg,
-      transparent 0 46px,
-      var(--line) 46px 47px
+      transparent 0 64px,
+      var(--line) 64px 65px
     );
-    opacity: 0.4;
+    opacity: 0.22;
     pointer-events: none;
   }
   .door__badge {
-    background: var(--ink);
-    color: var(--bg);
-    padding: 0.18em 0.55em;
-    font-weight: 600;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    padding: 0.16em 0.5em;
   }
   .door__title--bands {
     font-size: var(--step-3);
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: -0.045em;
-    line-height: 0.96;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
     color: var(--ink);
   }
   .door__qr--raw {
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line);
     padding: 3px;
   }
 
