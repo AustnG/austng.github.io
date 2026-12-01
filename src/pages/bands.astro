@@ -224,8 +224,9 @@ const deckTracks: DeckTrack[] = bands.flatMap((b) =>
     aspect-ratio: 4 / 3;
     display: grid;
     place-items: center;
+    overflow: hidden;
   }
-  .band__mark { width: 46%; }
+  .band__mark { width: 46%; aspect-ratio: 1; }
   .plate__corner {
     position: absolute;
     font-family: var(--font-mono);
