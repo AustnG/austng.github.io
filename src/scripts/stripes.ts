@@ -100,13 +100,13 @@ const SHAPES: Record<string, ShapeFn> = {
   },
   // Studio audio waveform / sound wave for Music (clean mirrored vertical bars, zero wobble)
   pulse(u, t) {
-    const norm = clamp(u / 1.35, -1, 1);
-    const env = Math.pow(Math.max(0, Math.cos((norm * Math.PI) / 2)), 0.72);
+    const norm = clamp(u / 1.48, -1, 1);
+    const env = Math.pow(Math.max(0, Math.cos((norm * Math.PI) / 2)), 0.55);
     const carrier =
-      Math.abs(Math.sin(u * 4.8 - t * 2.4)) * 0.52 +
-      Math.abs(Math.sin(u * 10.6 + t * 3.1)) * 0.3 +
-      Math.abs(Math.cos(u * 2.3 - t * 1.1)) * 0.18;
-    const h = 0.06 + env * (0.12 + carrier * 0.72);
+      Math.abs(Math.sin(u * 4.6 - t * 2.4)) * 0.5 +
+      Math.abs(Math.sin(u * 10.2 + t * 3.1)) * 0.3 +
+      Math.abs(Math.cos(u * 2.2 - t * 1.1)) * 0.2;
+    const h = 0.08 + env * (0.16 + carrier * 0.68);
     return [[-h, h]];
   },
   // Controlled overdriven waveform for Side B (Bands / Rock & Metal)
@@ -121,26 +121,39 @@ const SHAPES: Record<string, ShapeFn> = {
     const shift = Math.sin(u * 7.2 + t * 1.5) * 0.08 * env;
     return [[-h + shift, h + shift * 0.5]];
   },
-  // Striped portfolio showcase layout: crisp top browser/header bar + clean modular bento tiles
+  // Animated striped portfolio folder: tabbed back cover, waving/lifting inner sheets, and front pocket
   grid(u, t) {
-    const X = 0.98;
+    const X = 0.88;
     if (Math.abs(u) > X) return [];
-    const drift = Math.sin(t * 0.8) * 0.04;
-    // Outer frame rails on far left and far right
-    if (Math.abs(u) > X - 0.07) return [[-0.64, 0.64]];
+    const corner = Math.max(0, (Math.abs(u) - 0.76) / 0.12) * 0.07;
 
-    // Top browser/header bar (continuous across the window)
-    const out: Seg[] = [[-0.64, -0.49]];
-
-    // Clean vertical gutter between left featured project card and right stacked tiles
-    if (u > 0.04 && u < 0.16) return out;
-
-    if (u <= 0.04) {
-      // Left featured showcase card + subtle footer bar
-      out.push([-0.37, 0.38 + drift], [0.49 + drift * 0.5, 0.64]);
+    // Back folder rim with classic top-left folder tab and beveled step-down
+    let backTop = -0.5;
+    if (u <= -0.18) {
+      backTop = -0.7 + corner;
+    } else if (u < 0.0) {
+      const k = (u + 0.18) / 0.18;
+      backTop = -0.7 + k * 0.2;
     } else {
-      // Right column: two crisp stacked project tiles
-      out.push([-0.37, 0.07 - drift], [0.2 - drift, 0.64]);
+      backTop = -0.5 + corner;
+    }
+    const out: Seg[] = [[backTop, -0.4]];
+
+    // Animated portfolio pages gliding smoothly in a wave inside the folder pocket
+    if (u > -0.7 && u < 0.7) {
+      const sheetLift = Math.sin(t * 1.7 - u * 1.65) * 0.085;
+      const sheetTop = -0.29 - sheetLift;
+      out.push([sheetTop, -0.14]);
+    }
+
+    // Front folder cover with subtle breathing motion and minimal label cutout
+    const breath = Math.sin(t * 1.7) * 0.025;
+    const frontTop = -0.05 + breath + corner * 0.6;
+    const frontBot = 0.68 - corner;
+    if (u > -0.54 && u < 0.18) {
+      out.push([frontTop, 0.2 + breath * 0.6], [0.31 + breath * 0.6, frontBot]);
+    } else {
+      out.push([frontTop, frontBot]);
     }
     return out;
   },
@@ -148,7 +161,7 @@ const SHAPES: Record<string, ShapeFn> = {
 
 function extent(shape: string) {
   if (shape === 'ball') return 0.84;
-  if (shape === 'grid') return 0.98;
+  if (shape === 'grid') return 0.88;
   return shape === 'wave' || shape === 'pulse' || shape === 'shred' ? 1 : 0.78;
 }
 
@@ -181,10 +194,11 @@ export function mountStripes(canvas: HTMLCanvasElement) {
       if (f > 0.78) return mixHex(white, spec[1], (f - 0.78) / 0.1);
       return white;
     }
-    if (f < 0.12) return mixHex(spec[0], spec[1], f / 0.12);
-    if (f < 0.22) return mixHex(spec[1], white, (f - 0.12) / 0.1);
-    if (f > 0.88) return mixHex(spec[3], spec[4], (f - 0.88) / 0.12);
-    if (f > 0.78) return mixHex(white, spec[2], (f - 0.78) / 0.1);
+    if (f < 0.16) return mixHex(spec[0], spec[1], f / 0.16);
+    if (f < 0.3) return mixHex(spec[1], white, (f - 0.16) / 0.14);
+    if (f > 0.9) return mixHex(spec[3], spec[4], (f - 0.9) / 0.1);
+    if (f > 0.8) return mixHex(spec[2], spec[3], (f - 0.8) / 0.1);
+    if (f > 0.7) return mixHex(white, spec[2], (f - 0.7) / 0.1);
     return white;
   }
 
@@ -197,7 +211,7 @@ export function mountStripes(canvas: HTMLCanvasElement) {
     const cy = h / 2;
     const wide = shapeName === 'wave' || shapeName === 'pulse' || shapeName === 'shred';
     const round = shapeName === 'sphere' || shapeName === 'crescent' || shapeName === 'ball' || shapeName === 'grid';
-    const span = wide ? w / 2 / S : shapeName === 'grid' ? 1.05 : 1;
+    const span = wide ? w / 2 / S : 1;
     const edgy = shapeName === 'shred';
     const crisp = shapeName === 'ball' || shapeName === 'grid' || shapeName === 'pulse';
     const isBall = shapeName === 'ball';
@@ -216,7 +230,7 @@ export function mountStripes(canvas: HTMLCanvasElement) {
       const base = isBall
         ? ((2 * E * S) / cols) * 0.52
         : isGrid
-          ? ((2 * E * S) / cols) * 0.56
+          ? ((2 * E * S) / cols) * 0.54
           : (w / cols) * (edgy ? 0.35 : shapeName === 'pulse' ? 0.42 : 0.32);
       const lw = isGrid
         ? Math.max(1.5, base)
