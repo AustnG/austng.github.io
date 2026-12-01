@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Wordmark from '../components/Wordmark.astro';
-import GalleryPanel from '../components/GalleryPanel.astro';
 import HalftoneMark from '../components/HalftoneMark.astro';
 import Poster from '../components/Poster.astro';
 import { getProfile, getExperience } from '../lib/content';
@@ -10,21 +9,19 @@ const p = await getProfile();
 const experience = await getExperience();
 const current = experience.find((e) => !e.end);
 const keyProjects = experience.flatMap((e) => e.projects.map((pr) => ({ ...pr, company: e.company })));
-const year = new Date().getFullYear();
+
+const modes = [
+  { glyph: 'AG', label: 'Resume', href: '/resume' },
+  { glyph: 'code', label: 'Portfolio', href: '/portfolio' },
+  { glyph: 'note', label: 'Music', href: '/music' },
+  { glyph: 'ball', label: 'Sport', href: '/sport' },
+];
 ---
-<Base title={`${p.name}, ${p.headline}`}>
+<Base title={`${p.name}, ${p.headline}`} footerCta>
+  <!-- Compact, interactive hero: kinetic Wordmark + interactive Halftone switcher -->
   <section class="hero wrap">
-    <div class="hero__meta">
-      <span class="label" data-decode>Resume / Portfolio / {year}</span>
-      <span class="label hero__now">
-        <span class="dot" aria-hidden="true"></span>
-        Now at <span class="label--ink">{p.company}</span>
-      </span>
-    </div>
-
-    <Wordmark lines={['AUSTIN', 'GREER']} label={p.name} />
-
-    <div class="hero__foot">
+    <div class="hero__left">
+      <Wordmark lines={['AUSTIN', 'GREER']} label={p.name} />
       <p class="hero__lede">
         {p.headline}. {p.intro}
       </p>
@@ -33,14 +30,31 @@ const year = new Date().getFullYear();
         <a class="btn" href={p.links.linkedin} rel="me noopener" target="_blank">LinkedIn <span class="arrow">↗</span></a>
       </div>
     </div>
-  </section>
 
-  <section class="wrap mark-section" data-reveal>
-    <GalleryPanel tl="AG / selected" tr="Platform · Music · Sport" bl={String(year)} br={p.tagline} tall>
-      <div class="mark-wrap">
-        <HalftoneMark glyphs={['AG', 'code', 'note', 'ball']} label="Austin Greer monogram" grid={58} />
+    <div class="hero__deck" data-halftone-host data-hero-switcher>
+      <div class="deck-top">
+        <span class="deck-label" data-hero-status>01 / Resume</span>
+        <a class="deck-go" href="/resume" data-hero-go>Open <span class="arrow">↗</span></a>
       </div>
-    </GalleryPanel>
+
+      <div class="deck-mark" title="Click to morph">
+        <HalftoneMark glyphs={modes.map((m) => m.glyph)} label="Interactive Austin Greer monogram" grid={44} />
+      </div>
+
+      <div class="deck-pills" role="group" aria-label="Morph monogram">
+        {modes.map((m, idx) => (
+          <button
+            type="button"
+            class:list={['deck-pill', { 'is-active': idx === 0 }]}
+            data-halftone-pick={idx}
+            data-pick-label={`0${idx + 1} / ${m.label}`}
+            data-pick-href={m.href}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+    </div>
   </section>
 
   <section class="section wrap now">
@@ -86,92 +100,167 @@ const year = new Date().getFullYear();
       <span class="label" data-decode>02 / Everything else</span>
     </div>
     <div class="posters">
-      <Poster href="/portfolio" title="Portfolio" caption="Sites, apps, and experiments" shape="wave" />
+      <Poster href="/portfolio" title="Portfolio" caption="Sites, apps, and experiments" shape="grid" />
       <Poster href="/music" title="Music" caption="DJ sets, playlists, and bands" shape="pulse" />
-      <Poster href="/sport" title="Sport" caption="Toasty FC · BG Futsal" shape="sphere" />
+      <Poster href="/sport" title="Sport" caption="Toasty FC · BG Futsal" shape="ball" />
     </div>
   </section>
 </Base>
 
+<script>
+  const switcher = document.querySelector<HTMLElement>('[data-hero-switcher]');
+  if (switcher) {
+    const pills = [...switcher.querySelectorAll<HTMLButtonElement>('[data-halftone-pick]')];
+    const status = switcher.querySelector<HTMLElement>('[data-hero-status]');
+    const go = switcher.querySelector<HTMLAnchorElement>('[data-hero-go]');
+
+    const sync = (idx: number) => {
+      pills.forEach((btn, i) => btn.classList.toggle('is-active', i === idx));
+      const active = pills[idx];
+      if (!active) return;
+      if (status && active.dataset.pickLabel) status.textContent = active.dataset.pickLabel;
+      if (go && active.dataset.pickHref) go.href = active.dataset.pickHref;
+    };
+
+    switcher.addEventListener('halftone:change', (e) => {
+      const idx = (e as CustomEvent<{ index: number }>).detail?.index;
+      if (typeof idx === 'number') sync(idx);
+    });
+  }
+</script>
+
 <style>
   .hero {
-    min-height: calc(100svh - 4rem);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 2.5rem;
-    padding-top: 1.5rem;
-    padding-bottom: 2.5rem;
-    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(240px, 310px);
+    align-items: center;
+    gap: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+    padding-top: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+    padding-bottom: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+    border-bottom: 1px solid var(--line);
   }
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 10% 0 auto 30%;
-    height: 70%;
-    background: radial-gradient(closest-side, rgb(255 255 255 / 0.05), transparent);
-    pointer-events: none;
-    z-index: -1;
+  .hero__left {
+    display: grid;
+    gap: 1.15rem;
+    min-width: 0;
   }
-  .hero__meta { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-  .hero__now { display: inline-flex; align-items: center; gap: 0.5rem; }
-  .dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--spec-3);
-    box-shadow: 0 0 0 0 var(--spec-3);
-    animation: ping 2.4s var(--ease-out) infinite;
+  .hero__lede {
+    max-width: 44ch;
+    font-size: var(--step-0);
+    line-height: 1.5;
+    color: var(--ink-soft);
   }
-  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgb(142 238 230 / 0.6); } 80%, 100% { box-shadow: 0 0 0 9px rgb(142 238 230 / 0); } }
-  .hero__foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 2rem;
-    flex-wrap: wrap;
-  }
-  .hero__lede { max-width: 34ch; font-size: var(--step-1); color: var(--ink-soft); line-height: 1.45; }
-  .hero__cta { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .hero__cta { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+  .hero__cta .btn { padding: 0.65em 1.05em; font-size: var(--step--2); }
 
-  .mark-wrap { width: min(62vw, 420px); }
+  /* Interactive Vid00 halftone switcher tile */
+  .hero__deck {
+    background: var(--gallery);
+    color: var(--gallery-ink);
+    border-radius: 6px;
+    padding: 0.85rem 0.95rem;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .deck-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .deck-label, .deck-go {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--gallery-muted);
+  }
+  .deck-go {
+    color: var(--gallery-ink);
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+  .deck-go:hover { opacity: 0.65; }
+  .deck-mark {
+    width: min(176px, 68%);
+    margin-inline: auto;
+    aspect-ratio: 1;
+  }
+  .deck-pills {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.3rem;
+  }
+  .deck-pill {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.38rem 0.2rem;
+    border: 1px solid rgb(17 17 19 / 0.16);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--gallery-muted);
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  }
+  .deck-pill:hover { color: var(--gallery-ink); border-color: var(--gallery-ink); }
+  .deck-pill.is-active {
+    background: var(--gallery-ink);
+    color: var(--gallery);
+    border-color: var(--gallery-ink);
+  }
 
-  .now__grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(2rem, 1rem + 4vw, 6rem); }
-  .now__title { font-size: var(--step-3); line-height: 1.05; letter-spacing: -0.03em; margin-top: 0.8rem; }
-  .now__company { font-size: var(--step-1); color: var(--ink-muted); margin-top: 0.6rem; }
-  .now__summary { font-size: var(--step-1); line-height: 1.55; color: var(--ink-soft); max-width: var(--measure); }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2.5rem 0 0; }
-  .stats div { border-top: 1px solid var(--line); padding-top: 0.9rem; }
-  .stats dd { margin: 0.4rem 0 0; font-size: var(--step-3); letter-spacing: -0.03em; line-height: 1; }
+  .now__grid {
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.8fr) 1.6fr;
+    gap: clamp(1.25rem, 1rem + 2vw, 3rem);
+    align-items: start;
+  }
+  .now__title { font-size: var(--step-1); margin-top: 0.45rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .now__company { color: var(--ink-muted); margin-top: 0.25rem; font-size: var(--step--1); }
+  .now__summary { font-size: var(--step-0); line-height: 1.55; color: var(--ink-soft); max-width: var(--measure); }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .stats dd { margin: 0.25rem 0 0; font-size: var(--step-1); font-weight: 500; letter-spacing: -0.02em; }
 
   .index { list-style: none; margin: 0; padding: 0; }
   .index__row {
     display: grid;
-    grid-template-columns: 5rem 1fr 1.6fr auto;
-    gap: 1.25rem;
+    grid-template-columns: 3.5rem minmax(9rem, 13rem) 1fr auto;
     align-items: baseline;
-    padding: 1.2rem 0;
+    gap: 0.5rem 1.25rem;
+    padding: 0.85rem 0;
     border-bottom: 1px solid var(--line);
-    transition: background var(--dur) var(--ease-out), padding var(--dur) var(--ease-out);
+    transition: background var(--dur-fast) var(--ease-out);
   }
-  .index__row:hover { background: rgb(255 255 255 / 0.025); padding-inline: 0.75rem; }
-  .index__name { font-size: var(--step-1); letter-spacing: -0.01em; }
-  .index__desc { color: var(--ink-muted); font-size: var(--step--1); line-height: 1.5; }
+  .index__row:hover { background: rgb(255 255 255 / 0.025); }
+  .index__name { font-size: var(--step-0); font-weight: 500; letter-spacing: -0.01em; }
+  .index__desc { color: var(--ink-muted); font-size: var(--step--1); }
   .index__co { text-align: right; }
 
-  /* Three equal posters in one row; a single column on phones (see Poster.astro for the shape change). */
-  .posters { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 0.5rem + 2vw, 2rem); align-items: stretch; }
-
-  @media (max-width: 900px) {
-    .now__grid { grid-template-columns: 1fr; }
-    .index__row { grid-template-columns: 3.5rem 1fr; }
-    .index__desc { grid-column: 2; }
-    .index__co { grid-column: 2; text-align: left; }
+  .posters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.85rem, 0.5rem + 1vw, 1.35rem);
   }
-  @media (max-width: 719px) {
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 1.25rem; }
+    .hero__deck { max-width: 24rem; width: 100%; }
+    .deck-mark { width: 132px; }
+    .now__grid { grid-template-columns: 1fr; }
+    .index__row { grid-template-columns: 3.2rem 1fr; }
+    .index__desc, .index__co { grid-column: 2; text-align: left; }
     .posters { grid-template-columns: 1fr; }
   }
-  @media (max-width: 560px) {
-    .hero { min-height: auto; gap: 2rem; padding-top: 0.5rem; }
-    .stats { grid-template-columns: 1fr 1fr 1fr; }
-    .stats dd { font-size: var(--step-2); }
+  @media (max-width: 520px) {
+    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+    .stats dd { font-size: var(--step-0); }
   }
 </style>

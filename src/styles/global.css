@@ -69,19 +69,19 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .rule { height: 1px; background: var(--line); border: 0; margin: 0; }
 
-.section { padding-block: clamp(4rem, 3rem + 6vw, 9rem); }
+.section { padding-block: clamp(2rem, 1.5rem + 2.8vw, 4rem); }
 
 .section-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 1rem;
-  padding-bottom: 1rem;
-  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  padding-bottom: 0.7rem;
+  margin-bottom: clamp(1.1rem, 0.85rem + 1.1vw, 1.75rem);
   border-bottom: 1px solid var(--line);
 }
 
-.section-head h2 { font-size: var(--step-3); }
+.section-head h2 { font-size: var(--step-2); }
 
 /* Text with spectrum-colored ends, the static stand-in for the kinetic wordmark. */
 .spectrum-text {

@@ -9,12 +9,75 @@ type Seg = [number, number];
 type ShapeFn = (u: number, t: number) => Seg[];
 
 // u and returned y values are in a square space from -1 to 1, centered on the canvas.
+const PHI = (1 + Math.sqrt(5)) / 2;
+const ICO_INV = 1 / Math.hypot(1, PHI);
+const BALL_PATCHES: [number, number, number][] = [
+  [-1, PHI, 0], [1, PHI, 0], [-1, -PHI, 0], [1, -PHI, 0],
+  [0, -1, PHI], [0, 1, PHI], [0, -1, -PHI], [0, 1, -PHI],
+  [PHI, 0, -1], [PHI, 0, 1], [-PHI, 0, -1], [-PHI, 0, 1],
+].map(([x, y, z]) => [x * ICO_INV, y * ICO_INV, z * ICO_INV]);
+
 const SHAPES: Record<string, ShapeFn> = {
   sphere(u) {
     const R = 0.78;
     if (Math.abs(u) >= R) return [];
     const h = Math.sqrt(R * R - u * u);
     return [[-h, h]];
+  },
+  // Striped 3D soccer ball: vertical stripes with 12 rotating pentagon patches knocked out
+  ball(u, t) {
+    const R = 0.84;
+    if (Math.abs(u) >= R) return [];
+    const h = Math.sqrt(R * R - u * u);
+    const nx = u / R;
+    const rotY = t * 0.42;
+    const rotX = 0.26;
+    const cy = Math.cos(rotY), sy = Math.sin(rotY);
+    const cx = Math.cos(rotX), sx = Math.sin(rotX);
+
+    const steps = 48;
+    const out: Seg[] = [];
+    let segStart: number | null = null;
+
+    for (let k = 0; k <= steps; k++) {
+      const y = -h + (2 * h * k) / steps;
+      const ny = y / R;
+      const r2 = nx * nx + ny * ny;
+      const nz = Math.sqrt(Math.max(0, 1 - r2));
+
+      // Rotate surface normal into ball-local space
+      const y1 = ny * cx - nz * sx;
+      const z1 = ny * sx + nz * cx;
+      const lx = nx * cy + z1 * sy;
+      const lz = -nx * sy + z1 * cy;
+      const ly = y1;
+
+      let d1 = -2;
+      let d2 = -2;
+      for (let p = 0; p < 12; p++) {
+        const v = BALL_PATCHES[p];
+        const dot = lx * v[0] + ly * v[1] + lz * v[2];
+        if (dot > d1) {
+          d2 = d1;
+          d1 = dot;
+        } else if (dot > d2) {
+          d2 = dot;
+        }
+      }
+
+      // True 5-sided pentagon patch knockout, keeping a crisp unbroken outer rim
+      const isPatch = r2 < 0.88 && d1 - d2 > 0.23;
+      const solid = !isPatch;
+
+      if (solid && segStart === null) {
+        segStart = y;
+      } else if (!solid && segStart !== null) {
+        if (y - segStart > 0.025) out.push([segStart, y]);
+        segStart = null;
+      }
+    }
+    if (segStart !== null && h - segStart > 0.025) out.push([segStart, h]);
+    return out;
   },
   crescent(u, t) {
     const R = 0.78;
@@ -54,10 +117,24 @@ const SHAPES: Record<string, ShapeFn> = {
     const shift = Math.sin(u * 7.2 + t * 1.5) * 0.08 * env;
     return [[-h + shift, h + shift * 0.5]];
   },
+  // Modular architectural blocks for Portfolio (distinct from DJ's organic wave)
+  grid(u, t) {
+    const col = Math.floor((u + 1) * 4.5);
+    const phase = (col * 1.37) % 3;
+    const pulse = Math.sin(t * 0.9 + col * 0.85) * 0.14;
+    const hTop = clamp(0.42 + ((col * 19) % 5) * 0.08 + pulse, 0.24, 0.78);
+    const hBot = clamp(0.36 + ((col * 13) % 4) * 0.09 - pulse * 0.7, 0.22, 0.74);
+    const split = -0.06 + (phase - 1.5) * 0.14;
+    return [
+      [-hTop, split - 0.08],
+      [split + 0.08, hBot],
+    ];
+  },
 };
 
 function extent(shape: string) {
-  return shape === 'wave' || shape === 'pulse' || shape === 'shred' ? 1 : 0.78;
+  if (shape === 'ball') return 0.84;
+  return shape === 'wave' || shape === 'pulse' || shape === 'shred' || shape === 'grid' ? 1 : 0.78;
 }
 
 export function mountStripes(canvas: HTMLCanvasElement) {
@@ -103,10 +180,12 @@ export function mountStripes(canvas: HTMLCanvasElement) {
     const S = Math.min(w, h) * 0.5;
     const cx = w / 2;
     const cy = h / 2;
-    const wide = shapeName === 'wave' || shapeName === 'pulse' || shapeName === 'shred';
+    const wide = shapeName === 'wave' || shapeName === 'pulse' || shapeName === 'shred' || shapeName === 'grid';
+    const round = shapeName === 'sphere' || shapeName === 'crescent' || shapeName === 'ball';
     const span = wide ? w / 2 / S : 1;
     const edgy = shapeName === 'shred';
-    const slices = 9;
+    const isBall = shapeName === 'ball';
+    const slices = isBall ? 1 : 9;
     const glitch = still ? 0 : Math.pow(Math.max(0, Math.sin(t * (edgy ? 0.85 : 0.7))), edgy ? 10 : 12);
 
     for (let i = 0; i < cols; i++) {
@@ -116,23 +195,25 @@ export function mountStripes(canvas: HTMLCanvasElement) {
       if (!segs.length) continue;
       const x = cx + u * S;
       const edgeF = clamp((u / (E * span) + 1) / 2);
-      ctx.fillStyle = colorAt(shapeName === 'sphere' || shapeName === 'crescent' ? edgeF : f);
-      // Stripes are thicker toward the middle; shred bars stay slightly crisper.
-      const base = (w / cols) * (edgy ? 0.35 : 0.32);
+      ctx.fillStyle = colorAt(round ? edgeF : f);
+      // Stripes are thicker toward the middle; ball stripes scale to the ball's diameter for clean density.
+      const base = (isBall ? (2 * E * S) / cols : w / cols) * (edgy ? 0.35 : isBall ? 0.52 : 0.32);
       const lw = edgy
         ? Math.max(1.5, base * (0.72 + 0.45 * Math.sqrt(Math.max(0, 1 - Math.pow(u / (E * span), 2)))))
-        : Math.max(1, base * (0.55 + 0.75 * Math.sqrt(Math.max(0, 1 - Math.pow(u / (E * span), 2)))));
+        : Math.max(1.2, base * (0.55 + 0.75 * Math.sqrt(Math.max(0, 1 - Math.pow(u / (E * span), 2)))));
       for (const [y0, y1] of segs) {
         const top = cy + y0 * S;
         const bot = cy + y1 * S;
         const len = bot - top;
         const sh = len / slices;
         for (let s = 0; s < slices; s++) {
-          const jitter = edgy
-            ? Math.sin(t * 2.1 + s * 2.3 + i * 0.55) * 0.95 +
-              glitch * Math.sin(s * 9.3 + i * 4.1 + t * 22) * 3.2
-            : Math.sin(t * 1.4 + s * 1.9 + i * 0.35) * 1.2 +
-              glitch * Math.sin(s * 7.1 + i * 3.3 + t * 30) * 7;
+          const jitter = isBall
+            ? 0
+            : edgy
+              ? Math.sin(t * 2.1 + s * 2.3 + i * 0.55) * 0.95 +
+                glitch * Math.sin(s * 9.3 + i * 4.1 + t * 22) * 3.2
+              : Math.sin(t * 1.4 + s * 1.9 + i * 0.35) * 1.2 +
+                glitch * Math.sin(s * 7.1 + i * 3.3 + t * 30) * 7;
           ctx.fillRect(x - lw / 2 + jitter, top + s * sh, lw, sh + 0.5);
         }
       }

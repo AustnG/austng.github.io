@@ -241,6 +241,7 @@ export async function mountHalftone(canvas: HTMLCanvasElement) {
     morphing = true;
     phaseStart = performance.now();
     loop.wake();
+    canvas.dispatchEvent(new CustomEvent('halftone:change', { bubbles: true, detail: { index: next, glyph: glyphs[next] } }));
   }
 
   const loop = visibleLoop(canvas, (now) => {
@@ -271,6 +272,18 @@ export async function mountHalftone(canvas: HTMLCanvasElement) {
     host.addEventListener('pointerleave', () => startMorph(0));
     host.addEventListener('focusin', () => startMorph(1));
     host.addEventListener('focusout', () => startMorph(0));
+  } else if (mode === 'cycle' && states.length > 1) {
+    const host = canvas.closest<HTMLElement>('[data-halftone-host]') || canvas.parentElement;
+    const pick = (idx: number) => {
+      const next = ((idx % states.length) + states.length) % states.length;
+      clearTimeout(wakeTimer);
+      startMorph(next);
+    };
+    canvas.style.cursor = 'pointer';
+    canvas.addEventListener('click', () => pick((morphing ? to : from) + 1));
+    host?.querySelectorAll<HTMLButtonElement>('[data-halftone-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => pick(Number(btn.dataset.halftonePick || 0)));
+    });
   }
 
   new ResizeObserver(() => { dirty = true; loop.wake(); }).observe(canvas);
