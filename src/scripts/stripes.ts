@@ -41,26 +41,18 @@ const SHAPES: Record<string, ShapeFn> = {
     const h = 0.06 + env * (0.2 + n * 0.62);
     return [[-h, h]];
   },
-  // Raw, clipped overdrive waveform for Side B (Bands / Rock & Metal)
+  // Controlled overdriven waveform for Side B (Bands / Rock & Metal)
   shred(u, t) {
-    const saw = ((u * 4.2 + t * 1.3) % 1 + 1) % 1;
-    const raw =
-      Math.sin(u * 14.5 - t * 3.4) * 0.55 +
-      Math.sin(u * 33.1 + t * 5.2) * 0.3 +
-      (saw * 2 - 1) * 0.38;
-    // Hard-clip peaks like an overdriven amp
-    const clipped = clamp(Math.abs(raw) * 1.18, 0.12, 0.84);
-    const asym = Math.sin(u * 10.3 + t * 2.4) * 0.12;
-    const top = -clipped + asym;
-    const bot = clipped + asym * 0.55;
-    // Subtle split gap on the sharpest peaks
-    if (Math.abs(raw) > 0.88) {
-      return [
-        [top, -0.07],
-        [0.07, bot],
-      ];
-    }
-    return [[top, bot]];
+    const env = Math.pow(Math.max(0, Math.cos((u * Math.PI) / 2.25)), 0.75);
+    const wave =
+      Math.sin(u * 11.2 - t * 2.2) * 0.52 +
+      Math.sin(u * 23.4 + t * 3.1) * 0.28 +
+      Math.cos(u * 6.5 - t * 1.4) * 0.2;
+    // Soft-edged amp clip: angular silhouette without erratic dropouts
+    const clipped = clamp(Math.abs(wave) * 1.05, 0.12, 0.76);
+    const h = 0.08 + env * clipped;
+    const shift = Math.sin(u * 7.2 + t * 1.5) * 0.08 * env;
+    return [[-h + shift, h + shift * 0.5]];
   },
 };
 
@@ -81,7 +73,7 @@ export function mountStripes(canvas: HTMLCanvasElement) {
 
   // Edge color: full runs coral->yellow | white | cyan->blue->violet;
   // cool uses cyan->blue->violet (techy/artistic DJ side);
-  // hot uses coral->yellow (raw/overdriven band side).
+  // hot uses coral->yellow (warm/edgy band side).
   function colorAt(f: number) {
     if (tone === 'cool') {
       if (f < 0.14) return mixHex(spec[4], spec[3], f / 0.14);
@@ -91,10 +83,10 @@ export function mountStripes(canvas: HTMLCanvasElement) {
       return white;
     }
     if (tone === 'hot') {
-      if (f < 0.14) return mixHex(spec[0], spec[1], f / 0.14);
-      if (f < 0.24) return mixHex(spec[1], white, (f - 0.14) / 0.1);
-      if (f > 0.86) return mixHex(spec[1], spec[0], (f - 0.86) / 0.14);
-      if (f > 0.76) return mixHex(white, spec[1], (f - 0.76) / 0.1);
+      if (f < 0.12) return mixHex(spec[0], spec[1], f / 0.12);
+      if (f < 0.22) return mixHex(spec[1], white, (f - 0.12) / 0.1);
+      if (f > 0.88) return mixHex(spec[1], spec[0], (f - 0.88) / 0.12);
+      if (f > 0.78) return mixHex(white, spec[1], (f - 0.78) / 0.1);
       return white;
     }
     if (f < 0.1) return mixHex(spec[0], spec[1], f / 0.1);
@@ -113,9 +105,9 @@ export function mountStripes(canvas: HTMLCanvasElement) {
     const cy = h / 2;
     const wide = shapeName === 'wave' || shapeName === 'pulse' || shapeName === 'shred';
     const span = wide ? w / 2 / S : 1;
-    const harsh = shapeName === 'shred';
-    const slices = harsh ? 7 : 9;
-    const glitch = still ? 0 : Math.pow(Math.max(0, Math.sin(t * (harsh ? 1.2 : 0.7))), harsh ? 8 : 12);
+    const edgy = shapeName === 'shred';
+    const slices = 9;
+    const glitch = still ? 0 : Math.pow(Math.max(0, Math.sin(t * (edgy ? 0.85 : 0.7))), edgy ? 10 : 12);
 
     for (let i = 0; i < cols; i++) {
       const f = (i + 0.5) / cols;
@@ -125,10 +117,10 @@ export function mountStripes(canvas: HTMLCanvasElement) {
       const x = cx + u * S;
       const edgeF = clamp((u / (E * span) + 1) / 2);
       ctx.fillStyle = colorAt(shapeName === 'sphere' || shapeName === 'crescent' ? edgeF : f);
-      // Stripes are thicker toward the middle; shred bars stay slightly heavier and sharper.
-      const base = (w / cols) * (harsh ? 0.38 : 0.32);
-      const lw = harsh
-        ? Math.max(1.5, base * (0.75 + 0.4 * ((i * 7) % 3) * 0.35))
+      // Stripes are thicker toward the middle; shred bars stay slightly crisper.
+      const base = (w / cols) * (edgy ? 0.35 : 0.32);
+      const lw = edgy
+        ? Math.max(1.5, base * (0.72 + 0.45 * Math.sqrt(Math.max(0, 1 - Math.pow(u / (E * span), 2)))))
         : Math.max(1, base * (0.55 + 0.75 * Math.sqrt(Math.max(0, 1 - Math.pow(u / (E * span), 2)))));
       for (const [y0, y1] of segs) {
         const top = cy + y0 * S;
@@ -136,8 +128,9 @@ export function mountStripes(canvas: HTMLCanvasElement) {
         const len = bot - top;
         const sh = len / slices;
         for (let s = 0; s < slices; s++) {
-          const jitter = harsh
-            ? Math.sign(Math.sin(s * 13.7 + i * 5.1 + Math.floor(t * 5))) * (0.9 + glitch * 5.5)
+          const jitter = edgy
+            ? Math.sin(t * 2.1 + s * 2.3 + i * 0.55) * 0.95 +
+              glitch * Math.sin(s * 9.3 + i * 4.1 + t * 22) * 3.2
             : Math.sin(t * 1.4 + s * 1.9 + i * 0.35) * 1.2 +
               glitch * Math.sin(s * 7.1 + i * 3.3 + t * 30) * 7;
           ctx.fillRect(x - lw / 2 + jitter, top + s * sh, lw, sh + 0.5);

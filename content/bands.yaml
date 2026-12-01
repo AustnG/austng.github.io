@@ -1,113 +1,92 @@
-# Side B: Instrumental, rock, and metal bands (rendered on /bands and summarized on /music).
+# Side B: Instrumental, rock, and metal bands (rendered on /bands).
 #
 # Fields:
 #   mark:   1–4 characters drawn as a halftone logo, or `note`.
 #   status: active | past
+#   blurb:  optional short line
 #   tracks: optional list of recordings (`audio: /audio/file.mp3` makes a track playable in the audio deck).
 #   links:  optional array of { label, url }
 #   embed:  optional Bandcamp, Spotify, or YouTube embed URL
 
 - id: solo-riffs
-  name: Solo Rock & Metal Demos
+  name: Solo Demos
   mark: AG
-  role: Guitar, bass, drums, recording
-  genre: Stoner, Doom, Heavy Rock, Punk
+  role: Guitar, bass, drums
+  genre: Stoner · Doom · Metal
   years: 2015 – present
   status: active
-  blurb: Home-recorded rock, doom, stoner, and heavy guitar demos tracked between band projects — riffs, arrangements, and full instrumental cuts.
   tracks:
     - title: Head Banger
       duration: "3:54"
-      note: Heavy rock and metal instrumental cut
       audio: /audio/head-banger.mp3
     - title: The Ranger
       duration: "3:11"
-      note: Driving guitar arrangement
       audio: /audio/the-ranger.mp3
     - title: Driving
       duration: "2:44"
-      note: Up-tempo rock demo
       audio: /audio/driving.mp3
     - title: Doomer
       duration: "0:22"
-      note: Stoner and doom riff sketch
       audio: /audio/doomer.mp3
 
 - id: rat-jaw
   name: Rat Jaw
   mark: RJ
-  role: Guitar, songwriting
-  genre: Heavy Rock, Stoner, Punk
+  role: Guitar
+  genre: Heavy Rock · Stoner
   years: "2017"
   status: past
-  blurb: Heavy, fuzz-forward rock project built around tight riffs and raw garage energy.
   tracks:
     - title: Rat Trap
       year: 2017
-      note: Original demo
     - title: Bite Down
       year: 2017
-      note: Original demo
     - title: Grave Robber
       year: 2017
-      note: Original demo
     - title: Fuzz Monster
       year: 2017
-      note: Original demo
     - title: Take Her Back to the Sewer
       year: 2017
-      note: Original demo
 
 - id: shit-show
   name: Shit Show
   mark: SS
-  role: Guitar, songwriting
-  genre: Punk, Garage Rock
+  role: Guitar
+  genre: Punk · Garage
   years: 2015 – 2016
   status: past
-  blurb: Fast, loud, no-frills punk band tracked live in rehearsal rooms with a full setlist of short original cuts.
   tracks:
     - title: Always On
       year: 2015
-      note: Rehearsal recording
     - title: Model Citizen
       year: 2015
-      note: Rehearsal recording
     - title: Never Gonna Die
       year: 2016
-      note: Work-in-progress demo
     - title: Austin's Song
       year: 2015
-      note: Original track
 
 - id: labor-day
   name: Labor Day
   mark: LD
-  role: Guitar, arrangement
+  role: Guitar
   genre: Rock
   years: 2015 – 2016
   status: past
-  blurb: Guitar-driven rock project focused on jam-room sessions and live room takes.
   tracks:
     - title: Summer 2015 Sessions
       year: 2015
-      note: Live rehearsal cuts
 
 - id: muddy-buddy
   name: Muddy Buddy
   mark: MB
-  role: Guitar, songwriting
-  genre: Garage Rock, Alt Rock
+  role: Guitar
+  genre: Garage · Alt Rock
   years: 2014 – 2015
   status: past
-  blurb: Early garage and alternative rock band with full room demos, riff sessions, and live takes.
   tracks:
     - title: Mud Beach
       year: 2015
-      note: Full demo session
     - title: Austin's Song
       year: 2015
-      note: Original demo
     - title: Muddy Buddy (Demo)
       year: 2014
-      note: Self-titled session

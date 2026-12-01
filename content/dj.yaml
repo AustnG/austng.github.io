@@ -1,6 +1,6 @@
 # Side A: Digital music, DJ sets, SoundCloud, and YouTube Music playlists (rendered on /dj).
 #
-# Keep entries clean and simple: title, date, optional blurb (description), optional artwork, and link/embed.
+# Keep entries minimal: title, date, optional short blurb, optional artwork, and link/embed.
 # Playlist artwork pulled from YouTube Music lives in public/images/dj/.
 
 - id: ytm-drunken-hines-2026
@@ -15,7 +15,7 @@
   kind: playlist
   title: 90's Night @ Donna's w/ Niko & Harbo
   date: "2026-02-07"
-  blurb: Extended 90s set at Donna's alongside Harbo and Nikola.
+  blurb: 90s set at Donna's.
   artwork: /images/dj/90s-night.jpg
   url: https://music.youtube.com/playlist?list=PLkibZOlu344TyI5C8BP9J7Pw1-n0eg88G
   youtubePlaylistId: PLkibZOlu344TyI5C8BP9J7Pw1-n0eg88G
@@ -24,7 +24,7 @@
   kind: playlist
   title: Niko's 30th w/ Harbo
   date: "2025-11-15"
-  blurb: Birthday b2b set at Donna's with Harbo.
+  blurb: Birthday b2b at Donna's.
   artwork: /images/dj/nikos-30th.jpg
   url: https://music.youtube.com/playlist?list=PLkibZOlu344TI5x5xEP_eh3caJ3U8TcCK
   youtubePlaylistId: PLkibZOlu344TI5x5xEP_eh3caJ3U8TcCK
@@ -47,10 +47,10 @@
 
 - id: soundcloud-austng
   kind: soundcloud
-  title: SoundCloud Archive
+  title: SoundCloud
   alias: AustnG / DJ Auzey
   date: Ongoing
-  blurb: Recorded DJ mixes, remixes, mashups, and electronic cuts dating back to the early DJ Auzey releases.
+  blurb: Mixes, remixes, and mashups.
   url: https://soundcloud.com/austng
   soundcloudUrl: https://soundcloud.com/austng
   cues:
@@ -65,19 +65,17 @@
   kind: set
   title: Enter the Taytrix II
   date: "2026-11-21"
-  blurb: Sequel set to the 2019 Enter the Taytrix night.
 
 - id: lost-packets-pride-2023
   kind: set
   title: Lost Packets & Pride Sets
   date: "2023-10"
-  blurb: Back-to-back sets in Bowling Green including Lost Packets (with Andy) and Pride (with Ashley).
+  blurb: Bowling Green b2b sets.
 
 - id: the-alcove-2022
   kind: set
-  title: The Alcove — Funk & Disco Set
+  title: The Alcove — Funk & Disco
   date: "2022-09-16"
-  blurb: French touch, modern funk, boogie, and live-band disco edits at The Alcove.
   cues:
     - { time: "00:00", track: "Summer Mix 2019", artist: "Funky French League (Young Pulse & Uncle T)" }
     - { time: "04:15", track: "Da Fonk", artist: "Dabeull" }
@@ -92,17 +90,16 @@
 
 - id: enter-the-taytrix-1
   kind: set
-  title: Enter the Taytrix & Art Show Sets
+  title: Enter the Taytrix & Art Show
   alias: DJ Auzey
   date: "2019-06"
-  blurb: Enter the Taytrix, Bowling Green Art Show, and b2b sessions with Duncan.
 
 - id: site-theme-cut
   kind: track
-  title: Site Theme (Original Loop)
+  title: Site Theme
   date: "2026-01"
   duration: "0:08"
-  blurb: Short original electronic sting made for austng.github.io.
+  blurb: Original loop.
   audio: /audio/site-theme.mp3
 
 # --- Template for adding a YouTube Music playlist ---

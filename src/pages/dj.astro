@@ -27,30 +27,30 @@ const rig = (await getCollection('musicRig'))
 const timeline = [
   {
     era: '2024 – 2026',
-    note: "Enter the Taytrix II, Drunken Hines Fest, 90's Night and 5 Year Anniversary at Donna's, Niko's 30th, and New Years Eve 2024 sets archived on YouTube Music.",
+    note: "Enter the Taytrix II · Drunken Hines Fest · Donna's (90's Night, 5 Year) · Niko's 30th · NYE 2024",
   },
   {
     era: '2022 – 2023',
-    note: 'Live sets around Bowling Green including The Alcove, Lost Packets b2b with Andy, Pride with Ashley, Back 2 School, and Graduation sets.',
+    note: 'The Alcove · Lost Packets · Pride · Back 2 School · Graduation sets',
   },
   {
     era: '2018 – 2019',
-    note: 'Enter the Taytrix, Bowling Green Art Show, and b2b sessions under DJ Auzey.',
+    note: 'Enter the Taytrix · Bowling Green Art Show · DJ Auzey b2b sets',
   },
   {
     era: '2014 – 2017',
-    note: 'Twenty Aprils, Spring Break sets, New Years mixes, and SoundCloud uploads.',
+    note: 'Twenty Aprils · Spring Break · New Years mixes · SoundCloud',
   },
   {
     era: '2010 – 2013',
-    note: 'DJ Auzey beginnings: Fruity Loops EP, mashups, remixes, and early Traktor sets.',
+    note: 'DJ Auzey · Fruity Loops EP · Mashups & remixes',
   },
 ];
 ---
 <Base
   title="Digital & DJ, Austin Greer"
   current="music"
-  description="Side A of Austin Greer's music: DJ set playlists on YouTube Music, SoundCloud archive, live sets, timeline, and booth rig."
+  description="Side A: DJ playlists, SoundCloud, live sets, and booth rig."
 >
   <section class="wrap crumb-bar">
     <a class="label link" href="/music">← Music</a>
@@ -59,26 +59,23 @@ const timeline = [
 
   <section class="wrap feature">
     <div class="feature__text">
-      <p class="label" data-decode>03A / Side A · Digital &amp; DJ</p>
-      <h1>DJ sets &amp; playlists</h1>
-      <p class="intro">
-        Archived YouTube Music set playlists, SoundCloud mixes from AustnG and DJ Auzey, and live sets from the past decade.
-      </p>
+      <p class="label" data-decode>03A / Side A</p>
+      <h1>Digital &amp; DJ</h1>
       <div class="hero-links">
         <a class="btn btn--solid" href="https://soundcloud.com/austng" target="_blank" rel="noopener">
           SoundCloud <span class="arrow">↗</span>
         </a>
-        <a class="btn" href="#playlists">YouTube Music sets ↓</a>
+        <a class="btn" href="#playlists">Playlists ↓</a>
       </div>
     </div>
     <div class="feature__art"><StripeArt shape="wave" tone="cool" cols={44} /></div>
   </section>
 
-  <!-- YouTube Music Set Playlists (Clean: artwork, date, name, optional description) -->
+  <!-- YouTube Music Set Playlists -->
   <section class="wrap section" id="playlists">
     <div class="section-head">
-      <h2 data-reveal>YouTube Music playlists</h2>
-      <span class="label" data-decode>{playlists.length} archived sets</span>
+      <h2 data-reveal>Playlists</h2>
+      <span class="label" data-decode>YouTube Music · {playlists.length}</span>
     </div>
 
     <ul class="playlist-grid">
@@ -108,8 +105,8 @@ const timeline = [
               <EmbedFacade
                 kind="youtube-playlist"
                 title={item.title}
-                subtitle="Embedded playlist player"
-                cta="Play here"
+                subtitle="YouTube Music"
+                cta="Play"
                 playlistId={item.youtubePlaylistId}
               />
             </div>
@@ -138,16 +135,16 @@ const timeline = [
               <EmbedFacade
                 kind="soundcloud"
                 title={item.title}
-                subtitle="SoundCloud stream · loads on click"
-                cta="Load SoundCloud player"
+                subtitle="SoundCloud"
+                cta="Load player"
                 soundcloudUrl={item.soundcloudUrl}
                 externalUrl={item.url}
-                externalLabel="Open SoundCloud"
+                externalLabel="Open"
               />
             )}
             {item.cues.length > 0 && (
               <details class="cues">
-                <summary class="label label--ink cues__summary">Archive highlights ({item.cues.length})</summary>
+                <summary class="label label--ink cues__summary">Highlights ({item.cues.length})</summary>
                 <ol class="cues__list">
                   {item.cues.map((c) => (
                     <li>
@@ -171,8 +168,8 @@ const timeline = [
   {liveSets.length > 0 && (
     <section class="wrap section">
       <div class="section-head">
-        <h2 data-reveal>Live sets &amp; shows</h2>
-        <span class="label" data-decode>{liveSets.length} logged</span>
+        <h2 data-reveal>Live sets</h2>
+        <span class="label" data-decode>{liveSets.length}</span>
       </div>
       <div class="stack">
         {liveSets.map((item) => (
@@ -186,11 +183,11 @@ const timeline = [
               <EmbedFacade
                 kind="youtube"
                 title={item.title}
-                subtitle="Filmed set · click a timestamp below to jump"
-                cta="Play set video"
+                subtitle="Video"
+                cta="Play"
                 youtubeId={item.youtubeId}
                 externalUrl={item.url}
-                externalLabel="Watch on YouTube"
+                externalLabel="YouTube"
               />
             )}
             {item.cues.length > 0 && (
@@ -219,11 +216,11 @@ const timeline = [
   {deckTracks.length > 0 && (
     <section class="wrap section" id="dj-deck">
       <div class="section-head">
-        <h2 data-reveal>Original digital cuts</h2>
-        <span class="label" data-decode>Hosted in repo</span>
+        <h2 data-reveal>Cuts</h2>
+        <span class="label" data-decode>Audio</span>
       </div>
       <AudioDeck
-        eyebrow="Side A · Spectrum stripes"
+        eyebrow="Side A"
         heading="Digital cuts"
         tracks={deckTracks}
       />
@@ -233,7 +230,7 @@ const timeline = [
   <!-- DJ Timeline -->
   <section class="wrap section">
     <div class="section-head">
-      <h2 data-reveal>DJ timeline</h2>
+      <h2 data-reveal>Timeline</h2>
       <span class="label" data-decode>2010 – 2026</span>
     </div>
     <ol class="timeline">
@@ -249,8 +246,8 @@ const timeline = [
   <!-- Booth & Production Rig -->
   <section class="wrap section">
     <div class="section-head">
-      <h2 data-reveal>Booth &amp; production rig</h2>
-      <span class="label" data-decode>Hardware &amp; interfaces</span>
+      <h2 data-reveal>Rig</h2>
+      <span class="label" data-decode>Booth &amp; studio</span>
     </div>
     <div class="rig-grid">
       {rig.map((group) => (
@@ -284,13 +281,12 @@ const timeline = [
     grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
     gap: 2rem;
-    min-height: min(62svh, 580px);
-    padding-top: 1.5rem;
+    min-height: min(44svh, 400px);
+    padding-top: 1.25rem;
   }
-  .feature__art { height: min(48svh, 420px); }
-  h1 { font-size: var(--step-4); letter-spacing: -0.045em; margin-top: 1rem; max-width: 14ch; }
-  .intro { margin-top: 1.25rem; font-size: var(--step-1); color: var(--ink-soft); max-width: 46ch; }
-  .hero-links { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 1.75rem; }
+  .feature__art { height: min(36svh, 300px); }
+  h1 { font-size: var(--step-4); letter-spacing: -0.045em; margin-top: 0.75rem; max-width: 14ch; }
+  .hero-links { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 1.5rem; }
 
   /* Clean playlist artwork grid */
   .playlist-grid {

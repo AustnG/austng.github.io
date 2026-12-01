@@ -36,11 +36,8 @@ const deckTracks: DeckTrack[] = bands.flatMap((b) =>
 
   <section class="wrap feature">
     <div class="feature__text">
-      <p class="label" data-decode>03B / Side B · Instrumental &amp; Bands</p>
-      <h1>Rock, punk, and metal</h1>
-      <p class="intro">
-        Bands I've played guitar, bass, and drums in — plus solo riff recordings and heavy instrumental demos tracked at home.
-      </p>
+      <p class="label" data-decode>03B / Side B</p>
+      <h1>Bands &amp; Rock</h1>
     </div>
     <div class="feature__art"><StripeArt shape="shred" tone="hot" cols={32} /></div>
   </section>
@@ -48,12 +45,12 @@ const deckTracks: DeckTrack[] = bands.flatMap((b) =>
   {deckTracks.length > 0 && (
     <section class="wrap section" id="band-deck">
       <div class="section-head">
-        <h2 data-reveal>Playable demos</h2>
-        <span class="label" data-decode>Audio-reactive spectrum stripes</span>
+        <h2 data-reveal>Demos</h2>
+        <span class="label" data-decode>{deckTracks.length} tracks</span>
       </div>
       <AudioDeck
-        eyebrow="Side B · Direct playback"
-        heading="Rock & metal demos"
+        eyebrow="Side B"
+        heading="Demos"
         tracks={deckTracks}
       />
     </section>
@@ -62,8 +59,8 @@ const deckTracks: DeckTrack[] = bands.flatMap((b) =>
   <!-- Band Dossiers -->
   <section class="wrap section">
     <div class="section-head">
-      <h2 data-reveal>Bands &amp; projects</h2>
-      <span class="label" data-decode>{bands.length} projects archived</span>
+      <h2 data-reveal>Bands</h2>
+      <span class="label" data-decode>{bands.length}</span>
     </div>
 
     <ul class="bands">
@@ -86,17 +83,16 @@ const deckTracks: DeckTrack[] = bands.flatMap((b) =>
               <h3>{b.name}</h3>
               <span class="label">{b.role}</span>
             </div>
-            <p class="band__blurb">{b.blurb}</p>
+            {b.blurb && <p class="band__blurb">{b.blurb}</p>}
 
             {b.tracks.length > 0 && (
               <div class="tracks">
-                <p class="label">Recordings &amp; cuts</p>
                 <ol class="tracks__list">
                   {b.tracks.map((t, idx) => (
                     <li class="tracks__row">
                       <span class="label tracks__num">{String(idx + 1).padStart(2, '0')}</span>
                       <span class="tracks__title">{t.title}</span>
-                      <span class="tracks__note">{t.note ?? (t.year ? String(t.year) : '')}</span>
+                      <span class="tracks__note">{t.note ?? ''}</span>
                       {t.audio ? (
                         <button type="button" class="label label--ink link tracks__play" data-play-src={t.audio}>
                           Play {t.duration ? `(${t.duration})` : ''}
@@ -106,7 +102,7 @@ const deckTracks: DeckTrack[] = bands.flatMap((b) =>
                           Listen <span class="arrow">↗</span>
                         </a>
                       ) : (
-                        <span class="label tracks__arch">{t.year ?? 'Archive'}</span>
+                        <span class="label tracks__arch">{t.year ?? ''}</span>
                       )}
                     </li>
                   ))}
@@ -118,8 +114,8 @@ const deckTracks: DeckTrack[] = bands.flatMap((b) =>
               <EmbedFacade
                 kind="iframe"
                 title={`${b.name} player`}
-                subtitle="Embedded release player · loads on click"
-                cta="Load player"
+                subtitle="Release"
+                cta="Play"
                 embedUrl={b.embed}
               />
             )}
@@ -144,25 +140,25 @@ const deckTracks: DeckTrack[] = bands.flatMap((b) =>
   <!-- Band Timeline -->
   <section class="wrap section">
     <div class="section-head">
-      <h2 data-reveal>Band timeline</h2>
+      <h2 data-reveal>Timeline</h2>
       <span class="label" data-decode>2014 – present</span>
     </div>
     <ol class="timeline">
       <li data-reveal>
         <span class="label label--ink">2018 – present</span>
-        <p>Solo rock, stoner, doom, and heavy guitar demos tracked at home between band projects.</p>
+        <p>Solo demos</p>
       </li>
       <li data-reveal>
         <span class="label label--ink">2017</span>
-        <p>Rat Jaw — fuzz-forward heavy rock and stoner originals (Rat Trap, Bite Down, Grave Robber, Fuzz Monster).</p>
+        <p>Rat Jaw</p>
       </li>
       <li data-reveal>
         <span class="label label--ink">2015 – 2016</span>
-        <p>Shit Show (loud rehearsal-room punk) and Labor Day (guitar-driven rock sessions).</p>
+        <p>Shit Show · Labor Day</p>
       </li>
       <li data-reveal>
         <span class="label label--ink">2014 – 2015</span>
-        <p>Muddy Buddy — garage and alternative rock demos and live room recordings.</p>
+        <p>Muddy Buddy</p>
       </li>
     </ol>
   </section>
@@ -170,7 +166,7 @@ const deckTracks: DeckTrack[] = bands.flatMap((b) =>
   <!-- Guitar, Amp & Drum Rig Rundown -->
   <section class="wrap section">
     <div class="section-head">
-      <h2 data-reveal>Rig rundown</h2>
+      <h2 data-reveal>Rig</h2>
       <span class="label" data-decode>Guitars · amps · drums</span>
     </div>
     <div class="rig-grid">
@@ -205,12 +201,11 @@ const deckTracks: DeckTrack[] = bands.flatMap((b) =>
     grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
     gap: 2rem;
-    min-height: min(64svh, 600px);
-    padding-top: 1.5rem;
+    min-height: min(44svh, 400px);
+    padding-top: 1.25rem;
   }
-  .feature__art { height: min(50svh, 440px); }
-  h1 { font-size: var(--step-4); letter-spacing: -0.045em; margin-top: 1rem; max-width: 14ch; }
-  .intro { margin-top: 1.25rem; font-size: var(--step-1); color: var(--ink-soft); max-width: 46ch; }
+  .feature__art { height: min(36svh, 300px); }
+  h1 { font-size: var(--step-4); letter-spacing: -0.045em; margin-top: 0.75rem; max-width: 14ch; }
 
   .bands { display: grid; gap: 2.5rem; }
   .band {
@@ -251,12 +246,10 @@ const deckTracks: DeckTrack[] = bands.flatMap((b) =>
   .band__blurb { color: var(--ink-soft); max-width: var(--measure); }
 
   .tracks {
-    padding: 1rem 1.15rem;
+    padding: 0.45rem 1.15rem;
     background: var(--bg-raised);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    display: grid;
-    gap: 0.65rem;
   }
   .tracks__list { list-style: none; margin: 0; padding: 0; }
   .tracks__row {
@@ -264,10 +257,11 @@ const deckTracks: DeckTrack[] = bands.flatMap((b) =>
     grid-template-columns: 2.2rem minmax(8rem, 1fr) minmax(0, 1.2fr) auto;
     gap: 0.75rem;
     align-items: baseline;
-    padding: 0.55rem 0;
+    padding: 0.6rem 0;
     border-top: 1px solid var(--line);
     font-size: var(--step--1);
   }
+  .tracks__row:first-child { border-top: 0; }
   .tracks__title { color: var(--ink); font-weight: 500; }
   .tracks__note { color: var(--ink-muted); }
   .tracks__play {

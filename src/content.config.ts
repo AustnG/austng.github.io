@@ -90,7 +90,7 @@ const bands = defineCollection({
     genre: z.string().optional(),
     years: z.coerce.string(),
     status: z.enum(['active', 'past']),
-    blurb: z.string(),
+    blurb: z.string().optional(),
     tracks: z
       .array(
         z.object({
