@@ -85,12 +85,67 @@ const bands = defineCollection({
   loader: file('content/bands.yaml'),
   schema: z.object({
     name: z.string(),
+    mark: z.string().max(4).default('note'),
     role: z.string(),
-    years: z.string(),
+    genre: z.string().optional(),
+    years: z.coerce.string(),
     status: z.enum(['active', 'past']),
-    blurb: z.string(),
+    blurb: z.string().optional(),
+    tracks: z
+      .array(
+        z.object({
+          title: z.string(),
+          year: z.number().optional(),
+          duration: z.string().optional(),
+          note: z.string().optional(),
+          audio: z.string().optional(),
+          url: z.url().optional(),
+        }),
+      )
+      .default([]),
     links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
     embed: z.url().optional(),
+  }),
+});
+
+const dj = defineCollection({
+  loader: file('content/dj.yaml'),
+  schema: z.object({
+    kind: z.enum(['set', 'playlist', 'soundcloud', 'track']),
+    title: z.string(),
+    alias: z.string().default('AustnG'),
+    date: z.coerce.string(),
+    venue: z.string().optional(),
+    vibe: z.string().optional(),
+    bpm: z.string().optional(),
+    duration: z.string().optional(),
+    genres: z.array(z.string()).default([]),
+    blurb: z.string().optional(),
+    artwork: z.string().optional(),
+    url: z.url().optional(),
+    youtubeId: z.string().optional(),
+    youtubePlaylistId: z.string().optional(),
+    soundcloudUrl: z.url().optional(),
+    audio: z.string().optional(),
+    cues: z
+      .array(
+        z.object({
+          time: z.string(),
+          track: z.string(),
+          artist: z.string().optional(),
+        }),
+      )
+      .default([]),
+  }),
+});
+
+const musicRig = defineCollection({
+  loader: file('content/music-rig.yaml'),
+  schema: z.object({
+    side: z.enum(['digital', 'bands']),
+    order: z.number(),
+    group: z.string(),
+    items: z.array(z.string()),
   }),
 });
 
@@ -106,4 +161,4 @@ const sport = defineCollection({
   }),
 });
 
-export const collections = { profile, experience, skills, projects, bands, sport };
+export const collections = { profile, experience, skills, projects, bands, dj, musicRig, sport };

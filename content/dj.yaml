@@ -1,0 +1,113 @@
+# Side A: Digital music, DJ sets, SoundCloud, and YouTube Music playlists (rendered on /dj).
+#
+# Keep entries minimal: title, date, optional short blurb, optional artwork, and link/embed.
+# Playlist artwork pulled from YouTube Music lives in public/images/dj/.
+
+- id: ytm-drunken-hines-2026
+  kind: playlist
+  title: Drunken Hines Fest w/ Duncan M.
+  date: "2026-06-06"
+  artwork: /images/dj/drunken-hines.jpg
+  url: https://music.youtube.com/playlist?list=PLkibZOlu344R3MFaE_J9hlD6zuAeT3lNT
+  youtubePlaylistId: PLkibZOlu344R3MFaE_J9hlD6zuAeT3lNT
+
+- id: ytm-90s-night-donnas-2026
+  kind: playlist
+  title: 90's Night @ Donna's w/ Niko & Harbo
+  date: "2026-02-07"
+  blurb: 90s set at Donna's.
+  artwork: /images/dj/90s-night.jpg
+  url: https://music.youtube.com/playlist?list=PLkibZOlu344TyI5C8BP9J7Pw1-n0eg88G
+  youtubePlaylistId: PLkibZOlu344TyI5C8BP9J7Pw1-n0eg88G
+
+- id: ytm-nikos-30th-2025
+  kind: playlist
+  title: Niko's 30th w/ Harbo
+  date: "2025-11-15"
+  blurb: Birthday b2b at Donna's.
+  artwork: /images/dj/nikos-30th.jpg
+  url: https://music.youtube.com/playlist?list=PLkibZOlu344TI5x5xEP_eh3caJ3U8TcCK
+  youtubePlaylistId: PLkibZOlu344TI5x5xEP_eh3caJ3U8TcCK
+
+- id: ytm-donnas-5yr-2025
+  kind: playlist
+  title: Donna's 5 Year Anniversary w/ Niko J.
+  date: "2025-09-20"
+  artwork: /images/dj/donnas-5yr.jpg
+  url: https://music.youtube.com/playlist?list=PLkibZOlu344TQsYp4HX4zNzzLQ8XLhi40
+  youtubePlaylistId: PLkibZOlu344TQsYp4HX4zNzzLQ8XLhi40
+
+- id: ytm-nye-2024
+  kind: playlist
+  title: New Years Eve 2024
+  date: "2024-12-31"
+  artwork: /images/dj/nye-2024.jpg
+  url: https://music.youtube.com/playlist?list=PLkibZOlu344QHSoVZ21p5qnjdw-GRsG_1
+  youtubePlaylistId: PLkibZOlu344QHSoVZ21p5qnjdw-GRsG_1
+
+- id: soundcloud-austng
+  kind: soundcloud
+  title: SoundCloud
+  alias: AustnG / DJ Auzey
+  date: Ongoing
+  blurb: Mixes, remixes, and mashups.
+  url: https://soundcloud.com/austng
+  soundcloudUrl: https://soundcloud.com/austng
+  cues:
+    - { time: "01", track: "Tick Tock", artist: "DJ Auzey" }
+    - { time: "02", track: "Lo-Fi Dub", artist: "DJ Auzey" }
+    - { time: "03", track: "Water D&B", artist: "DJ Auzey" }
+    - { time: "04", track: "Geordie Racer Song 2 (Mashup)", artist: "Blur vs. Caspa" }
+    - { time: "05", track: "SpottieOttieFlex (Mashup)", artist: "Outkast vs. Party Ben" }
+    - { time: "06", track: "How Low (Auzey Remix)", artist: "Ludacris" }
+
+- id: enter-the-taytrix-2
+  kind: set
+  title: Enter the Taytrix II
+  date: "2026-11-21"
+
+- id: lost-packets-pride-2023
+  kind: set
+  title: Lost Packets & Pride Sets
+  date: "2023-10"
+  blurb: Bowling Green b2b sets.
+
+- id: the-alcove-2022
+  kind: set
+  title: The Alcove — Funk & Disco
+  date: "2022-09-16"
+  cues:
+    - { time: "00:00", track: "Summer Mix 2019", artist: "Funky French League (Young Pulse & Uncle T)" }
+    - { time: "04:15", track: "Da Fonk", artist: "Dabeull" }
+    - { time: "08:25", track: "Da Fonk 2", artist: "Dabeull" }
+    - { time: "14:20", track: "Harder, Better, Faster, Stronger (Funk Cover)", artist: "Scary Pockets" }
+    - { time: "17:35", track: "Liars & Thieves Dub (feat. Kaleta)", artist: "Bosq" }
+    - { time: "23:45", track: "Found Your Love (feat. Kuyen)", artist: "Bosq" }
+    - { time: "29:30", track: "Smoke Your Troubles Away (Disco Purrfection)", artist: "The Glass Family" }
+    - { time: "36:25", track: "Moonlit Rendezvous (Extended Mix)", artist: "Cool Million & Heather Haywood" }
+    - { time: "41:10", track: "Moon Bounce", artist: "B. Bravo" }
+    - { time: "45:30", track: "She's Dangerous (feat. Mofak)", artist: "Kazzey" }
+
+- id: enter-the-taytrix-1
+  kind: set
+  title: Enter the Taytrix & Art Show
+  alias: DJ Auzey
+  date: "2019-06"
+
+- id: site-theme-cut
+  kind: track
+  title: Site Theme
+  date: "2026-01"
+  duration: "0:08"
+  blurb: Original loop.
+  audio: /audio/site-theme.mp3
+
+# --- Template for adding a YouTube Music playlist ---
+# - id: ytm-set-slug
+#   kind: playlist
+#   title: Event or Set Name
+#   date: "2026-12-01"
+#   blurb: Optional short description.
+#   artwork: /images/dj/set-cover.jpg
+#   url: https://music.youtube.com/playlist?list=YOUR_PLAYLIST_ID
+#   youtubePlaylistId: YOUR_PLAYLIST_ID

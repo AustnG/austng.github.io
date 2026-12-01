@@ -1,0 +1,55 @@
+# Equipment rundowns displayed on /dj (side: digital) and /bands (side: bands).
+# Pulled from Austin's Gear List (no serial numbers).
+
+- id: dj-controllers
+  side: digital
+  order: 1
+  group: Decks & Controllers
+  items:
+    - Native Instruments Traktor Kontrol S5
+    - Native Instruments Traktor Kontrol S4 MK1
+    - Native Instruments Maschine Mk2
+    - Akai APC 40 MK1
+    - Akai MPK Mini MK1
+
+- id: dj-audio
+  side: digital
+  order: 2
+  group: Interfaces, Software & Monitoring
+  items:
+    - Native Instruments Komplete Audio 6
+    - Native Instruments Komplete Audio 2
+    - Native Instruments Komplete 9 Ultimate
+    - AiAiAi TMA-1 DJ Headphones
+    - Traktor & Odyssey Flight Cases
+
+- id: band-guitars
+  side: bands
+  order: 1
+  group: Guitars & Bass
+  items:
+    - Peavey Generation EXP (Starburst)
+    - Hamer Slammer (Custom Painted)
+    - Fender Mustang Bass (Pearl White, Tortoise Shell Guard)
+
+- id: band-amps
+  side: bands
+  order: 2
+  group: Amplifiers & Cabs
+  items:
+    - Peavey ValveKing VK212 Tube Amplifier
+    - Eminence 412M Stereo Guitar Cabinet
+    - Gallien-Krueger Backline 600 (300W Bass Head)
+    - Gallien-Krueger Backline 410 BLX-II Cabinet
+    - Peavey Mark III Series MP-4 Mixing Amp
+    - Behringer Ultrabass BX300
+
+- id: band-drums
+  side: bands
+  order: 3
+  group: Drums & Cymbals
+  items:
+    - Tama Superstar Kit (Metallic Swirl — 20" Kick, 14" Snare, 10"/12"/14" Toms)
+    - Zildjian A Custom 15" & 17" Crashes
+    - Zildjian ZBT 14" Hi-Hats & 20" Ride
+    - Groove Percussion Double Bass Pedal

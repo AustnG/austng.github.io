@@ -1,0 +1,312 @@
+---
+import Base from '../layouts/Base.astro';
+import StripeArt from '../components/StripeArt.astro';
+import HalftoneMark from '../components/HalftoneMark.astro';
+import AudioDeck, { type DeckTrack } from '../components/AudioDeck.astro';
+import EmbedFacade from '../components/EmbedFacade.astro';
+import { getCollection } from 'astro:content';
+
+const bands = (await getCollection('bands')).map((b) => ({ id: b.id, ...b.data }));
+const rig = (await getCollection('musicRig'))
+  .map((r) => r.data)
+  .filter((r) => r.side === 'bands')
+  .sort((a, b) => a.order - b.order);
+
+const deckTracks: DeckTrack[] = bands.flatMap((b) =>
+  b.tracks
+    .filter((t) => Boolean(t.audio))
+    .map((t) => ({
+      title: t.title,
+      subtitle: `${b.name} · ${t.note ?? b.genre ?? 'Instrumental demo'}`,
+      src: t.audio!,
+      duration: t.duration,
+      tag: b.mark,
+    })),
+);
+---
+<Base
+  title="Bands & Rock, Austin Greer"
+  current="music"
+  description="Side B of Austin Greer's music: rock, punk, and metal bands, home-tracked demos, and guitar, bass, amp, and drum rig."
+>
+  <section class="wrap crumb-bar">
+    <a class="label link" href="/music">← Music</a>
+    <a class="label label--ink link" href="/dj">Side A: Digital &amp; DJ →</a>
+  </section>
+
+  <section class="wrap feature">
+    <div class="feature__text">
+      <p class="label" data-decode>03B / Side B</p>
+      <h1>Bands &amp; Rock</h1>
+    </div>
+    <div class="feature__art"><StripeArt shape="shred" tone="hot" cols={32} /></div>
+  </section>
+
+  {deckTracks.length > 0 && (
+    <section class="wrap section" id="band-deck">
+      <div class="section-head">
+        <h2 data-reveal>Demos</h2>
+        <span class="label" data-decode>{deckTracks.length} tracks</span>
+      </div>
+      <AudioDeck
+        eyebrow="Side B"
+        heading="Demos"
+        tracks={deckTracks}
+      />
+    </section>
+  )}
+
+  <!-- Band Dossiers -->
+  <section class="wrap section">
+    <div class="section-head">
+      <h2 data-reveal>Bands</h2>
+      <span class="label" data-decode>{bands.length}</span>
+    </div>
+
+    <ul class="bands">
+      {bands.map((b) => (
+        <li class="band" data-reveal data-halftone-host>
+          <div class="band__plate">
+            <span class="plate__corner plate__tl">{b.mark}</span>
+            <span class="plate__corner plate__tr">{b.years}</span>
+            <span class="plate__corner plate__bl">{b.genre ?? 'Rock'}</span>
+            <span class:list={['plate__corner plate__br', { 'plate__active': b.status === 'active' }]}>
+              {b.status === 'active' ? 'Active' : 'Past'}
+            </span>
+            <div class="band__mark">
+              <HalftoneMark glyphs={[b.mark]} mode="hover" grid={40} label={`${b.name} mark`} />
+            </div>
+          </div>
+
+          <div class="band__body">
+            <div class="band__head">
+              <h3>{b.name}</h3>
+              <span class="label">{b.role}</span>
+            </div>
+            {b.blurb && <p class="band__blurb">{b.blurb}</p>}
+
+            {b.tracks.length > 0 && (
+              <div class="tracks">
+                <ol class="tracks__list">
+                  {b.tracks.map((t, idx) => (
+                    <li class="tracks__row">
+                      <span class="label tracks__num">{String(idx + 1).padStart(2, '0')}</span>
+                      <span class="tracks__title">{t.title}</span>
+                      <span class="tracks__note">{t.note ?? ''}</span>
+                      {t.audio ? (
+                        <button type="button" class="label label--ink link tracks__play" data-play-src={t.audio}>
+                          Play {t.duration ? `(${t.duration})` : ''}
+                        </button>
+                      ) : t.url ? (
+                        <a class="label label--ink link" href={t.url} target="_blank" rel="noopener">
+                          Listen <span class="arrow">↗</span>
+                        </a>
+                      ) : (
+                        <span class="label tracks__arch">{t.year ?? ''}</span>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+
+            {b.embed && (
+              <EmbedFacade
+                kind="iframe"
+                title={`${b.name} player`}
+                subtitle="Release"
+                cta="Play"
+                embedUrl={b.embed}
+              />
+            )}
+
+            {b.links.length > 0 && (
+              <ul class="band__links">
+                {b.links.map((l) => (
+                  <li>
+                    <a class="btn btn--sm" href={l.url} target="_blank" rel="noopener">
+                      {l.label} <span class="arrow">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Band Timeline -->
+  <section class="wrap section">
+    <div class="section-head">
+      <h2 data-reveal>Timeline</h2>
+      <span class="label" data-decode>2014 – present</span>
+    </div>
+    <ol class="timeline">
+      <li data-reveal>
+        <span class="label label--ink">2018 – present</span>
+        <p>Solo demos</p>
+      </li>
+      <li data-reveal>
+        <span class="label label--ink">2017</span>
+        <p>Rat Jaw</p>
+      </li>
+      <li data-reveal>
+        <span class="label label--ink">2015 – 2016</span>
+        <p>Shit Show · Labor Day</p>
+      </li>
+      <li data-reveal>
+        <span class="label label--ink">2014 – 2015</span>
+        <p>Muddy Buddy</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Guitar, Amp & Drum Rig Rundown -->
+  <section class="wrap section">
+    <div class="section-head">
+      <h2 data-reveal>Rig</h2>
+      <span class="label" data-decode>Guitars · amps · drums</span>
+    </div>
+    <div class="rig-grid">
+      {rig.map((group) => (
+        <div class="rig-card" data-reveal>
+          <p class="label label--ink">{group.group}</p>
+          <ul class="rig-list">
+            {group.items.map((gear) => <li>{gear}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { mountMusicUi } from '../scripts/music-ui';
+  mountMusicUi();
+</script>
+
+<style>
+  .crumb-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-top: 1.5rem;
+  }
+  .feature {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 2rem;
+    min-height: min(44svh, 400px);
+    padding-top: 1.25rem;
+  }
+  .feature__art { height: min(36svh, 300px); }
+  h1 { font-size: var(--step-4); letter-spacing: -0.045em; margin-top: 0.75rem; max-width: 14ch; }
+
+  .bands { display: grid; gap: 2.5rem; }
+  .band {
+    display: grid;
+    grid-template-columns: minmax(210px, 280px) 1fr;
+    gap: clamp(1.25rem, 1rem + 2vw, 2.5rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .band__plate {
+    position: relative;
+    background: var(--gallery);
+    color: var(--gallery-ink);
+    border-radius: 4px;
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .band__mark { width: 46%; aspect-ratio: 1; }
+  .plate__corner {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gallery-muted);
+  }
+  .plate__tl { top: 0.75rem; left: 0.85rem; color: var(--gallery-ink); }
+  .plate__tr { top: 0.75rem; right: 0.85rem; }
+  .plate__bl { bottom: 0.75rem; left: 0.85rem; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .plate__br { bottom: 0.75rem; right: 0.85rem; }
+  .plate__active { background: var(--gallery-ink); color: var(--gallery); padding: 0 0.35em; }
+
+  .band__body { display: grid; gap: 1rem; }
+  .band__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .band__head h3 { font-size: var(--step-2); letter-spacing: -0.02em; }
+  .band__blurb { color: var(--ink-soft); max-width: var(--measure); }
+
+  .tracks {
+    padding: 0.45rem 1.15rem;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .tracks__list { list-style: none; margin: 0; padding: 0; }
+  .tracks__row {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(8rem, 1fr) minmax(0, 1.2fr) auto;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--line);
+    font-size: var(--step--1);
+  }
+  .tracks__row:first-child { border-top: 0; }
+  .tracks__title { color: var(--ink); font-weight: 500; }
+  .tracks__note { color: var(--ink-muted); }
+  .tracks__play {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+  .tracks__arch { color: var(--ink-faint); }
+
+  .band__links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .btn--sm { padding: 0.55em 1.05em; font-size: var(--step--2); }
+
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 1.5rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .timeline p { color: var(--ink-soft); font-size: var(--step--1); line-height: 1.55; max-width: var(--measure); }
+
+  .rig-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; }
+  .rig-card {
+    padding: 1.4rem;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    display: grid;
+    gap: 0.85rem;
+    align-content: start;
+  }
+  .rig-list { display: grid; gap: 0.5rem; color: var(--ink-soft); font-size: var(--step--1); }
+  .rig-list li { padding-bottom: 0.45rem; border-bottom: 1px solid var(--line); }
+  .rig-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  @media (max-width: 780px) {
+    .feature { grid-template-columns: 1fr; min-height: auto; }
+    .feature__art { height: 260px; order: -1; }
+    .band { grid-template-columns: 1fr; }
+    .tracks__row { grid-template-columns: 2rem 1fr auto; }
+    .tracks__note { display: none; }
+    .timeline li { grid-template-columns: 1fr; gap: 0.4rem; }
+  }
+</style>
