@@ -12,7 +12,7 @@ const current = experience.find((e) => !e.end);
 const keyProjects = experience.flatMap((e) => e.projects.map((pr) => ({ ...pr, company: e.company })));
 const year = new Date().getFullYear();
 ---
-<Base title={`${p.name}, ${p.headline}`}>
+<Base title={`${p.name}, ${p.headline}`} footerCta>
   <section class="hero wrap">
     <div class="hero__meta">
       <span class="label" data-decode>Resume / Portfolio / {year}</span>

@@ -9,7 +9,7 @@ const main = experience.filter((e) => e.tier === 'main');
 const earlier = experience.filter((e) => e.tier === 'earlier');
 const skills = (await getCollection('skills')).map((s) => s.data).sort((a, b) => a.order - b.order);
 ---
-<Base title={`Resume, ${p.name}`} current="resume" description={`Resume of ${p.name}, ${p.role} at ${p.company}. ${p.headline}.`}>
+<Base title={`Resume, ${p.name}`} current="resume" footerCta description={`Resume of ${p.name}, ${p.role} at ${p.company}. ${p.headline}.`}>
   <section class="wrap resume-head">
     <p class="label" data-decode>01 / Resume</p>
     <h1>{p.name}</h1>
