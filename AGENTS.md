@@ -26,9 +26,8 @@ owner's work PC blocks the `astro` command shim. Keep it that way.
 | Jobs and key projects | `content/experience.yaml` | |
 | Skills | `content/skills.yaml` | |
 | Master project catalog (public `/portfolio` + internal hub entries) | `content/projects.yaml` (then run `npm run hub`) | `hub/OVERVIEW.md` directly |
-| Raw play ideas and scratchpad notes | `hub/IDEAS.md` | |
+| Raw site ideas and scratchpad notes | `hub/IDEAS.md` | |
 | Deep-dive project notes and decisions | `hub/projects/<id>.md` (template: `hub/projects/_template.md`) | |
-| Private/financing app boundary and roadmap | `hub/PRIVATE-APPS.md` | |
 | Bands (Side B `/bands` & `/music`) | `content/bands.yaml` | |
 | Digital music, DJ sets, SoundCloud, and YouTube Music crates (Side A `/dj` & `/music`) | `content/dj.yaml` | |
 | DJ booth and band equipment rundowns (`/dj`, `/bands`) | `content/music-rig.yaml` | |
@@ -38,11 +37,11 @@ owner's work PC blocks the `astro` command shim. Keep it that way.
 | Page layout | `src/pages/*.astro`, `src/components/*.astro` | |
 | Motion effects | `src/scripts/*.ts` | |
 
-Most requests ("add my new job", "add a band", "update my summary", "log a new project or play idea") are a
+Most requests ("add my new job", "add a band", "update my summary", "add a portfolio project") are a
 single YAML or Markdown edit. Schemas in `src/content.config.ts` validate every file at build time, so
 `npm run check` catches bad edits. Projects in `content/projects.yaml` default to `visibility: internal`
 (hub only); only entries marked `visibility: public` render on `/portfolio`. Never commit financial data,
-credentials, or private URLs to this public repo (see `hub/PRIVATE-APPS.md`).
+credentials, or private URLs to this public repo.
 
 ## Hard rules
 
