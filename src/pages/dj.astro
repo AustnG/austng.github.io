@@ -274,32 +274,32 @@ const timeline = [
     align-items: center;
     gap: 1rem;
     flex-wrap: wrap;
-    padding-top: 1.5rem;
+    padding-top: 1rem;
   }
   .feature {
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
-    gap: 2rem;
-    min-height: min(44svh, 400px);
-    padding-top: 1.25rem;
+    gap: 1.5rem;
+    padding-block: 1rem 0.5rem;
   }
-  .feature__art { height: min(36svh, 300px); }
-  h1 { font-size: var(--step-4); letter-spacing: -0.045em; margin-top: 0.75rem; max-width: 14ch; }
-  .hero-links { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .feature__art { height: 175px; }
+  h1 { font-size: var(--step-3); letter-spacing: -0.04em; margin-top: 0.55rem; max-width: 14ch; }
+  .hero-links { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-top: 1rem; }
+  .hero-links .btn { padding: 0.6em 1em; font-size: var(--step--2); }
 
-  /* Clean playlist artwork grid */
+  /* Dense playlist artwork grid */
   .playlist-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    gap: clamp(1.1rem, 0.7rem + 1.5vw, 1.75rem);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
+    gap: clamp(0.8rem, 0.5rem + 0.9vw, 1.15rem);
   }
   .pl-card {
     display: flex;
     flex-direction: column;
     background: var(--bg-raised);
     border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border-radius: 10px;
     overflow: hidden;
   }
   .pl-card__art {
@@ -322,43 +322,43 @@ const timeline = [
     place-items: center;
   }
   .pl-card__body {
-    padding: 1.15rem 1.25rem;
+    padding: 0.8rem 0.95rem;
     display: grid;
-    gap: 0.45rem;
+    gap: 0.3rem;
     flex: 1;
     align-content: start;
   }
-  .pl-card__body h3 { font-size: var(--step-1); letter-spacing: -0.015em; line-height: 1.2; }
-  .pl-card__desc { color: var(--ink-muted); font-size: var(--step--1); line-height: 1.5; }
-  .pl-card__actions { margin-top: 0.35rem; }
-  .pl-card__embed { padding: 0 1.25rem 1.25rem; }
+  .pl-card__body h3 { font-size: var(--step-0); font-weight: 500; letter-spacing: -0.015em; line-height: 1.25; }
+  .pl-card__desc { color: var(--ink-muted); font-size: var(--step--1); line-height: 1.4; }
+  .pl-card__actions { margin-top: 0.2rem; }
+  .pl-card__embed { padding: 0 0.95rem 0.95rem; }
 
-  .stack { display: grid; gap: 1.4rem; }
+  .stack { display: grid; gap: 0.9rem; }
   .set-card {
     display: grid;
-    gap: 1.1rem;
-    padding: clamp(1.25rem, 1rem + 1.5vw, 1.75rem);
+    gap: 0.75rem;
+    padding: 1rem 1.15rem;
     background: var(--bg-raised);
     border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border-radius: 10px;
   }
-  .set-card__head { display: grid; gap: 0.45rem; }
-  .set-card h3 { font-size: var(--step-2); letter-spacing: -0.02em; }
-  .set-card__blurb { color: var(--ink-soft); max-width: var(--measure); }
+  .set-card__head { display: grid; gap: 0.3rem; }
+  .set-card h3 { font-size: var(--step-1); letter-spacing: -0.015em; }
+  .set-card__blurb { color: var(--ink-soft); font-size: var(--step--1); max-width: var(--measure); }
 
-  .cues { border-top: 1px solid var(--line); padding-top: 0.85rem; }
+  .cues { border-top: 1px solid var(--line); padding-top: 0.65rem; }
   .cues__summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.5rem; }
   .cues__summary::before { content: '+'; color: var(--spec-3); }
   .cues[open] .cues__summary::before { content: '−'; }
-  .cues__list { list-style: none; margin: 0.8rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .cues__list { list-style: none; margin: 0.6rem 0 0; padding: 0; border-top: 1px solid var(--line); }
   .cue-row {
     width: 100%;
     display: grid;
-    grid-template-columns: 4.5rem minmax(10rem, 1fr) minmax(0, 1fr);
-    gap: 0.85rem;
+    grid-template-columns: 4rem minmax(9rem, 1fr) minmax(0, 1fr);
+    gap: 0.75rem;
     align-items: baseline;
     text-align: left;
-    padding: 0.6rem 0.5rem;
+    padding: 0.45rem 0.4rem;
     background: transparent;
     border: 0;
     border-bottom: 1px solid var(--line);
@@ -375,33 +375,33 @@ const timeline = [
   .timeline { list-style: none; margin: 0; padding: 0; }
   .timeline li {
     display: grid;
-    grid-template-columns: 9.5rem 1fr;
-    gap: 1.5rem;
-    padding: 1.2rem 0;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 1.1rem;
+    padding: 0.75rem 0;
     border-bottom: 1px solid var(--line);
     align-items: baseline;
   }
-  .timeline p { color: var(--ink-soft); font-size: var(--step--1); line-height: 1.55; max-width: var(--measure); }
+  .timeline p { color: var(--ink-soft); font-size: var(--step--1); line-height: 1.5; max-width: var(--measure); }
 
-  .rig-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem; }
+  .rig-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0.9rem; }
   .rig-card {
-    padding: 1.4rem;
+    padding: 1rem 1.1rem;
     background: var(--bg-raised);
     border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border-radius: 10px;
     display: grid;
-    gap: 0.85rem;
+    gap: 0.6rem;
     align-content: start;
   }
-  .rig-list { display: grid; gap: 0.5rem; color: var(--ink-soft); font-size: var(--step--1); }
-  .rig-list li { padding-bottom: 0.45rem; border-bottom: 1px solid var(--line); }
+  .rig-list { display: grid; gap: 0.35rem; color: var(--ink-soft); font-size: var(--step--1); }
+  .rig-list li { padding-bottom: 0.35rem; border-bottom: 1px solid var(--line); }
   .rig-list li:last-child { border-bottom: 0; padding-bottom: 0; }
 
   @media (max-width: 780px) {
-    .feature { grid-template-columns: 1fr; min-height: auto; }
-    .feature__art { height: 250px; order: -1; }
-    .cue-row { grid-template-columns: 3.5rem 1fr; }
+    .feature { grid-template-columns: 1fr; gap: 0.85rem; }
+    .feature__art { height: 115px; order: -1; }
+    .cue-row { grid-template-columns: 3.2rem 1fr; }
     .cue-row__artist { grid-column: 2; text-align: left; }
-    .timeline li { grid-template-columns: 1fr; gap: 0.4rem; }
+    .timeline li { grid-template-columns: 1fr; gap: 0.25rem; }
   }
 </style>

@@ -121,70 +121,71 @@ const skills = (await getCollection('skills')).map((s) => s.data).sort((a, b) =>
 </script>
 
 <style>
-  .resume-head { padding-top: clamp(2rem, 1rem + 5vw, 6rem); padding-bottom: 2.5rem; }
-  h1 { font-size: var(--step-4); letter-spacing: -0.045em; margin-top: 1rem; }
-  .headline { font-size: var(--step-2); color: var(--ink-soft); margin-top: 0.75rem; letter-spacing: -0.02em; }
-  .meta { margin-top: 1.25rem; }
-  .actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 2rem; }
+  .resume-head { padding-top: clamp(1.5rem, 1rem + 2vw, 2.75rem); padding-bottom: 1.5rem; }
+  h1 { font-size: var(--step-3); letter-spacing: -0.04em; margin-top: 0.6rem; }
+  .headline { font-size: var(--step-1); color: var(--ink-soft); margin-top: 0.45rem; letter-spacing: -0.015em; }
+  .meta { margin-top: 0.85rem; }
+  .actions { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-top: 1.25rem; }
+  .actions .btn { padding: 0.6em 1em; font-size: var(--step--2); }
 
   .block {
     display: grid;
-    grid-template-columns: 12rem 1fr;
-    gap: 2rem;
-    padding-block: clamp(2.5rem, 2rem + 2vw, 4rem);
+    grid-template-columns: 11rem 1fr;
+    gap: 1.5rem;
+    padding-block: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem);
     border-top: 1px solid var(--line);
   }
   .block__label { font-weight: 400; }
-  .summary { font-size: var(--step-1); line-height: 1.55; color: var(--ink-soft); max-width: var(--measure); }
+  .summary { font-size: var(--step-0); line-height: 1.55; color: var(--ink-soft); max-width: var(--measure); }
 
-  .roles { list-style: none; margin: 0; padding: 0; display: grid; gap: 3rem; }
-  .role { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; }
-  .role__when { display: flex; flex-direction: column; gap: 0.35rem; align-items: flex-start; }
+  .roles { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.85rem; }
+  .role { display: grid; grid-template-columns: 10.5rem 1fr; gap: 1.25rem; }
+  .role__when { display: flex; flex-direction: column; gap: 0.25rem; align-items: flex-start; }
   .now-chip {
-    margin-top: 0.4rem;
+    margin-top: 0.3rem;
     color: var(--bg);
     background: var(--spectrum);
-    padding: 0.15rem 0.5rem;
+    padding: 0.12rem 0.45rem;
     border-radius: 999px;
   }
-  .role__title { font-size: var(--step-2); letter-spacing: -0.025em; }
-  .role__co { color: var(--ink-muted); margin-top: 0.35rem; }
-  .bullets { margin-top: 1rem; display: grid; gap: 0.5rem; max-width: var(--measure); }
-  .bullets li { position: relative; padding-left: 1.1rem; color: var(--ink-soft); }
+  .role__title { font-size: var(--step-1); letter-spacing: -0.02em; }
+  .role__co { color: var(--ink-muted); margin-top: 0.25rem; font-size: var(--step--1); }
+  .bullets { margin-top: 0.7rem; display: grid; gap: 0.35rem; max-width: var(--measure); font-size: var(--step--1); }
+  .bullets li { position: relative; padding-left: 1rem; color: var(--ink-soft); }
   .bullets li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 6px; height: 1px; background: var(--ink-muted); }
-  .projects { margin-top: 1.5rem; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); max-width: var(--measure); }
-  .projects ol { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.65rem; }
-  .projects li { display: grid; grid-template-columns: 3rem 1fr; gap: 0.75rem; color: var(--ink-soft); font-size: var(--step--1); line-height: 1.55; }
+  .projects { margin-top: 1rem; padding: 0.85rem 1rem; border: 1px solid var(--line); border-radius: 10px; max-width: var(--measure); }
+  .projects ol { list-style: none; margin: 0.55rem 0 0; padding: 0; display: grid; gap: 0.45rem; }
+  .projects li { display: grid; grid-template-columns: 2.8rem 1fr; gap: 0.65rem; color: var(--ink-soft); font-size: var(--step--1); line-height: 1.5; }
   .projects strong { color: var(--ink); font-weight: 500; }
 
   /* Sits under the roles in the content column (the block grid's second column), not under the label. */
-  .earlier { grid-column: 2; margin-top: 3.5rem; }
-  .earlier ul { margin-top: 1rem; display: grid; gap: 0.8rem; }
-  .earlier li { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; color: var(--ink-muted); font-size: var(--step--1); }
+  .earlier { grid-column: 2; margin-top: 2rem; }
+  .earlier ul { margin-top: 0.7rem; display: grid; gap: 0.55rem; }
+  .earlier li { display: grid; grid-template-columns: 10.5rem 1fr; gap: 1.25rem; color: var(--ink-muted); font-size: var(--step--1); }
   .earlier strong { color: var(--ink-soft); font-weight: 500; }
 
-  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 2rem; }
-  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1.25rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.55rem; }
   .tags li {
     font-family: var(--font-mono);
     font-size: var(--step--2);
     letter-spacing: 0.04em;
-    padding: 0.3rem 0.6rem;
+    padding: 0.22rem 0.5rem;
     border: 1px solid var(--line-strong);
     border-radius: 999px;
     color: var(--ink-soft);
   }
 
   .creds { grid-template-columns: repeat(3, 1fr); }
-  .creds ul { margin-top: 0.9rem; display: grid; gap: 0.6rem; color: var(--ink-soft); }
+  .creds ul { margin-top: 0.65rem; display: grid; gap: 0.4rem; color: var(--ink-soft); font-size: var(--step--1); }
   .creds h2 { font-weight: 400; }
 
   @media (max-width: 860px) {
-    .block, .role, .earlier li { grid-template-columns: 1fr; gap: 0.75rem; }
+    .block, .role, .earlier li { grid-template-columns: 1fr; gap: 0.55rem; }
     .earlier { grid-column: auto; }
-    .role__when { flex-direction: row; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; }
+    .role__when { flex-direction: row; flex-wrap: wrap; gap: 0.35rem 0.85rem; align-items: center; }
     .now-chip { margin-top: 0; }
-    .creds { grid-template-columns: 1fr; gap: 2rem; }
+    .creds { grid-template-columns: 1fr; gap: 1.35rem; }
   }
 
   @media print {

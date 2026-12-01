@@ -54,10 +54,23 @@ const SHAPES: Record<string, ShapeFn> = {
     const shift = Math.sin(u * 7.2 + t * 1.5) * 0.08 * env;
     return [[-h + shift, h + shift * 0.5]];
   },
+  // Modular architectural blocks for Portfolio (distinct from DJ's organic wave)
+  grid(u, t) {
+    const col = Math.floor((u + 1) * 4.5);
+    const phase = (col * 1.37) % 3;
+    const pulse = Math.sin(t * 0.9 + col * 0.85) * 0.14;
+    const hTop = clamp(0.42 + ((col * 19) % 5) * 0.08 + pulse, 0.24, 0.78);
+    const hBot = clamp(0.36 + ((col * 13) % 4) * 0.09 - pulse * 0.7, 0.22, 0.74);
+    const split = -0.06 + (phase - 1.5) * 0.14;
+    return [
+      [-hTop, split - 0.08],
+      [split + 0.08, hBot],
+    ];
+  },
 };
 
 function extent(shape: string) {
-  return shape === 'wave' || shape === 'pulse' || shape === 'shred' ? 1 : 0.78;
+  return shape === 'wave' || shape === 'pulse' || shape === 'shred' || shape === 'grid' ? 1 : 0.78;
 }
 
 export function mountStripes(canvas: HTMLCanvasElement) {
@@ -103,7 +116,7 @@ export function mountStripes(canvas: HTMLCanvasElement) {
     const S = Math.min(w, h) * 0.5;
     const cx = w / 2;
     const cy = h / 2;
-    const wide = shapeName === 'wave' || shapeName === 'pulse' || shapeName === 'shred';
+    const wide = shapeName === 'wave' || shapeName === 'pulse' || shapeName === 'shred' || shapeName === 'grid';
     const span = wide ? w / 2 / S : 1;
     const edgy = shapeName === 'shred';
     const slices = 9;
