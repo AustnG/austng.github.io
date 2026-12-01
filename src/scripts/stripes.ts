@@ -98,10 +98,15 @@ const SHAPES: Record<string, ShapeFn> = {
     const half = 0.05 + ((u + 1) / 2) * 0.32;
     return [[center - half, center + half]];
   },
+  // Studio audio waveform / sound wave for Music (clean mirrored vertical bars, zero wobble)
   pulse(u, t) {
-    const env = Math.pow(Math.cos((u * Math.PI) / 2.1), 1.6);
-    const n = Math.abs(Math.sin(u * 9.3 + t * 2.1) * 0.6 + Math.sin(u * 23.7 - t * 3.3) * 0.4);
-    const h = 0.06 + env * (0.2 + n * 0.62);
+    const norm = clamp(u / 1.35, -1, 1);
+    const env = Math.pow(Math.max(0, Math.cos((norm * Math.PI) / 2)), 0.72);
+    const carrier =
+      Math.abs(Math.sin(u * 4.8 - t * 2.4)) * 0.52 +
+      Math.abs(Math.sin(u * 10.6 + t * 3.1)) * 0.3 +
+      Math.abs(Math.cos(u * 2.3 - t * 1.1)) * 0.18;
+    const h = 0.06 + env * (0.12 + carrier * 0.72);
     return [[-h, h]];
   },
   // Controlled overdriven waveform for Side B (Bands / Rock & Metal)
@@ -111,30 +116,40 @@ const SHAPES: Record<string, ShapeFn> = {
       Math.sin(u * 11.2 - t * 2.2) * 0.52 +
       Math.sin(u * 23.4 + t * 3.1) * 0.28 +
       Math.cos(u * 6.5 - t * 1.4) * 0.2;
-    // Soft-edged amp clip: angular silhouette without erratic dropouts
     const clipped = clamp(Math.abs(wave) * 1.05, 0.12, 0.76);
     const h = 0.08 + env * clipped;
     const shift = Math.sin(u * 7.2 + t * 1.5) * 0.08 * env;
     return [[-h + shift, h + shift * 0.5]];
   },
-  // Modular architectural blocks for Portfolio (distinct from DJ's organic wave)
+  // Striped portfolio showcase layout: crisp top browser/header bar + clean modular bento tiles
   grid(u, t) {
-    const col = Math.floor((u + 1) * 4.5);
-    const phase = (col * 1.37) % 3;
-    const pulse = Math.sin(t * 0.9 + col * 0.85) * 0.14;
-    const hTop = clamp(0.42 + ((col * 19) % 5) * 0.08 + pulse, 0.24, 0.78);
-    const hBot = clamp(0.36 + ((col * 13) % 4) * 0.09 - pulse * 0.7, 0.22, 0.74);
-    const split = -0.06 + (phase - 1.5) * 0.14;
-    return [
-      [-hTop, split - 0.08],
-      [split + 0.08, hBot],
-    ];
+    const X = 0.98;
+    if (Math.abs(u) > X) return [];
+    const drift = Math.sin(t * 0.8) * 0.04;
+    // Outer frame rails on far left and far right
+    if (Math.abs(u) > X - 0.07) return [[-0.64, 0.64]];
+
+    // Top browser/header bar (continuous across the window)
+    const out: Seg[] = [[-0.64, -0.49]];
+
+    // Clean vertical gutter between left featured project card and right stacked tiles
+    if (u > 0.04 && u < 0.16) return out;
+
+    if (u <= 0.04) {
+      // Left featured showcase card + subtle footer bar
+      out.push([-0.37, 0.38 + drift], [0.49 + drift * 0.5, 0.64]);
+    } else {
+      // Right column: two crisp stacked project tiles
+      out.push([-0.37, 0.07 - drift], [0.2 - drift, 0.64]);
+    }
+    return out;
   },
 };
 
 function extent(shape: string) {
   if (shape === 'ball') return 0.84;
-  return shape === 'wave' || shape === 'pulse' || shape === 'shred' || shape === 'grid' ? 1 : 0.78;
+  if (shape === 'grid') return 0.98;
+  return shape === 'wave' || shape === 'pulse' || shape === 'shred' ? 1 : 0.78;
 }
 
 export function mountStripes(canvas: HTMLCanvasElement) {
@@ -166,10 +181,10 @@ export function mountStripes(canvas: HTMLCanvasElement) {
       if (f > 0.78) return mixHex(white, spec[1], (f - 0.78) / 0.1);
       return white;
     }
-    if (f < 0.1) return mixHex(spec[0], spec[1], f / 0.1);
-    if (f < 0.2) return mixHex(spec[1], white, (f - 0.1) / 0.1);
-    if (f > 0.9) return mixHex(spec[3], spec[4], (f - 0.9) / 0.1);
-    if (f > 0.8) return mixHex(white, spec[2], (f - 0.8) / 0.1);
+    if (f < 0.12) return mixHex(spec[0], spec[1], f / 0.12);
+    if (f < 0.22) return mixHex(spec[1], white, (f - 0.12) / 0.1);
+    if (f > 0.88) return mixHex(spec[3], spec[4], (f - 0.88) / 0.12);
+    if (f > 0.78) return mixHex(white, spec[2], (f - 0.78) / 0.1);
     return white;
   }
 
@@ -180,12 +195,14 @@ export function mountStripes(canvas: HTMLCanvasElement) {
     const S = Math.min(w, h) * 0.5;
     const cx = w / 2;
     const cy = h / 2;
-    const wide = shapeName === 'wave' || shapeName === 'pulse' || shapeName === 'shred' || shapeName === 'grid';
-    const round = shapeName === 'sphere' || shapeName === 'crescent' || shapeName === 'ball';
-    const span = wide ? w / 2 / S : 1;
+    const wide = shapeName === 'wave' || shapeName === 'pulse' || shapeName === 'shred';
+    const round = shapeName === 'sphere' || shapeName === 'crescent' || shapeName === 'ball' || shapeName === 'grid';
+    const span = wide ? w / 2 / S : shapeName === 'grid' ? 1.05 : 1;
     const edgy = shapeName === 'shred';
+    const crisp = shapeName === 'ball' || shapeName === 'grid' || shapeName === 'pulse';
     const isBall = shapeName === 'ball';
-    const slices = isBall ? 1 : 9;
+    const isGrid = shapeName === 'grid';
+    const slices = crisp ? 1 : 9;
     const glitch = still ? 0 : Math.pow(Math.max(0, Math.sin(t * (edgy ? 0.85 : 0.7))), edgy ? 10 : 12);
 
     for (let i = 0; i < cols; i++) {
@@ -194,20 +211,27 @@ export function mountStripes(canvas: HTMLCanvasElement) {
       const segs = shape(u, t);
       if (!segs.length) continue;
       const x = cx + u * S;
-      const edgeF = clamp((u / (E * span) + 1) / 2);
+      const edgeF = clamp((u / (E * (wide ? span : 1)) + 1) / 2);
       ctx.fillStyle = colorAt(round ? edgeF : f);
-      // Stripes are thicker toward the middle; ball stripes scale to the ball's diameter for clean density.
-      const base = (isBall ? (2 * E * S) / cols : w / cols) * (edgy ? 0.35 : isBall ? 0.52 : 0.32);
-      const lw = edgy
-        ? Math.max(1.5, base * (0.72 + 0.45 * Math.sqrt(Math.max(0, 1 - Math.pow(u / (E * span), 2)))))
-        : Math.max(1.2, base * (0.55 + 0.75 * Math.sqrt(Math.max(0, 1 - Math.pow(u / (E * span), 2)))));
+      const base = isBall
+        ? ((2 * E * S) / cols) * 0.52
+        : isGrid
+          ? ((2 * E * S) / cols) * 0.56
+          : (w / cols) * (edgy ? 0.35 : shapeName === 'pulse' ? 0.42 : 0.32);
+      const lw = isGrid
+        ? Math.max(1.5, base)
+        : shapeName === 'pulse'
+          ? Math.max(1.5, base)
+          : edgy
+            ? Math.max(1.5, base * (0.72 + 0.45 * Math.sqrt(Math.max(0, 1 - Math.pow(u / (E * span), 2)))))
+            : Math.max(1.2, base * (0.55 + 0.75 * Math.sqrt(Math.max(0, 1 - Math.pow(u / (E * span), 2)))));
       for (const [y0, y1] of segs) {
         const top = cy + y0 * S;
         const bot = cy + y1 * S;
         const len = bot - top;
         const sh = len / slices;
         for (let s = 0; s < slices; s++) {
-          const jitter = isBall
+          const jitter = crisp
             ? 0
             : edgy
               ? Math.sin(t * 2.1 + s * 2.3 + i * 0.55) * 0.95 +

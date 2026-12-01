@@ -20,7 +20,7 @@ const bandsQr = await qrSvg(new URL('/bands', Astro.site).toString());
       <span class="door__edge" aria-hidden="true"></span>
 
       <div class="door__top">
-        <span class="label label--ink" data-decode>03A // Side A</span>
+        <span class="label label--ink" data-decode>04A // Side A</span>
         <span class="label door__cue">Open <span class="arrow">↗</span></span>
       </div>
 
@@ -37,13 +37,13 @@ const bandsQr = await qrSvg(new URL('/bands', Astro.site).toString());
       </div>
     </a>
 
-    <!-- SIDE B: Aggressive & Harsh (Bands & Rock/Metal) -->
+    <!-- SIDE B: Edgy & Grounded (Bands & Rock/Metal) -->
     <a class="door door--bands" href="/bands">
       <span class="door__hazard" aria-hidden="true"></span>
       <span class="door__slash" aria-hidden="true"></span>
 
       <div class="door__top">
-        <span class="label door__badge" data-decode>03B // Side B</span>
+        <span class="label door__badge" data-decode>04B // Side B</span>
         <span class="label label--ink door__cue">Open <span class="arrow">↗</span></span>
       </div>
 
@@ -170,11 +170,11 @@ const bandsQr = await qrSvg(new URL('/bands', Astro.site).toString());
     color: var(--ink);
   }
 
-  /* ---------- SIDE B: Edgy & Grounded (Bands — 4/10) ---------- */
+  /* ---------- SIDE B: Edgy & Grounded (Bands — matching rounded radius) ---------- */
   .door--bands {
     background: var(--bg-raised);
     border: 1px solid var(--line);
-    border-radius: 2px;
+    border-radius: var(--radius);
   }
   .door--bands:hover,
   .door--bands:focus-visible {
@@ -221,7 +221,7 @@ const bandsQr = await qrSvg(new URL('/bands', Astro.site).toString());
     color: var(--ink);
   }
   .door__qr--raw {
-    padding: 2px;
+    padding: 0;
   }
 
   @media (max-width: 780px) {

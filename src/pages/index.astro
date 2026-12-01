@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Wordmark from '../components/Wordmark.astro';
-import HalftoneMark from '../components/HalftoneMark.astro';
 import Poster from '../components/Poster.astro';
 import { getProfile, getExperience } from '../lib/content';
 
@@ -9,19 +8,12 @@ const p = await getProfile();
 const experience = await getExperience();
 const current = experience.find((e) => !e.end);
 const keyProjects = experience.flatMap((e) => e.projects.map((pr) => ({ ...pr, company: e.company })));
-
-const modes = [
-  { glyph: 'AG', label: 'Resume', href: '/resume' },
-  { glyph: 'code', label: 'Portfolio', href: '/portfolio' },
-  { glyph: 'note', label: 'Music', href: '/music' },
-  { glyph: 'ball', label: 'Sport', href: '/sport' },
-];
 ---
-<Base title={`${p.name}, ${p.headline}`} footerCta>
-  <!-- Compact, interactive hero: kinetic Wordmark + interactive Halftone switcher -->
+<Base title={`${p.name}, ${p.headline}`} current="home" footerCta>
+  <!-- Full-width kinetic hero (Vid02 wordmark + compact editorial bar) -->
   <section class="hero wrap">
-    <div class="hero__left">
-      <Wordmark lines={['AUSTIN', 'GREER']} label={p.name} />
+    <Wordmark lines={['AUSTIN', 'GREER']} label={p.name} />
+    <div class="hero__bar">
       <p class="hero__lede">
         {p.headline}. {p.intro}
       </p>
@@ -30,30 +22,18 @@ const modes = [
         <a class="btn" href={p.links.linkedin} rel="me noopener" target="_blank">LinkedIn <span class="arrow">↗</span></a>
       </div>
     </div>
+  </section>
 
-    <div class="hero__deck" data-halftone-host data-hero-switcher>
-      <div class="deck-top">
-        <span class="deck-label" data-hero-status>01 / Resume</span>
-        <a class="deck-go" href="/resume" data-hero-go>Open <span class="arrow">↗</span></a>
-      </div>
-
-      <div class="deck-mark" title="Click to morph">
-        <HalftoneMark glyphs={modes.map((m) => m.glyph)} label="Interactive Austin Greer monogram" grid={44} />
-      </div>
-
-      <div class="deck-pills" role="group" aria-label="Morph monogram">
-        {modes.map((m, idx) => (
-          <button
-            type="button"
-            class:list={['deck-pill', { 'is-active': idx === 0 }]}
-            data-halftone-pick={idx}
-            data-pick-label={`0${idx + 1} / ${m.label}`}
-            data-pick-href={m.href}
-          >
-            {m.label}
-          </button>
-        ))}
-      </div>
+  <!-- Visual showcase grid (Michael Bland clean editorial rhythm, Vid01 dark cards) -->
+  <section class="section wrap">
+    <div class="section-head">
+      <h2 data-reveal>Explore</h2>
+      <span class="label" data-decode>02 · 03 · 04</span>
+    </div>
+    <div class="posters">
+      <Poster href="/portfolio" title="02 / Portfolio" caption="Sites, apps, and experiments" shape="grid" />
+      <Poster href="/sport" title="03 / Sport" caption="Toasty FC · BG Futsal" shape="ball" />
+      <Poster href="/music" title="04 / Music" caption="DJ sets, playlists, and bands" shape="pulse" />
     </div>
   </section>
 
@@ -93,121 +73,36 @@ const modes = [
       ))}
     </ol>
   </section>
-
-  <section class="section wrap">
-    <div class="section-head">
-      <h2 data-reveal>Off the clock</h2>
-      <span class="label" data-decode>02 / Everything else</span>
-    </div>
-    <div class="posters">
-      <Poster href="/portfolio" title="Portfolio" caption="Sites, apps, and experiments" shape="grid" />
-      <Poster href="/music" title="Music" caption="DJ sets, playlists, and bands" shape="pulse" />
-      <Poster href="/sport" title="Sport" caption="Toasty FC · BG Futsal" shape="ball" />
-    </div>
-  </section>
 </Base>
-
-<script>
-  const switcher = document.querySelector<HTMLElement>('[data-hero-switcher]');
-  if (switcher) {
-    const pills = [...switcher.querySelectorAll<HTMLButtonElement>('[data-halftone-pick]')];
-    const status = switcher.querySelector<HTMLElement>('[data-hero-status]');
-    const go = switcher.querySelector<HTMLAnchorElement>('[data-hero-go]');
-
-    const sync = (idx: number) => {
-      pills.forEach((btn, i) => btn.classList.toggle('is-active', i === idx));
-      const active = pills[idx];
-      if (!active) return;
-      if (status && active.dataset.pickLabel) status.textContent = active.dataset.pickLabel;
-      if (go && active.dataset.pickHref) go.href = active.dataset.pickHref;
-    };
-
-    switcher.addEventListener('halftone:change', (e) => {
-      const idx = (e as CustomEvent<{ index: number }>).detail?.index;
-      if (typeof idx === 'number') sync(idx);
-    });
-  }
-</script>
 
 <style>
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(240px, 310px);
-    align-items: center;
-    gap: clamp(1.5rem, 1rem + 2.5vw, 3rem);
-    padding-top: clamp(1.5rem, 1rem + 2vw, 2.75rem);
-    padding-bottom: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+    gap: clamp(1rem, 0.75rem + 1.2vw, 1.75rem);
+    padding-top: clamp(1.35rem, 1rem + 1.8vw, 2.5rem);
+    padding-bottom: clamp(1.5rem, 1rem + 1.8vw, 2.5rem);
     border-bottom: 1px solid var(--line);
   }
-  .hero__left {
-    display: grid;
-    gap: 1.15rem;
-    min-width: 0;
+  .hero__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
   }
   .hero__lede {
-    max-width: 44ch;
+    max-width: 48ch;
     font-size: var(--step-0);
     line-height: 1.5;
     color: var(--ink-soft);
   }
   .hero__cta { display: flex; gap: 0.55rem; flex-wrap: wrap; }
-  .hero__cta .btn { padding: 0.65em 1.05em; font-size: var(--step--2); }
+  .hero__cta .btn { padding: 0.6em 1.05em; font-size: var(--step--2); }
 
-  /* Interactive Vid00 halftone switcher tile */
-  .hero__deck {
-    background: var(--gallery);
-    color: var(--gallery-ink);
-    border-radius: 6px;
-    padding: 0.85rem 0.95rem;
+  .posters {
     display: grid;
-    gap: 0.7rem;
-  }
-  .deck-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .deck-label, .deck-go {
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--gallery-muted);
-  }
-  .deck-go {
-    color: var(--gallery-ink);
-    transition: opacity var(--dur-fast) var(--ease-out);
-  }
-  .deck-go:hover { opacity: 0.65; }
-  .deck-mark {
-    width: min(176px, 68%);
-    margin-inline: auto;
-    aspect-ratio: 1;
-  }
-  .deck-pills {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.3rem;
-  }
-  .deck-pill {
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 0.38rem 0.2rem;
-    border: 1px solid rgb(17 17 19 / 0.16);
-    border-radius: 3px;
-    background: transparent;
-    color: var(--gallery-muted);
-    cursor: pointer;
-    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
-  }
-  .deck-pill:hover { color: var(--gallery-ink); border-color: var(--gallery-ink); }
-  .deck-pill.is-active {
-    background: var(--gallery-ink);
-    color: var(--gallery);
-    border-color: var(--gallery-ink);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.85rem, 0.5rem + 1vw, 1.35rem);
   }
 
   .now__grid {
@@ -244,16 +139,7 @@ const modes = [
   .index__desc { color: var(--ink-muted); font-size: var(--step--1); }
   .index__co { text-align: right; }
 
-  .posters {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(0.85rem, 0.5rem + 1vw, 1.35rem);
-  }
-
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; gap: 1.25rem; }
-    .hero__deck { max-width: 24rem; width: 100%; }
-    .deck-mark { width: 132px; }
     .now__grid { grid-template-columns: 1fr; }
     .index__row { grid-template-columns: 3.2rem 1fr; }
     .index__desc, .index__co { grid-column: 2; text-align: left; }

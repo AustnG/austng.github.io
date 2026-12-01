@@ -71,13 +71,13 @@ That keeps every legacy URL working with no redirects.
 
 | Path | Page | In nav? | Notes |
 |---|---|---|---|
-| `/` | Home | — | Kinetic hero, who you are now, doors to everything else |
-| `/resume` | Resume | Yes | Experience, skills, certs, education, Print / Save as PDF |
-| `/portfolio` | Portfolio | Yes | Work projects and personal builds |
-| `/music` | Music | Yes | Pure two-option split (no header copy): techy/artistic Side A (`/dj`) vs. aggressive/harsh Side B (`/bands`) |
+| `/` | Home | Yes (`00`) | Full-width kinetic wordmark, visual Explore grid, current role, selected work |
+| `/resume` | Resume | Yes (`01`) | Experience, skills, certs, education, Print / Save as PDF |
+| `/portfolio` | Portfolio | Yes (`02`) | Work projects and personal builds |
+| `/sport` | Sport | Yes (`03`) | Toasty FC, BG Futsal, soccer timeline |
+| `/music` | Music | Yes (`04`) | Pure two-option split (no header copy, matching rounded cards): Side A (`/dj`) vs. Side B (`/bands`) |
 | `/dj` | Music · Side A | Via `/music` | Digital music: YouTube Music playlists (artwork, date, title, description), SoundCloud, live sets, DJ timeline, booth rig |
 | `/bands` | Music · Side B | Via `/music` | Instrumental: rock, punk, and metal bands, playable demos, band timeline, instrument rig |
-| `/sport` | Sport | Yes | Toasty FC, BG Futsal, soccer timeline |
 | `/card` | **QR: business card** | No | One-screen contact: Save contact (.vcf), email, LinkedIn, résumé. `noindex` |
 | `/lost` | **QR: lost-item tag** | **Never** | Already printed on stickers. Standalone, `noindex`, no site navigation |
 | `/found` | Alias of `/lost` | Never | Kept because it existed on the old site |
@@ -274,7 +274,7 @@ Recorded 2026-11-17. Austin didn't object to the recommendations; any of these c
 | D9 | Private apps & financing | **Strict public-repo boundary** (2026-11-27). Keep this repo public for the website and non-sensitive project tracking; keep personal finances and private login-gated tools in external authenticated services or a separate private repo (see `hub/PRIVATE-APPS.md`). |
 | D10 | Dual-side Music showcase | **Zero-header two-door split + dedicated Side A / Side B routes** (2026-11-29, refined 2026-11-30). `/music` opens directly onto two contrasting full-height doors with no intro copy: a techy/artistic Side A (`/dj`, cool cyan–violet wave & hairline grid) and a raw/edgy Side B (`/bands`, hot coral–amber clipped shred bars, 0px corners, subtle diagonal line grain). `/dj` displays YouTube Music playlists (local cover artwork from `public/images/dj/`, date, set name, optional description — no filter pills), SoundCloud, live sets, original digital cuts, DJ timeline, and booth rig; `/bands` displays rock, punk, and metal bands, playable demos (`AudioDeck`), band timeline, and instrument rig. Third-party embeds load only on click via `EmbedFacade` (`youtube-nocookie.com`). |
 | D11 | Footer LinkedIn CTA scope | **Home (`/`) and Resume (`/resume`) only** (2026-12-01). Controlled by `footerCta` on `Base.astro` / `showContact` on `Footer.astro`. Showcase pages (`/portfolio`, `/music`, `/dj`, `/bands`, `/sport`, `/404`) render only the compact bottom copyright/location/tagline strip. |
-| D12 | Density, interactive hero & unique visuals | **Tighter site-wide density & 1-to-1 page graphics** (2026-12-01). Home combines the kinetic wordmark with a compact interactive `HalftoneMark` switcher (click or pick `Resume / Portfolio / Music / Sport` to morph and jump directly) and removes top eyebrow metadata. Sections, posters (`16:10`), portfolio cards (`16:10`), playlists, bands, sport, and resume use tighter vertical rhythm for mobile and desktop density. Each domain has its own distinct stripe shape: Portfolio (`grid`), Music (`pulse`), Side A DJ (`wave` cool), Side B Bands (`shred` hot), and Sport (`ball` — 3D rotating striped soccer ball). |
+| D12 | Navigation, density & visual consistency | **Nav 00–04, full-width Home hero & crisp domain graphics** (2026-12-01). Navigation is `00 Home`, `01 Resume`, `02 Portfolio`, `03 Sport`, `04 Music`, collapsing into a sticky mobile Menu sheet under `720px`. Home uses a full-width kinetic wordmark + Michael Bland-inspired editorial bar and compact `16:10` visual showcase row (`Portfolio`, `Sport`, `Music`), with `↑ Back to top` in the footer. Both `/music` doors share rounded `var(--radius)` corners. Unique crisp stripe visuals per page: Portfolio (`grid` — striped UI bento layout), Sport (`ball` — 3D rotating striped soccer ball), Music (`pulse` — crisp mirrored sound waves), Side A DJ (`wave` cool), Side B Bands (`shred` hot). |
 
 ## 12. Inputs needed from Austin
 

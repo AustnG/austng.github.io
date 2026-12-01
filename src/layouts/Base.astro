@@ -13,7 +13,7 @@ interface Props {
   noindex?: boolean;
   chrome?: boolean;
   footerCta?: boolean;
-  current?: 'resume' | 'portfolio' | 'music' | 'sport';
+  current?: 'home' | 'resume' | 'portfolio' | 'sport' | 'music';
 }
 
 const { title, description, noindex = false, chrome = true, footerCta = false, current } = Astro.props;
@@ -42,7 +42,7 @@ const canonical = new URL(path, Astro.site);
     </script>
     <slot name="head" />
   </head>
-  <body>
+  <body id="top">
     {chrome && <a class="skip label" href="#main">Skip to content</a>}
     {chrome && <Header current={current} />}
     <main id="main"><slot /></main>
