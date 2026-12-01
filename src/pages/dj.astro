@@ -59,7 +59,7 @@ const timeline = [
 
   <section class="wrap feature">
     <div class="feature__text">
-      <p class="label" data-decode>03A / Side A</p>
+      <p class="label" data-decode>04A / Side A</p>
       <h1>Digital &amp; DJ</h1>
       <div class="hero-links">
         <a class="btn btn--solid" href="https://soundcloud.com/austng" target="_blank" rel="noopener">
@@ -90,7 +90,13 @@ const timeline = [
           </a>
           <div class="pl-card__body">
             <span class="label">{item.date}</span>
-            <h3>{item.title}</h3>
+            <h3>
+              {item.url ? (
+                <a class="pl-card__title-link" href={item.url} target="_blank" rel="noopener">{item.title}</a>
+              ) : (
+                item.title
+              )}
+            </h3>
             {item.blurb && <p class="pl-card__desc">{item.blurb}</p>}
             <div class="pl-card__actions">
               {item.url && (
@@ -100,66 +106,47 @@ const timeline = [
               )}
             </div>
           </div>
-          {item.youtubePlaylistId && (
-            <div class="pl-card__embed">
-              <EmbedFacade
-                kind="youtube-playlist"
-                title={item.title}
-                subtitle="YouTube Music"
-                cta="Play"
-                playlistId={item.youtubePlaylistId}
-              />
-            </div>
-          )}
         </li>
       ))}
     </ul>
   </section>
 
-  <!-- SoundCloud -->
+  <!-- SoundCloud (direct official SoundCloud player widget) -->
   {soundcloud.length > 0 && (
-    <section class="wrap section">
+    <section class="wrap section" id="soundcloud">
       <div class="section-head">
         <h2 data-reveal>SoundCloud</h2>
-        <span class="label" data-decode>AustnG · DJ Auzey</span>
+        <a class="label label--ink link" href="https://soundcloud.com/austng" target="_blank" rel="noopener" data-decode>
+          soundcloud.com/austng <span class="arrow">↗</span>
+        </a>
       </div>
       <div class="stack">
-        {soundcloud.map((item) => (
-          <article class="set-card" data-set-card data-reveal>
-            <div class="set-card__head">
-              <span class="label">{item.date}</span>
-              <h3>{item.title}</h3>
-              {item.blurb && <p class="set-card__blurb">{item.blurb}</p>}
-            </div>
-            {item.soundcloudUrl && (
-              <EmbedFacade
-                kind="soundcloud"
-                title={item.title}
-                subtitle="SoundCloud"
-                cta="Load player"
-                soundcloudUrl={item.soundcloudUrl}
-                externalUrl={item.url}
-                externalLabel="Open"
-              />
-            )}
-            {item.cues.length > 0 && (
-              <details class="cues">
-                <summary class="label label--ink cues__summary">Highlights ({item.cues.length})</summary>
-                <ol class="cues__list">
-                  {item.cues.map((c) => (
-                    <li>
-                      <button type="button" class="cue-row" data-cue-btn data-cue-time={c.time}>
-                        <span class="label cue-row__time">{c.time}</span>
-                        <span>{c.track}</span>
-                        {c.artist && <span class="cue-row__artist">{c.artist}</span>}
-                      </button>
-                    </li>
-                  ))}
-                </ol>
-              </details>
-            )}
-          </article>
-        ))}
+        {soundcloud.map((item) => {
+          const scSrc = item.soundcloudUrl
+            ? `https://w.soundcloud.com/player/?url=${encodeURIComponent(item.soundcloudUrl)}&color=%238eeee6&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false`
+            : '';
+          return (
+            <article class="set-card" data-set-card data-reveal>
+              <div class="set-card__head">
+                <span class="label">{item.alias ?? 'AustnG'}</span>
+                {item.blurb && <p class="set-card__blurb">{item.blurb}</p>}
+              </div>
+              {scSrc && (
+                <div class="sc-wrap">
+                  <iframe
+                    class="sc-frame"
+                    title={`${item.title} — Austn G`}
+                    width="100%"
+                    height="420"
+                    loading="lazy"
+                    allow="autoplay"
+                    src={scSrc}
+                  />
+                </div>
+              )}
+            </article>
+          );
+        })}
       </div>
     </section>
   )}
@@ -329,9 +316,22 @@ const timeline = [
     align-content: start;
   }
   .pl-card__body h3 { font-size: var(--step-0); font-weight: 500; letter-spacing: -0.015em; line-height: 1.25; }
+  .pl-card__title-link:hover { color: var(--spec-3); }
   .pl-card__desc { color: var(--ink-muted); font-size: var(--step--1); line-height: 1.4; }
   .pl-card__actions { margin-top: 0.2rem; }
-  .pl-card__embed { padding: 0 0.95rem 0.95rem; }
+
+  .sc-wrap {
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) - 2px);
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .sc-frame {
+    display: block;
+    width: 100%;
+    height: 420px;
+    border: 0;
+  }
 
   .stack { display: grid; gap: 0.9rem; }
   .set-card {

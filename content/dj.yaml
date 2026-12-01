@@ -52,7 +52,7 @@
   date: Ongoing
   blurb: Mixes, remixes, and mashups.
   url: https://soundcloud.com/austng
-  soundcloudUrl: https://soundcloud.com/austng
+  soundcloudUrl: https://api.soundcloud.com/users/1456704
   cues:
     - { time: "01", track: "Tick Tock", artist: "DJ Auzey" }
     - { time: "02", track: "Lo-Fi Dub", artist: "DJ Auzey" }

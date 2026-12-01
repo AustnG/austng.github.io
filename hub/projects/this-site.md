@@ -8,24 +8,22 @@
 
 ## Goal
 
-Serve as both Austin's public personal site (resume, portfolio, QR contact and lost-item pages, music, and sport) and a clean, repo-side project hub for organizing active builds, next actions, and play ideas.
+Serve as Austin's public personal site — showcasing his professional career (resume and portfolio), QR contact and lost-item pages, sport, and music.
 
 ## Current state
 
 - Astro static rebuild is live on `main` with the monochrome Vid00/01/02 visual system, Canvas 2D motion effects, and YAML content collections.
-- `content/projects.yaml` now doubles as the master project catalog with `visibility: public | internal`, `platform`, `tags`, `nextStep`, and `note` links.
-- `/portfolio` renders only `visibility: public` entries, grouped into **Shipped**, **In progress**, and **Play & ideas**.
-- `npm run hub` generates [`../OVERVIEW.md`](../OVERVIEW.md) from `content/projects.yaml`.
+- `content/projects.yaml` drives `/portfolio` (`visibility: public`) and generates [`../OVERVIEW.md`](../OVERVIEW.md) via `npm run hub`.
+- Dual-side music showcase (`/music`, `/dj`, `/bands`) is live.
 
 ## Next steps
 
-- [ ] Seed current Anti-Gravity, Google AI Studio, and Google Sheets projects into `content/projects.yaml` (using `visibility: internal` for anything not ready for the public site).
-- [ ] Populate band entries in `content/bands.yaml` for `/music`.
 - [ ] Fill out the full soccer timeline in `content/sport.yaml` for `/sport`.
-- [ ] Generate print-ready QR SVGs and a social preview image (Phase 6 in `docs/SPEC.md`).
+- [ ] Add remaining DJ playlists/video IDs (`content/dj.yaml`) and band recordings (`content/bands.yaml`).
+- [ ] Generate print-ready QR SVGs and a social preview image (`og:image`, Phase 6 in `docs/SPEC.md`).
 
 ## Knowledge capture & decisions
 
-- **Single source of truth:** Project metadata lives in `content/projects.yaml` (validated by Zod in `src/content.config.ts`) so agents and humans never maintain two separate lists.
-- **Public vs. private boundary:** Sensitive financing tools and private data stay out of this public repository and live in external authenticated tools or a separate private repo (see [`../PRIVATE-APPS.md`](../PRIVATE-APPS.md)).
+- **Focused scope:** Standalone personal apps, play tools, and financing utilities live in their own separate projects outside this repo.
+- **Single source of truth:** Project metadata lives in `content/projects.yaml` (validated by Zod in `src/content.config.ts`).
 - **Frozen routes:** Never break `/`, `/lost`, `/found`, `/resume`, `/portfolio`, `/card`, or `/austin-greer.vcf`.

@@ -1,50 +1,102 @@
 ---
-// Sticky top frame: name on the left, numbered nav on the right (Vid00 corner labels).
-// A near-opaque bar so page text never shows through the labels while scrolling.
+// Sticky top frame: brand on the left, numbered nav on the right (00 Home .. 04 Music).
+// On phones (<= 720px), collapses into a single compact sticky bar with a thumb-friendly Menu toggle.
 interface Props { current?: string }
 const { current } = Astro.props;
 const nav = [
-  { id: 'resume', href: '/resume', label: 'Resume' },
-  { id: 'portfolio', href: '/portfolio', label: 'Portfolio' },
-  { id: 'music', href: '/music', label: 'Music' },
-  { id: 'sport', href: '/sport', label: 'Sport' },
+  { id: 'home', href: '/', label: 'Home', num: '00' },
+  { id: 'resume', href: '/resume', label: 'Resume', num: '01' },
+  { id: 'portfolio', href: '/portfolio', label: 'Portfolio', num: '02' },
+  { id: 'sport', href: '/sport', label: 'Sport', num: '03' },
+  { id: 'music', href: '/music', label: 'Music', num: '04' },
 ];
 ---
-<header class="site-header">
-  <a class="brand label label--ink" href="/" aria-label="Austin Greer, home">
-    <svg class="brand__mark" viewBox="0 0 20 20" aria-hidden="true">
-      <rect x="2" y="3" width="1.6" height="14" /><rect x="6" y="1" width="2.4" height="18" />
-      <rect x="11" y="1" width="2.4" height="18" /><rect x="16" y="3" width="1.6" height="14" />
-    </svg>
-    <span>Austin Greer</span>
-  </a>
-  <nav aria-label="Main">
-    <ul>
-      {nav.map((n, i) => (
-        <li>
-          <a href={n.href} class="label nav-link" aria-current={current === n.id ? 'page' : undefined}>
-            <span class="nav-num">0{i + 1}</span>
-            <span data-decode>{n.label}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
+<header class="site-header" data-header>
+  <div class="header-bar">
+    <a class="brand label label--ink" href="/" aria-label="Austin Greer, home">
+      <svg class="brand__mark" viewBox="0 0 20 20" aria-hidden="true">
+        <rect class="bar-1" x="1.5" y="4" width="2" height="12" rx="0.5" />
+        <rect class="bar-2" x="5" y="2" width="2.5" height="16" rx="0.5" />
+        <rect class="bar-3" x="9" y="2" width="2.5" height="16" rx="0.5" />
+        <rect class="bar-4" x="13" y="2" width="2.2" height="16" rx="0.5" />
+        <rect class="bar-5" x="16.7" y="4" width="1.8" height="12" rx="0.5" />
+      </svg>
+      <span>Austin Greer</span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle label label--ink"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-menu-toggle
+    >
+      <span class="menu-toggle__txt" data-menu-label>Menu</span>
+      <span class="menu-toggle__bars" aria-hidden="true">
+        <i></i><i></i>
+      </span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main" data-menu-panel>
+      <ul>
+        {nav.map((n) => (
+          <li>
+            <a href={n.href} class="label nav-link" aria-current={current === n.id ? 'page' : undefined}>
+              <span class="nav-num">{n.num}</span>
+              <span class="nav-label" data-decode>{n.label}</span>
+              <span class="nav-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const btn = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const label = header?.querySelector<HTMLElement>('[data-menu-label]');
+  if (header && btn) {
+    const setOpen = (open: boolean) => {
+      header.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      if (label) label.textContent = open ? 'Close' : 'Menu';
+    };
+    btn.addEventListener('click', () => setOpen(!header.classList.contains('is-open')));
+    header.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && header.classList.contains('is-open')) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (header.classList.contains('is-open') && !header.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    });
+  }
+</script>
 
 <style>
   .site-header {
     position: sticky;
     top: 0;
     z-index: 50;
+    background: var(--bg-header);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .header-bar {
+    width: 100%;
+    max-width: var(--wide);
+    margin-inline: auto;
+    padding: 0.95rem var(--gutter);
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    padding: 1.1rem var(--gutter);
-    background: var(--bg-header);
-    border-bottom: 1px solid var(--line);
-    color: var(--ink);
   }
   .brand {
     display: inline-flex;
@@ -53,22 +105,90 @@ const nav = [
     color: var(--ink);
     white-space: nowrap;
   }
-  .brand__mark { width: 18px; height: 18px; fill: currentColor; }
-  ul { display: flex; gap: clamp(0.9rem, 0.5rem + 1.5vw, 2.25rem); }
-  .nav-link {
+  .brand__mark { width: 20px; height: 20px; flex: none; }
+  .brand__mark .bar-1 { fill: var(--spec-1); }
+  .brand__mark .bar-2 { fill: var(--spec-2); }
+  .brand__mark .bar-3 { fill: var(--ink); }
+  .brand__mark .bar-4 { fill: var(--spec-3); }
+  .brand__mark .bar-5 { fill: var(--spec-5); }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 40px;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--bg-raised);
     color: var(--ink);
-    opacity: 0.6;
+    cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+  .menu-toggle:hover { border-color: var(--ink); }
+  .menu-toggle__bars {
+    display: grid;
+    gap: 4px;
+    width: 14px;
+  }
+  .menu-toggle__bars i {
+    display: block;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .site-header.is-open .menu-toggle__bars i:first-child { transform: translateY(2.75px) rotate(45deg); }
+  .site-header.is-open .menu-toggle__bars i:last-child { transform: translateY(-2.75px) rotate(-45deg); }
+
+  ul { display: flex; gap: clamp(0.85rem, 0.5rem + 1.3vw, 2rem); }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--ink);
+    opacity: 0.62;
     transition: opacity var(--dur) var(--ease-out);
     white-space: nowrap;
   }
   .nav-link:hover, .nav-link[aria-current='page'] { opacity: 1; }
-  .nav-link[aria-current='page'] span[data-decode] { border-bottom: 1px solid currentColor; }
+  .nav-link[aria-current='page'] .nav-label { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
   .nav-num { opacity: 0.55; margin-right: 0.35em; }
+  .nav-arrow { display: none; }
 
-  @media (max-width: 640px) {
-    /* Two rows on phones would eat the screen if sticky, so it scrolls away with the page. */
-    .site-header { position: relative; flex-direction: column; align-items: flex-start; gap: 0.55rem; padding-block: 0.8rem; }
-    .nav-num { display: none; }
-    ul { gap: 1.1rem; }
+  @media (max-width: 720px) {
+    .header-bar {
+      flex-wrap: wrap;
+      padding-block: 0.65rem;
+    }
+    .menu-toggle { display: inline-flex; }
+    .site-nav {
+      display: none;
+      width: 100%;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--line);
+    }
+    .site-header.is-open .site-nav { display: block; }
+    ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .nav-link {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.65rem 0.25rem;
+      border-bottom: 1px solid var(--line);
+      font-size: var(--step--1);
+      opacity: 0.82;
+    }
+    li:last-child .nav-link { border-bottom: 0; }
+    .nav-link[aria-current='page'] {
+      opacity: 1;
+      color: var(--spec-3);
+    }
+    .nav-link[aria-current='page'] .nav-label { border-bottom: 0; }
+    .nav-arrow {
+      display: inline-block;
+      margin-left: auto;
+      opacity: 0.5;
+    }
   }
 </style>

@@ -71,13 +71,13 @@ That keeps every legacy URL working with no redirects.
 
 | Path | Page | In nav? | Notes |
 |---|---|---|---|
-| `/` | Home | — | Kinetic hero, who you are now, doors to everything else |
-| `/resume` | Resume | Yes | Experience, skills, certs, education, Print / Save as PDF |
-| `/portfolio` | Portfolio | Yes | Work projects and personal builds |
-| `/music` | Music | Yes | Pure two-option split (no header copy): techy/artistic Side A (`/dj`) vs. aggressive/harsh Side B (`/bands`) |
+| `/` | Home | Yes (`00`) | Full-width kinetic wordmark, visual Explore grid, current role, selected work |
+| `/resume` | Resume | Yes (`01`) | Experience, skills, certs, education, Print / Save as PDF |
+| `/portfolio` | Portfolio | Yes (`02`) | Work projects and personal builds |
+| `/sport` | Sport | Yes (`03`) | Toasty FC, BG Futsal, soccer timeline |
+| `/music` | Music | Yes (`04`) | Pure two-option split (no header copy, matching rounded cards): Side A (`/dj`) vs. Side B (`/bands`) |
 | `/dj` | Music · Side A | Via `/music` | Digital music: YouTube Music playlists (artwork, date, title, description), SoundCloud, live sets, DJ timeline, booth rig |
 | `/bands` | Music · Side B | Via `/music` | Instrumental: rock, punk, and metal bands, playable demos, band timeline, instrument rig |
-| `/sport` | Sport | Yes | Toasty FC, BG Futsal, soccer timeline |
 | `/card` | **QR: business card** | No | One-screen contact: Save contact (.vcf), email, LinkedIn, résumé. `noindex` |
 | `/lost` | **QR: lost-item tag** | **Never** | Already printed on stickers. Standalone, `noindex`, no site navigation |
 | `/found` | Alias of `/lost` | Never | Kept because it existed on the old site |
@@ -110,9 +110,8 @@ content/
 hub/
   README.md           how the project hub and visibility rules work
   OVERVIEW.md         auto-generated project board (`npm run hub`) from content/projects.yaml
-  IDEAS.md            low-friction scratchpad for raw play ideas
-  PRIVATE-APPS.md     privacy boundary and hosting patterns for financing and login-gated apps
-  projects/*.md       deep-dive notes, next steps, and decisions for individual projects
+  IDEAS.md            lightweight scratchpad for site ideas
+  projects/*.md       deep-dive notes, next steps, and decisions for individual site projects
 ```
 
 The `.vcf` contact file is generated from `profile.yaml` at build time, so it never goes stale.
@@ -271,10 +270,10 @@ Recorded 2026-11-17. Austin didn't object to the recommendations; any of these c
 | D6 | Resume download | **Print / Save as PDF** with a print stylesheet for now; a build-generated PDF later |
 | D7 | Accent system | **One global accent** (the iridescent spectrum), because Vid03 and Vid04 are out |
 | D8 | Project hub & showcase | **Unified catalog (`content/projects.yaml`) + `hub/` Markdown notes** (2026-11-27). Entries default to `visibility: internal`; only `visibility: public` renders on `/portfolio` (grouped into Shipped, In progress, and Play & ideas). `npm run hub` generates `hub/OVERVIEW.md`. |
-| D9 | Private apps & financing | **Strict public-repo boundary** (2026-11-27). Keep this repo public for the website and non-sensitive project tracking; keep personal finances and private login-gated tools in external authenticated services or a separate private repo (see `hub/PRIVATE-APPS.md`). |
-| D10 | Dual-side Music showcase | **Zero-header two-door split + dedicated Side A / Side B routes** (2026-11-29, refined 2026-11-30). `/music` opens directly onto two contrasting full-height doors with no intro copy: a techy/artistic Side A (`/dj`, cool cyan–violet wave & hairline grid) and a raw/edgy Side B (`/bands`, hot coral–amber clipped shred bars, 0px corners, subtle diagonal line grain). `/dj` displays YouTube Music playlists (local cover artwork from `public/images/dj/`, date, set name, optional description — no filter pills), SoundCloud, live sets, original digital cuts, DJ timeline, and booth rig; `/bands` displays rock, punk, and metal bands, playable demos (`AudioDeck`), band timeline, and instrument rig. Third-party embeds load only on click via `EmbedFacade` (`youtube-nocookie.com`). |
+| D9 | Scope & standalone apps | **Focused personal site scope** (2026-11-27, tightened 2026-12-01). This public repo is strictly for Austin's personal showcase (resume, portfolio, QR contact/lost pages, sport, and music). Standalone personal apps, play tools, and financing utilities live in their own separate projects outside this repo. |
+| D10 | Dual-side Music showcase | **Zero-header two-door split + dedicated Side A / Side B routes** (2026-11-29, refined 2026-12-01). `/music` opens directly onto two contrasting rounded cards with no intro copy: Side A (`/dj`, cool cyan–violet wave & hairline grid) and Side B (`/bands`, hot coral–amber clipped shred bars, subtle diagonal line grain). `/dj` links playlist cards directly to YouTube Music (local cover artwork from `public/images/dj/`, date, set name, optional description — no in-site playlist player), embeds the official lazy-loaded SoundCloud profile player (`soundcloud.com/austng`), and includes live sets, original digital cuts, DJ timeline, and booth rig; `/bands` displays rock, punk, and metal bands, playable demos (`AudioDeck`), band timeline, and instrument rig. |
 | D11 | Footer LinkedIn CTA scope | **Home (`/`) and Resume (`/resume`) only** (2026-12-01). Controlled by `footerCta` on `Base.astro` / `showContact` on `Footer.astro`. Showcase pages (`/portfolio`, `/music`, `/dj`, `/bands`, `/sport`, `/404`) render only the compact bottom copyright/location/tagline strip. |
-| D12 | Density, interactive hero & unique visuals | **Tighter site-wide density & 1-to-1 page graphics** (2026-12-01). Home combines the kinetic wordmark with a compact interactive `HalftoneMark` switcher (click or pick `Resume / Portfolio / Music / Sport` to morph and jump directly) and removes top eyebrow metadata. Sections, posters (`16:10`), portfolio cards (`16:10`), playlists, bands, sport, and resume use tighter vertical rhythm for mobile and desktop density. Each domain has its own distinct stripe shape: Portfolio (`grid`), Music (`pulse`), Side A DJ (`wave` cool), Side B Bands (`shred` hot), and Sport (`ball` — 3D rotating striped soccer ball). |
+| D12 | Navigation, density & visual consistency | **Nav 00–04, spectrum header mark, full-width Home hero & animated domain graphics** (2026-12-01). Navigation is `00 Home`, `01 Resume`, `02 Portfolio`, `03 Sport`, `04 Music` with a 5-bar favicon-spectrum brand mark, collapsing into a sticky mobile Menu sheet under `720px`. Home uses a full-width kinetic wordmark + Michael Bland-inspired editorial bar and compact `16:10` visual showcase row (`Portfolio`, `Sport`, `Music`), with `↑ Back to top` in the footer. Both `/music` doors share rounded `var(--radius)` corners. Unique crisp animated stripe visuals per page, all carrying full-spectrum edges on Home: Portfolio (`grid` — animated striped folder with moving inner sheets), Sport (`ball` — 3D rotating striped soccer ball), Music (`pulse` — crisp mirrored sound wave), Side A DJ (`wave` cool), Side B Bands (`shred` hot). |
 
 ## 12. Inputs needed from Austin
 
@@ -296,7 +295,7 @@ Recorded 2026-11-17. Austin didn't object to the recommendations; any of these c
 - [ ] **Sport:** confirm Toasty FC and BG Futsal stay; soccer timeline (teams, years, positions,
       highlights, photos).
 - [ ] **Projects:** which work projects can be shown as case studies, and any screenshots that are
-      safe to publish. Keep or drop the fitness tracker.
+      safe to publish.
 - [ ] **Photos:** a headshot and a few personal photos (optional; the design works without them).
 - [ ] **Existing marks:** any band logos or a personal logo you already use. Keep "AG" or explore
       alternatives?
